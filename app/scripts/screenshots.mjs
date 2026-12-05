@@ -41,7 +41,7 @@ for (const scheme of ['light', 'dark']) {
 
   await page.goto(URL);
   await page.getByText('Heute fällig').waitFor();
-  await page.getByText(/neue Wörter/).first().waitFor();
+  await page.getByText(/neue Karten?/).first().waitFor();
 
   // Ein paar Karten üben, damit Start realistische Zahlen zeigt
   await page.goto(`${URL}#/vokabeln/ueben`);
