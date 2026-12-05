@@ -35,6 +35,8 @@ export interface Card {
   lastGrades?: Grade[];
   /** Über die Liste „kann ich schon“ angelegt (Unix-ms) */
   knownMarkedAt?: number | null;
+  /** Herkunft: per Wort-Tipp im Lesen übernommen (zählt nicht zum Tageslimit) */
+  origin?: 'word-tap';
 }
 
 export const SRS_CONFIG = {

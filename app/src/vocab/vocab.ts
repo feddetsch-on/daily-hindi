@@ -26,9 +26,9 @@ export function introductionOrder(vocab: Vocab[]): Vocab[] {
 }
 
 /** Item-IDs der Wörter, die heute neu eingeführt wurden. */
-export function introducedToday(log: ReviewLogEntry[], now: number): Set<string> {
+export function introducedToday(log: ReviewLogEntry[], now: number, module = VOCAB_MODULE): Set<string> {
   const start = dayStartTs(dayIndex(now));
-  return new Set(log.filter((l) => l.module === VOCAB_MODULE && l.wasNew && l.ts >= start).map((l) => l.itemId));
+  return new Set(log.filter((l) => l.module === module && l.wasNew && l.ts >= start).map((l) => l.itemId));
 }
 
 export interface NewPlan {
@@ -49,11 +49,21 @@ export function planNew(
   facets: VocabFacet[],
   startedToday: Set<string>,
   now: number,
+  /** heute schon verbrauchte neue Items anderer Module (Lesen), gemeinsames Tageslimit */
+  otherNewToday = 0,
 ): NewPlan {
-  const budget = Math.max(0, s.newPerDay - startedToday.size);
+  // per Wort-Tipp übernommene Wörter zählen nicht zum Tageslimit
+  const tapped = new Set([...cards.values()].filter((c) => c.module === VOCAB_MODULE && c.origin === 'word-tap').map((c) => c.itemId));
+  const counted = [...startedToday].filter((id) => !tapped.has(id)).length;
+  const budget = Math.max(0, s.newPerDay - counted - otherNewToday);
   const out: Card[] = [];
   let newWords = 0;
   const ordered = introductionOrder(learnableVocab(vocab));
+  const learnIds = new Set(ordered.map((v) => v.id));
+  // 0. per Wort-Tipp übernommene Karten (gespeichert im Zustand „neu“), außerhalb des Limits
+  for (const c of cards.values())
+    if (c.module === VOCAB_MODULE && c.state === 'new' && facets.includes(c.facet as VocabFacet) && learnIds.has(c.itemId))
+      out.push(c);
   const missing = (v: Vocab) => facets.filter((f) => !cards.has(cardId(v.id, f)));
   // 1. heute begonnene Wörter vervollständigen
   for (const v of ordered) {
@@ -104,12 +114,13 @@ export function vocabStats(
   s: Settings,
   log: ReviewLogEntry[],
   now: number,
+  otherNewToday = 0,
 ): VocabStats {
   const learnable = learnableVocab(vocab);
   const ids = new Set(learnable.map((v) => v.id));
   const facets = enabledFacets(s);
   const mine = vocabCards(cards.values(), facets, ids);
-  const plan = planNew(vocab, cards, s, facets, introducedToday(log, now), now);
+  const plan = planNew(vocab, cards, s, facets, introducedToday(log, now), now, otherNewToday);
   const totalCards = learnable.length * facets.length || 1;
   const known = new Set(mine.filter((c) => c.knownMarkedAt).map((c) => c.itemId));
   return {

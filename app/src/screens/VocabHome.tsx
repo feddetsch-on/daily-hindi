@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { FACET_LABELS, VOCAB_FACETS, type VocabFacet } from '../lib/settings';
 import { plural } from '../lib/text';
 import { dueToday } from '../srs/queue';
+import { newBudgets } from '../lib/today';
 import { useApp } from '../state';
 import { AppBar } from '../ui/common';
 import { FilterChip } from '../ui/FilterChip';
@@ -16,12 +17,13 @@ export function VocabHome() {
   const now = Date.now();
   if (!content) return <div class="screen"><AppBar title="Vokabeln" /><p class="pad">Lade Inhalte …</p></div>;
 
-  const st = vocabStats(content.vocab, cards, settings, recentLog, now);
+  const other = newBudgets(content, cards, settings, recentLog, now).vocabOther;
+  const st = vocabStats(content.vocab, cards, settings, recentLog, now, other);
   const active = enabledFacets(settings);
   const facets = dir === 'mix' ? active : [dir];
   const ids = new Set(learnableVocab(content.vocab).map((v) => v.id));
   const due = dueToday(vocabCards(cards.values(), facets, ids), now).length;
-  const fresh = planNew(content.vocab, cards, settings, facets, introducedToday(recentLog, now), now).cards.length;
+  const fresh = planNew(content.vocab, cards, settings, facets, introducedToday(recentLog, now), now, other).cards.length;
   const href = `#/vokabeln/ueben${dir === 'mix' ? '' : `?r=${dir}`}`;
 
   return (

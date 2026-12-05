@@ -7,4 +7,5 @@ __pycache__/
 .vite/
 # lokale Testartefakte
 screenshots-etappe1/
+screenshots-etappe2/
 app/test-results/

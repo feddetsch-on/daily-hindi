@@ -125,14 +125,17 @@ export function Settings() {
               onInput={(e) => set({ drawAccuracy: ACC_KEYS[Number((e.target as HTMLInputElement).value)] })} />
             <div class="ticks">{ACC_KEYS.map((k) => <span class={k === s.drawAccuracy ? 'on' : ''}>{ACCURACY[k].label}</span>)}</div>
           </div>
-          <small class="muted">{ACCURACY[s.drawAccuracy].label}: Schwelle {ACCURACY[s.drawAccuracy].threshold} %. Gilt für das Buchstaben-Modul (kommt bald).</small>
+          <small class="muted">{ACCURACY[s.drawAccuracy].label}: Schwelle {ACCURACY[s.drawAccuracy].threshold} %. Gilt für das Buchstaben-Modul. Die Lösung siehst du immer.</small>
         </section>
 
         <section class="grp">
           <h3>Tagesziel</h3>
           <Stepper label="Tagesziel" value={s.dailyGoalMin} min={5} max={30} step={5} unit="Min pro Tag" onChange={(v) => set({ dailyGoalMin: v })} />
-          <span class="set-label">Neue Wörter pro Tag</span>
-          <Stepper label="Neue Wörter pro Tag" value={s.newPerDay} min={0} max={30} unit="neue" onChange={(v) => set({ newPerDay: v })} />
+          <span class="set-label">Neue Inhalte pro Tag</span>
+          <Stepper label="Neue Inhalte pro Tag" value={s.newPerDay} min={0} max={30} unit="neue" onChange={(v) => set({ newPerDay: v })} />
+          <small class="muted">Gemeinsam für Lesetexte (bis zu ⅔) und Vokabel-Wörter. Per Wort-Tipp übernommene Wörter kommen zusätzlich.</small>
+          <span class="set-label">Neue Zeichen pro Tag</span>
+          <Stepper label="Neue Zeichen pro Tag" value={s.newCharsPerDay} min={0} max={10} unit="neue" onChange={(v) => set({ newCharsPerDay: v })} />
         </section>
 
         <section class="grp">

@@ -6,6 +6,7 @@ import { FACET_LABELS, VOCAB_FACETS, type VocabFacet } from '../lib/settings';
 import { POS_LABEL, TAG_LABEL, plural, schemeName, shortDate, translitFor, translitForced } from '../lib/text';
 import { pickNext } from '../srs/queue';
 import { type Card, type Grade, GRADE_LABELS, intervalLabel, previewAll, review } from '../srs/srs';
+import { MODULE_NAME, newBudgets, todayOverview } from '../lib/today';
 import { useApp } from '../state';
 import { AppBar, Hi, ListenButton } from '../ui/common';
 import { IconCheck, IconX } from '../ui/icons';
@@ -62,7 +63,8 @@ export function VocabSession() {
     if (!content) return;
     const now = Date.now();
     const known = vocabCards(cardsRef.current.values(), facets, ids);
-    const plan = planNew(content.vocab, cardsRef.current, settings, facets, introducedToday(logRef.current, now), now);
+    const other = newBudgets(content, cardsRef.current, settings, logRef.current, now).vocabOther;
+    const plan = planNew(content.vocab, cardsRef.current, settings, facets, introducedToday(logRef.current, now), now, other);
     const picked = pickNext({
       cards: known,
       newCards: orderNewCards(plan.cards),
@@ -96,6 +98,7 @@ export function VocabSession() {
 
   if (!content) return <div class="screen"><AppBar title="Vokabeln" back="#/vokabeln" /><p class="pad">Lade Inhalte …</p></div>;
 
+  const nextMod = done ? todayOverview(content, app.cards, settings, app.recentLog, Date.now(), 'vocab').next : null;
   if (done)
     return (
       <div class="screen">
@@ -110,7 +113,8 @@ export function VocabSession() {
               Karten in Lernschritten kommen in ein paar Minuten wieder.
             </small>
           </section>
-          <a class="btn primary" href="#/">Zur Startseite</a>
+          {nextMod && <a class="btn primary" href={nextMod.href}>Weiter mit {MODULE_NAME[nextMod.module]}</a>}
+          <a class={`btn ${nextMod ? 'ghost' : 'primary'}`} href="#/">Zur Startseite</a>
           <a class="btn ghost" href="#/vokabeln">Zu den Vokabeln</a>
         </div>
       </div>

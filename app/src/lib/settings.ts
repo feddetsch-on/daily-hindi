@@ -20,6 +20,8 @@ export const settingsSchema = z.object({
   drawAccuracy: z.enum(['low', 'medium', 'high']).default('medium'),
   dailyGoalMin: z.number().int().min(5).max(30).default(15),
   newPerDay: z.number().int().min(0).max(30).default(6),
+  /** Buchstaben zählen nicht zu den neuen Inhalts-Items (Spez. 3.4: sonst max. 1–2 neue Zeichen/Tag) */
+  newCharsPerDay: z.number().int().min(0).max(10).default(2),
   vocabFacets: z
     .object({
       hi_deva2de: z.boolean().default(true),

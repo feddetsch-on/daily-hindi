@@ -26,15 +26,119 @@ const countCards = () =>
       }),
   );
 
+const getCard = (id) =>
+  page.evaluate(
+    (id) =>
+      new Promise((res) => {
+        const r = indexedDB.open('daily-hindi');
+        r.onsuccess = () => {
+          const q = r.result.transaction('cards').objectStore('cards').get(id);
+          q.onsuccess = () => res(q.result ?? null);
+        };
+      }),
+    id,
+  );
+const M = 0.1;
+async function drawStrokes(strokes, { jitter = 0.01, dx = 0, scale = 1 } = {}) {
+  const box = await page.locator('canvas.drawpad').boundingBox();
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648 - 0.5) * 2 * jitter;
+  for (const st of strokes) {
+    const pts = st.map(([x, y]) => [box.x + (M + (0.5 + (x - 0.5) * scale + dx + rnd()) * (1 - 2 * M)) * box.width, box.y + (M + (0.5 + (y - 0.5) * scale + rnd()) * (1 - 2 * M)) * box.height]);
+    await page.mouse.move(...pts[0]);
+    await page.mouse.down();
+    for (const p of pts.slice(1)) await page.mouse.move(p[0], p[1], { steps: 3 });
+    await page.mouse.up();
+  }
+}
+const scoreShown = async () => Number((await page.getByText(/Genauigkeit \d+ %/).textContent()).match(/(\d+) %/)[1]);
+
 await page.goto(URL);
 await page.getByText('Heute fällig').waitFor();
+ok(!(await page.locator('.tile.soon', { hasText: 'Buchstaben' }).count()) && !(await page.locator('.tile.soon', { hasText: 'Lesen' }).count()), 'Startseite: Kacheln Buchstaben und Lesen aktiv');
+const chars = await page.evaluate(async (u) => (await fetch(`${u}content/characters.json`)).json(), URL);
+const strokesOf = (id) => chars.find((c) => c.id === id).strokes.sort((a, b) => a.order - b.order).map((x) => x.points);
+
+// Buchstaben: gut gezeichnet
+await page.goto(`${URL}#/buchstaben/ueben?gruppe=consonant&id=char.ka`);
+await page.getByText('Zeichne die Lautschrift').waitFor();
+ok((await page.locator('.prompt .q').textContent()) === 'ka', 'Buchstaben: Vorgabe ist die Lautschrift „ka“');
+await drawStrokes(strokesOf('char.ka'), { jitter: 0.012, scale: 0.8, dx: 0.04 });
+await page.getByRole('button', { name: 'Rückgängig' }).click();
+await drawStrokes(strokesOf('char.ka').slice(-1), { jitter: 0.012, scale: 0.8, dx: 0.04 });
+await page.getByRole('button', { name: 'Prüfen' }).click();
+await page.getByText(/Genauigkeit \d+ %/).waitFor();
+const good = await scoreShown();
+ok(good >= 70 && (await page.locator('.rate .sug').textContent()).match(/Gut|Leicht/), `Buchstaben: sauber gezeichnetes क → ${good} %, Vorschlag Gut/Leicht`);
+await page.locator('.rate .r2').click();
+await page.waitForTimeout(300);
+const ka = await getCard('char:char.ka:write');
+ok(ka && ka.state === 'learning', 'Buchstaben: Bewertung landet als Karte char:…:write im SRS');
+// falsches Zeichen
+await page.goto(`${URL}#/buchstaben/ueben?gruppe=consonant&id=char.ma`);
+await page.getByText('Zeichne die Lautschrift').waitFor();
+await drawStrokes(strokesOf('char.ka'), { jitter: 0.01 });
+await page.getByRole('button', { name: 'Prüfen' }).click();
+await page.getByText(/Genauigkeit \d+ %/).waitFor();
+const wrong = await scoreShown();
+ok(wrong < 70 && (await page.locator('.rate .sug').textContent()).includes('Nochmal'), `Buchstaben: क statt म gezeichnet → ${wrong} %, Vorschlag Nochmal`);
+// Matra an falscher Stelle
+await page.goto(`${URL}#/buchstaben/ueben?gruppe=matra&id=char.matra.i`);
+await page.getByText('Zeichne die Lautschrift').waitFor();
+ok((await page.locator('.prompt .q').textContent()) === 'ki', 'Matra: Vorgabe „ki“ (Träger क)');
+await drawStrokes(strokesOf('char.matra.i'), { dx: 0.55, jitter: 0.005 });
+await page.getByRole('button', { name: 'Prüfen' }).click();
+await page.getByText(/Genauigkeit \d+ %/).waitFor();
+const misplaced = await scoreShown();
+ok(misplaced < 55, `Matra: ि rechts vom Träger gezeichnet → ${misplaced} % (Lage zählt)`);
+await page.locator('.rate .r0').click();
+
+// Lesen: Wort übernehmen, Eigenname, Fragen → SRS
+await page.goto(`${URL}#/lesen/text?id=sent.a1.001`);
+await page.locator('.tok').first().waitFor();
+await page.locator('.tok', { hasText: 'घर' }).click();
+await page.locator('.word-sheet').getByText('Zu Vokabeln hinzufügen').click();
+await page.getByText(/Übernommen/).waitFor();
+const ghar = await getCard('vocab:vocab.0093:hi_deva2de');
+ok(ghar && ghar.state === 'new' && ghar.origin === 'word-tap', 'Lesen: Wort-Tipp → „Zu Vokabeln hinzufügen“ legt Vokabelkarten an');
+await page.getByRole('button', { name: 'Schließen' }).click();
+await page.locator('.qcard .opt-btn').nth(1).click();
+await page.getByText(/0 von 1 richtig/).waitFor();
+ok((await page.locator('.rate .sug').textContent()).includes('Nochmal'), 'Lesen: falsche Antwort → Vorschlag Nochmal');
+await page.locator('.rate .r0').click();
+await page.waitForTimeout(300);
+const sent = await getCard('read:sent.a1.001:read_item');
+ok(sent && sent.state === 'learning', 'Lesen: falsch gelöster Satz kommt als SRS-Karte wieder');
+await page.goto(`${URL}#/vokabeln/ueben?r=hi_deva2de`);
+await page.getByText('Was bedeutet das?').waitFor();
+ok(await page.locator('.flash .ans', { hasText: 'घर' }).count() === 1, 'übernommenes Wort kommt als erste neue Vokabelkarte');
+await page.goto(`${URL}#/lesen/text?id=story.a1.001`);
+await page.locator('.tok').first().waitFor();
+await page.locator('.tok', { hasText: 'राहुल' }).first().click();
+ok((await page.getByText('Eigenname – wird nicht als Vokabel geübt.').isVisible()) && !(await page.getByText('Zu Vokabeln hinzufügen').count()), 'Lesen: Eigennamen lassen sich nicht ins SRS übernehmen');
+await page.getByRole('button', { name: 'Schließen' }).click();
+// Hilfe „Übersetzung: nach Antwort“
+await page.goto(`${URL}#/einstellungen`);
+await page.getByRole('radiogroup', { name: 'Übersetzung anzeigen' }).getByRole('radio', { name: /Nach/ }).click();
+await page.waitForTimeout(300);
+await page.goto(`${URL}#/lesen/text?id=sent.a1.002`);
+await page.locator('.qcard').first().waitFor();
+const hiddenBefore = (await page.locator('.rd-de').count()) === 0;
+for (const q of await page.locator('.qcard').all()) await q.locator('.opt-btn').first().click();
+await page.locator('.rate').waitFor();
+await page.locator('.rd-de').first().waitFor({ timeout: 2000 }).catch(() => undefined);
+ok(hiddenBefore && (await page.locator('.rd-de').count()) > 0, `[vorher ${hiddenBefore}, nachher ${await page.locator('.rd-de').count()}] ` + 'Hilfe „Übersetzung nach Antwort“: erst nach den Fragen sichtbar');
+await page.goto(`${URL}#/einstellungen`);
+await page.getByRole('radiogroup', { name: 'Übersetzung anzeigen' }).getByRole('radio', { name: 'An', exact: true }).click();
+await page.waitForTimeout(300);
 
 // kann ich schon
 await page.goto(`${URL}#/kann-ich-schon`);
 await page.locator('.known-list li').first().waitFor();
+const c0 = await countCards();
 await page.locator('.known-list label').first().click();
 await page.waitForTimeout(300);
-ok((await countCards()) === 4, '„kann ich schon“ legt 4 Review-Karten (alle Richtungen) an');
+ok((await countCards()) === c0 + 4, '„kann ich schon“ legt 4 Review-Karten (alle Richtungen) an');
 await page.goto(`${URL}#/vokabeln`);
 ok(await page.getByText('1 Wort „kann ich schon“').isVisible(), 'Vokabel-Übersicht zählt das abgehakte Wort');
 

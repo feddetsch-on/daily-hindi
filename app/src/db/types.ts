@@ -43,6 +43,7 @@ export const cardZ = z.object({
   leech: z.boolean().optional(),
   lastGrades: z.array(z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])).optional(),
   knownMarkedAt: z.number().nullable().optional(),
+  origin: z.literal('word-tap').optional(),
 });
 
 export const reviewLogZ = z.object({

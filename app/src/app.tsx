@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
+import { CharHome } from './screens/CharHome';
+import { CharSession } from './screens/CharSession';
 import { Home } from './screens/Home';
+import { ReadHome, ReadSession, ReadText } from './screens/Read';
 import { KnownList } from './screens/KnownList';
 import { Settings } from './screens/Settings';
 import { VocabHome } from './screens/VocabHome';
@@ -7,17 +10,17 @@ import { VocabSession } from './screens/VocabSession';
 import { AppProvider, useApp } from './state';
 
 function useHashRoute(): string {
-  const get = () => (location.hash.replace(/^#/, '').split('?')[0] || '/');
-  const [route, setRoute] = useState(get);
+  // ganzer Hash als Zustand, damit auch reine Query-Wechsel (…?id=…) neu rendern
+  const [hash, setHash] = useState(location.hash);
   useEffect(() => {
     const on = () => {
-      setRoute(get());
+      setHash(location.hash);
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
-  return route;
+  return hash.replace(/^#/, '').split('?')[0] || '/';
 }
 
 export interface UpdateApi {
@@ -34,6 +37,16 @@ function Routes() {
       return <VocabHome />;
     case '/vokabeln/ueben':
       return <VocabSession key={location.hash} />;
+    case '/buchstaben':
+      return <CharHome />;
+    case '/buchstaben/ueben':
+      return <CharSession key={location.hash} />;
+    case '/lesen':
+      return <ReadHome />;
+    case '/lesen/ueben':
+      return <ReadSession key={location.hash} />;
+    case '/lesen/text':
+      return <ReadText key={location.hash} />;
     case '/kann-ich-schon':
       return <KnownList />;
     case '/einstellungen':

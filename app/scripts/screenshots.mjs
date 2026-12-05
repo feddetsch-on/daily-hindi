@@ -54,10 +54,13 @@ for (const scheme of ['light', 'dark']) {
   await shot('03-vokabel-loesung');
   for (let i = 0; i < 5; i++) {
     await page.locator('.rate .r2').click();
+    // seit Etappe 2 teilen sich Lesen und Vokabeln das Tageslimit – ggf. weniger neue Karten
+    const more = await page.locator('.options .opt-btn').first().waitFor({ timeout: 3000 }).then(() => true, () => false);
+    if (!more) break;
     await page.locator('.options .opt-btn').first().click();
     await page.getByText('Wie gut wusstest du es?').waitFor();
   }
-  await page.locator('.rate .r2').click();
+  if (await page.locator('.rate .r2').count()) await page.locator('.rate .r2').click();
 
   // Devanagari-Baukasten (Richtung Deutsch → Hindi · Devanagari)
   await page.goto(`${URL}#/vokabeln/ueben?r=de2hi_deva`);
