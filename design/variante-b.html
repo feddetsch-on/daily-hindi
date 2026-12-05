@@ -1,0 +1,319 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Hindi – Variante B · warm, farbig, indisch inspiriert</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);font-family:var(--font);color:var(--text);padding:40px;width:max-content}
+.hi{font-family:'Noto Sans Devanagari',sans-serif;line-height:1.35}
+.doc{font-size:30px;margin-bottom:28px;font-family:var(--font)}
+.grid{display:grid;grid-template-columns:repeat(3,412px);gap:36px 44px}
+.cap{font:700 18px var(--font);margin-bottom:10px;color:var(--text)}
+.phone{width:412px;height:915px;position:relative;overflow:hidden;background:var(--bg);border-radius:28px;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--frame),0 12px 32px rgba(0,0,0,.14)}
+.status{height:28px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font:600 13px var(--font);color:var(--text)}
+.scr-body{flex:1;padding:8px 16px 16px;display:flex;flex-direction:column;gap:12px;min-height:0;position:relative}
+.ic{display:inline-flex;width:24px;height:24px}.ic svg{width:100%;height:100%}
+button,.btn,.chip,.tile,.link{font-family:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none}
+small{font-size:14px;line-height:1.35;display:block}
+.muted{color:var(--muted)}.center{text-align:center}
+.lbl{font-weight:700;font-size:13px;letter-spacing:.02em;color:var(--muted)}
+.ph{font-size:18px;color:var(--ph);font-style:italic}
+.card{background:var(--surface);border-radius:var(--r);padding:16px;border:var(--cardborder);box-shadow:var(--shadow)}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:99px;font-size:15px;font-weight:600;background:var(--chip);color:var(--chiptext);border:1px solid var(--chipborder)}
+.chip.sel{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 20px;border-radius:var(--rb);font-size:17px;font-weight:700;border:2px solid transparent;text-align:center}
+.btn.primary{background:var(--accent);color:var(--onaccent)}
+.btn.ghost{background:var(--surface);color:var(--accent-ink);border-color:var(--line)}
+.mini{display:inline-flex;align-items:center;gap:6px;min-height:48px;min-width:48px;padding:0 14px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-weight:700;font-size:15px;justify-content:center}
+.mini.round{border-radius:50%;width:56px;height:56px}
+.bar{position:relative;height:14px;border-radius:99px;background:var(--track);overflow:visible}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--bar)}
+.bar u{position:absolute;top:-4px;width:3px;height:22px;background:var(--text);border-radius:2px}
+/* appbar */
+.appbar{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 8px;min-height:64px}
+.appbar h2{font-size:22px;line-height:1.2}.appbar small{color:var(--muted)}
+.iconbtn{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text)}
+/* nav */
+.bnav{flex:none;height:72px;display:flex;border-top:1px solid var(--line);background:var(--surface)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:13px;min-height:48px}
+.bnav a.on{color:var(--accent-ink)}.bnav b{font-weight:700}
+/* home */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;padding:6px 4px 0}
+.hero h1{font-size:30px;line-height:1.1}.hero small{color:var(--muted)}
+.namaste{font-size:26px;color:var(--accent-ink);font-weight:600}
+.due .big{font-size:26px;font-weight:800;margin:2px 0 10px}
+.due .chips{margin-bottom:14px}.due .btn{width:100%}
+.prog .bar{margin-bottom:10px}
+.filter{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:104px;padding:14px;border-radius:var(--r);gap:2px}
+.tile .g{font-size:30px;font-weight:600;line-height:1.2;height:40px;display:flex;align-items:center}
+.tile .g .ic{width:32px;height:32px}
+.tile b{font-size:18px}.tile small{font-size:14px}
+.tile.wide{grid-column:span 2;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:84px}
+/* draw */
+.seg{display:flex;background:var(--track);padding:4px;border-radius:var(--rb);gap:4px}
+.seg button{flex:1;min-height:48px;border-radius:calc(var(--rb) - 3px);font-weight:700;font-size:16px;color:var(--muted)}
+.seg button.on{background:var(--segment-on);color:var(--segment-on-text);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.prompt{text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.prompt .ph{font-size:52px;font-style:normal;font-weight:800;color:var(--text);line-height:1.1}
+.canvas{position:relative;height:300px;border-radius:var(--r);background:var(--canvasbg);border:2px solid var(--line);overflow:hidden;flex:none}
+.canvas .gl{position:absolute;border-color:var(--grid);border-style:dashed;border-width:0}
+.gl.h1{left:0;right:0;top:34%;border-top-width:2px}.gl.h2{left:0;right:0;top:68%;border-top-width:2px}.gl.v1{top:0;bottom:0;left:50%;border-left-width:2px}
+.canvas .ghost,.canvas .ink{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:190px;font-weight:500}
+.canvas .ghost{color:var(--ghost)}
+.canvas .ink{color:var(--ink);transform:translate(7px,-4px) rotate(-2.5deg) scale(.98);opacity:.85;-webkit-text-stroke:2px var(--ink);font-weight:300}
+.canvas .tag{position:absolute;left:12px;bottom:8px;font-size:13px;color:var(--muted);font-weight:600}
+.result{background:var(--surface);border-radius:var(--r);padding:12px 14px;border:var(--cardborder);display:flex;flex-direction:column;gap:10px}
+.rr{display:flex;gap:12px;align-items:center}.rr b{font-size:18px}
+.badge{width:40px;height:40px;border-radius:50%;background:var(--good);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.badge .ic{width:22px;height:22px}
+.actions{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px}.actions.two{grid-template-columns:1fr 1fr}
+.actions .btn{padding:0 8px;font-size:16px}
+/* vocab */
+.flash{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:22px 16px}
+.flash .q{font-size:40px;font-weight:800;margin:6px 0 0}
+.flash hr{width:100%;border:0;border-top:2px dashed var(--line);margin:10px 0}
+.flash .ans{font-size:76px;font-weight:600;line-height:1.2;color:var(--accent-ink)}
+.q-help{text-align:center;font-weight:700;font-size:16px;margin-top:4px}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.r{min-height:76px;border-radius:var(--rb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px}
+.r b{font-size:17px}.r small{font-size:14px;font-weight:600}
+/* read */
+.text{display:flex;flex-direction:column;gap:20px;padding:20px 18px}
+.sent .big{font-size:38px;font-weight:500;display:flex;flex-wrap:wrap;gap:4px 10px}
+.sent .big span{padding:0 6px;border-radius:8px;min-height:48px;display:inline-flex;align-items:center}
+.sent .big span.tap{background:var(--hl);outline:3px solid var(--accent);color:var(--text)}
+.sent .ph{margin-top:6px}.sent .tr{font-size:17px;color:var(--text);margin-top:2px}
+.scrim{position:absolute;inset:0;background:rgba(10,10,20,.38)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:26px 26px 0 0;padding:10px 20px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+.grab{width:44px;height:5px;background:var(--line);border-radius:3px;margin:0 auto 4px}
+.wd{display:flex;justify-content:space-between;align-items:center}.wbig{font-size:60px;font-weight:600;line-height:1.2;color:var(--accent-ink)}
+.mean b{font-size:26px;display:block}
+/* speak */
+.situation{background:var(--surface);border-radius:var(--r);padding:16px;border:var(--cardborder);display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--accent)}
+.situation p{font-size:20px;font-weight:600;line-height:1.35}
+.micwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mic{width:84px;height:84px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px var(--accent-soft)}
+.mic .ic{width:40px;height:40px}
+.recog{display:flex;flex-direction:column;gap:8px}
+.words{display:flex;gap:8px;flex-wrap:wrap;font-size:34px;font-weight:600}
+.w{padding:0 12px;border-radius:12px;min-height:52px;display:inline-flex;align-items:center}
+.w.ok{background:var(--okbg);color:var(--oktext)}.w.bad{background:var(--badbg);color:var(--badtext);outline:2px dashed var(--badtext);outline-offset:-2px}
+.exp .hi{font-size:24px;font-weight:600;color:var(--oktext)}
+.score b{font-size:18px;display:block}
+.link{text-align:center;color:var(--accent-ink);font-weight:700;text-decoration:underline;min-height:48px;display:flex;align-items:center;justify-content:center}
+/* settings */
+.set{gap:14px}
+.grp{background:var(--surface);border-radius:var(--r);padding:14px 16px;border:var(--cardborder);display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.grp h3{font-size:18px}
+.seg.three button{font-size:16px}
+.opt{display:flex;align-items:center;gap:14px;min-height:52px;font-size:17px;font-weight:600;border-radius:12px;padding:0 6px}
+.opt small{font-weight:400;color:var(--muted)}
+.rad{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--muted);flex:none;position:relative}
+.opt.on .rad{border-color:var(--accent)}.opt.on .rad:after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent)}
+.opt.on{background:var(--accent-soft)}
+.slider{padding:10px 8px 0}
+.trk{position:relative;height:8px;background:var(--track);border-radius:4px;margin:14px 0 18px}
+.trk i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:4px}
+.trk b{position:absolute;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px var(--accent-soft)}
+.ticks{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.step{display:flex;align-items:center;justify-content:space-between;font-size:18px}
+.step button{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);font-size:30px;font-weight:700;color:var(--accent-ink);background:var(--surface)}
+.step b{font-size:34px}
+.home{gap:10px}.tile{min-height:92px;padding:12px 14px}.tile.wide{min-height:76px}
+.due .big{margin:0 0 8px}.due .chips{margin-bottom:12px}
+.set{gap:10px}.grp{padding:12px 14px;gap:8px}.opt{min-height:48px}
+
+/* Settings: compact enough for Hilfe-Anzeige + Darstellung */
+.set{gap:5px;padding:0 16px 6px}
+.grp{padding:8px 12px;gap:6px;box-shadow:none}
+.grp h3{font-size:15px}
+.set-label{font-size:13px;font-weight:700;color:var(--text);margin:0}
+.seg.three button{font-size:14px;padding:0 4px;line-height:1.15}
+.seg.scheme button{font-size:13px}
+.seg.scheme button:first-child{flex:1.7}
+.opt{min-height:48px;padding:0 4px}
+.opt small{display:inline;margin-left:6px}
+.slider{padding:4px 8px 0}
+.trk{margin:10px 0 12px}
+.set .step button{width:48px;height:48px}
+.set .step b{font-size:28px}
+:root{--font:'Nunito',sans-serif;--page:#F0E3CF;--frame:#d9c3a0;--bg:#FFF4E2;--surface:#FFFBF4;--text:#2E1710;--muted:#6A4A3C;--ph:#6A3B2C;
+--accent:#B3430B;--accent-ink:#8F3208;--accent-soft:#FDE3C4;--onaccent:#fff;--line:#E6CBA6;--chip:#FFFBF4;--chiptext:#2E1710;--chipborder:#E6CBA6;
+--r:22px;--rb:18px;--cardborder:1.5px solid #EBD3AE;--shadow:0 3px 0 #EBD3AE;--track:#F1DDBD;--bar:linear-gradient(90deg,#E8860C,#C72E6B);--canvasbg:#FFFDF8;--grid:#E9D2AE;--ghost:#E5C9A3;--ink:#B01F5A;
+--good:#0E7A6E;--okbg:#D5F0EA;--oktext:#085A51;--badbg:#FBDDE6;--badtext:#8E1546;--hl:#FFE2A8}
+h1,h2,.q,.big,.cap{font-family:'Fraunces',serif}
+.hero h1{font-weight:700;color:#8F3208}
+.hero{position:relative}
+.phone:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#C72E6B 0 18px,#E8860C 18px 36px,#0E7A6E 36px 54px,#2B3A8C 54px 72px);z-index:5}
+.status{padding-top:6px}
+.tile{border:1.5px solid rgba(0,0,0,.08);box-shadow:0 3px 0 rgba(0,0,0,.1);color:#2E1710}
+.tile small{color:#4A2E22}
+.t1{background:#FBD9E4}.t1 .g{color:#8E1546}
+.t2{background:#FFDDA6}.t2 .g{color:#8F3208}
+.t3{background:#CFEBE5}.t3 .g{color:#085A51}
+.t4{background:#D9DFF7}.t4 .g{color:#232F78}
+.t5{background:#FDE3C4}.t5 .g{color:#8F3208}
+.due{background:linear-gradient(135deg,#FDE3C4,#FBD0DC)}
+.due .btn{box-shadow:0 3px 0 #6F2706}
+.btn.primary{box-shadow:0 3px 0 #6F2706}
+.btn.ghost{box-shadow:0 3px 0 var(--line)}
+.r{color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.28);border:0}
+.r small{color:#fff}
+.r0{background:#A82A3F}.r1{background:#A5560A}.r2{background:#0E7A6E}.r3{background:#2B3A8C}
+.flash .ans{color:#8E1546}
+.flash{background:#FFFBF4}
+.situation{border-left-color:#C72E6B}
+.mic{background:#B01F5A;box-shadow:0 0 0 8px #F8D2E0,0 0 0 10px #fff0}
+.badge{background:#0E7A6E}
+.wbig{color:#8E1546}
+.sent .big span.tap{outline-color:#B3430B}
+.home{gap:8px}.vb .tile{min-height:88px}
+.vb .tile.wide{min-height:68px;padding:8px 14px}.vb .hero{padding-top:2px}.vb .due{padding:14px 16px}
+</style></head>
+<body class="vb"><h1 class="doc">Daily Hindi – Variante B · warm, farbig, indisch inspiriert</h1><div class="grid"><div class="cell"><div class="cap">1 · Start / Heute</div><div class="phone home" id="s1">
+<div class="status"><span>14:16</span><span class="sr">▲ ▮▮▮ 82 %</span></div>
+<div class="scr-body home">
+ <header class="hero"><div><small>Samstag, 5. Dezember</small><h1>Daily Hindi</h1></div><div class="namaste hi">नमस्ते</div></header>
+ <section class="card due">
+  <div class="due-top"><div><small class="lbl">Heute fällig</small><div class="big">14 Wiederholungen</div></div></div>
+  <div class="chips"><span class="chip">8 Vokabeln</span><span class="chip">3 Sätze</span><span class="chip">3 Zeichen</span></div>
+  <button class="btn primary">Wiederholen starten</button>
+ </section>
+ <section class="card prog">
+  <div class="row"><b>Tagesziel</b><span>9 von 15 Min</span></div>
+  <div class="bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><i style="width:60%"></i></div>
+  <small class="muted">Falsche Sätze kommen nach Abstand wieder: 3 morgen.</small>
+ </section>
+ <div class="filter"><span class="muted">Schwierigkeit</span><button class="chip sel">A1 · Stufe 1–2 ▾</button></div>
+ <section class="tiles">
+  <a class="tile t1"><span class="g hi">क</span><b>Buchstaben</b><small>3 fällig</small></a>
+  <a class="tile t2"><span class="g hi">पानी</span><b>Vokabeln</b><small>8 fällig</small></a>
+  <a class="tile t3"><span class="g hi">माँ</span><b>Lesen</b><small>Familie &amp; Alltag</small></a>
+  <a class="tile t4"><span class="g"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0110 0c0 3-3 4-3 7a3 3 0 01-6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 9a2 2 0 014 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span><b>Hören</b><small>2 neue Sätze</small></a>
+  <a class="tile t5 wide"><span class="g"><span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></span><div><b>Sprechen</b><small>Dialog 2 von 6 · Vorstellen</small></div></a>
+ </section>
+</div>
+<nav class="bnav"><a class="on"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b>Heute</b></a><a class=""><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Einstellungen</b></a></nav></div></div><div class="cell"><div class="cap">2 · Buchstaben zeichnen</div><div class="phone draw" id="s2">
+<div class="status"><span>14:16</span><span class="sr">▲ ▮▮▮ 82 %</span></div>
+<header class="appbar"><button class="iconbtn" aria-label="Zurück"><span class="ic"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div><h2>Buchstaben</h2><small>Aufgabe 3 von 10</small></div></header>
+<div class="scr-body draw">
+ <div class="seg"><button>Konsonanten</button><button class="on">Matras</button></div>
+ <section class="prompt">
+  <small class="lbl">Zeichne die Lautschrift</small>
+  <div class="ph">ki</div>
+  <div class="muted">kurzes „i“ an क · wie in „Kiwi“ <button class="mini"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Hören</span></button></div>
+ </section>
+ <div class="canvas" aria-label="Zeichenfläche">
+  <div class="gl h1"></div><div class="gl h2"></div><div class="gl v1"></div>
+  <div class="ghost hi">कि</div>
+  <div class="ink hi">कि</div>
+  <span class="tag">Lösung (grau) · deine Zeichnung (farbig)</span>
+ </div>
+ <section class="result ok">
+  <div class="rr"><span class="badge"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><div><b>Genauigkeit 82 %</b><small>Schwelle 70 % (mittel) · Vorschlag: Gut</small></div></div>
+  <div class="bar"><i style="width:82%"></i><u style="left:70%"></u></div>
+ </section>
+ <div class="actions">
+  <button class="btn ghost"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nochmal</button>
+  <button class="btn ghost"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg></span>Lösung</button>
+  <button class="btn primary">Weiter</button>
+ </div>
+</div></div></div><div class="cell"><div class="cap">3 · Vokabel-Abfrage</div><div class="phone vocab" id="s3">
+<div class="status"><span>14:16</span><span class="sr">▲ ▮▮▮ 82 %</span></div>
+<header class="appbar"><button class="iconbtn" aria-label="Zurück"><span class="ic"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div><h2>Vokabeln</h2><small>Karte 4 von 14</small></div></header>
+<div class="scr-body vocab">
+ <div class="chips"><span class="chip sel">Deutsch → Hindi</span><span class="chip">Devanagari</span><span class="chip">A1</span></div>
+ <section class="card flash">
+  <small class="lbl">Wie heißt das auf Hindi?</small>
+  <div class="q">Wasser</div>
+  <hr>
+  <div class="ans hi">पानी</div>
+  <div class="ph">pani</div>
+  <button class="mini"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Anhören</span></button>
+  <small class="muted">Nomen · Familie &amp; Alltag</small>
+ </section>
+ <p class="q-help">Wie gut wusstest du es?</p>
+ <div class="rate">
+  <button class="r r0"><b>Nochmal</b><small>&lt; 1 Min</small></button>
+  <button class="r r1"><b>Schwer</b><small>1 Tag</small></button>
+  <button class="r r2"><b>Gut</b><small>3 Tage</small></button>
+  <button class="r r3"><b>Leicht</b><small>7 Tage</small></button>
+ </div>
+ <small class="muted center">Bei „Gut“: nächster Termin Di, 8. Dez.</small>
+</div></div></div><div class="cell"><div class="cap">4 · Lesen</div><div class="phone read" id="s4">
+<div class="status"><span>14:16</span><span class="sr">▲ ▮▮▮ 82 %</span></div>
+<header class="appbar"><button class="iconbtn" aria-label="Zurück"><span class="ic"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div><h2>Lesen</h2><small>Vorstellen · A1</small></div></header>
+<div class="scr-body read">
+ <div class="chips"><span class="chip sel">Umschrift an</span><span class="chip sel">Übersetzung an</span></div>
+ <section class="card text">
+  <div class="sent"><div class="hi big hl"><span>मेरा</span> <span class="tap">नाम</span> <span>राहुल</span> <span>है।</span></div>
+   <div class="ph">mera naam rahul hai</div><div class="tr">Mein Name ist Rahul.</div></div>
+  <div class="sent"><div class="hi big"><span>मेरी</span> <span>माँ</span> <span>घर</span> <span>पर</span> <span>है।</span></div>
+   <div class="ph">meri maa ghar par hai</div><div class="tr">Meine Mutter ist zu Hause.</div></div>
+  <small class="muted">Tippe ein Wort, um es nachzuschlagen.</small>
+ </section>
+ <div class="scrim"></div>
+ <section class="sheet" role="dialog" aria-label="Wortdetails">
+  <div class="grab"></div>
+  <div class="wd"><div><div class="hi wbig">नाम</div><div class="ph">naam</div></div><button class="mini round" aria-label="Anhören"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button></div>
+  <div class="mean"><b>Name</b><small class="muted">Nomen · A1</small></div>
+  <button class="btn primary"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>Zu Vokabeln hinzufügen</button>
+  <button class="btn ghost">Kenne ich schon</button>
+ </section>
+</div></div></div><div class="cell"><div class="cap">5 · Sprechen</div><div class="phone speak" id="s5">
+<div class="status"><span>14:16</span><span class="sr">▲ ▮▮▮ 82 %</span></div>
+<header class="appbar"><button class="iconbtn" aria-label="Zurück"><span class="ic"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div><h2>Sprechen</h2><small>Dialog 2 von 6 · Vorstellen</small></div></header>
+<div class="scr-body speak">
+ <section class="situation">
+  <small class="lbl">Situation</small>
+  <p>Du triffst Rahul zum ersten Mal. Stell dich vor: Sag, dass dein Name Anna ist.</p>
+  <small class="muted">Hilfe: Satzanfang <span class="hi">मेरा नाम …</span></small>
+ </section>
+ <div class="micwrap"><button class="mic" aria-label="Aufnahme starten"><span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span></button><small class="muted">Tippe zum Sprechen</small></div>
+ <section class="card recog">
+  <small class="lbl">Erkannt</small>
+  <div class="hi big words"><span class="w ok">मेरा</span><span class="w ok">नाम</span><span class="w ok">अन्ना</span><span class="w bad">हैं</span></div>
+  <div class="ph">mera naam anna hain</div>
+  <div class="exp"><small class="lbl">Erwartet</small><div class="hi">मेरा नाम अन्ना है।</div></div>
+  <div class="score"><b>3 von 4 Wörtern passen</b><small>Vorschlag: Schwer · Wiederholung in 1 Tag</small></div>
+ </section>
+ <div class="actions two">
+  <button class="btn ghost"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 010 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nochmal sprechen</button>
+  <button class="btn primary">Weiter</button>
+ </div>
+ <a class="link">Erkennung klappt nicht? Selbst bewerten</a>
+</div></div></div><div class="cell"><div class="cap">6 · Einstellungen</div><div class="phone set" id="s6">
+<div class="status"><span>14:16</span><span class="sr">▲ ▮▮▮ 82 %</span></div>
+<header class="appbar"><button class="iconbtn" aria-label="Zurück"><span class="ic"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div><h2>Einstellungen</h2><small></small></div></header>
+<div class="scr-body set">
+ <section class="grp"><h3>Darstellung</h3>
+  <div class="seg three">
+   <button class="">System</button>
+   <button class="on">Hell</button>
+   <button class="">Dunkel</button>
+  </div>
+ </section>
+ <section class="grp"><h3>Hilfe-Anzeige</h3>
+  <p class="set-label">Umschrift</p>
+  <div class="seg three"><button class="on">An</button><button>Aus</button><button>Nach Antwort</button></div>
+  <p class="set-label">Übersetzung</p>
+  <div class="seg three"><button class="on">An</button><button>Aus</button><button>Nach Antwort</button></div>
+  <small class="muted">Für Lesen, Hören und Sprechen; in der Übung änderbar. Wort-Tipp immer per Antippen.</small>
+ </section>
+ <section class="grp"><h3>Umschrift</h3>
+  <div class="seg three scheme">
+   <button class="on">Deutschfreundlich</button>
+   <button>IAST</button>
+   <button>Aus</button>
+  </div>
+  <small class="muted">Deutschfreundlich z. B. „pani“ · IAST z. B. „pānī“</small>
+ </section>
+ <section class="grp"><h3>Zeichengenauigkeit</h3>
+  <div class="slider"><div class="trk"><i style="width:50%"></i><b style="left:50%"></b></div><div class="ticks"><span>Locker</span><span>Mittel</span><span>Streng</span></div></div>
+  <small class="muted">Mittel: Schwelle 70 %. Die Lösung siehst du immer.</small>
+ </section>
+ <section class="grp"><h3>Tagesziel</h3>
+  <div class="step"><button aria-label="Weniger">–</button><div><b>15</b> Min pro Tag</div><button aria-label="Mehr">+</button></div>
+ </section>
+</div>
+<nav class="bnav"><a class=""><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b>Heute</b></a><a class="on"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Einstellungen</b></a></nav></div></div></div></body></html>

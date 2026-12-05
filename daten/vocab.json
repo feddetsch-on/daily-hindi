@@ -1,0 +1,7900 @@
+[
+  {
+    "id": "vocab.0001",
+    "hi": "मैं",
+    "translit": {
+      "de": "main",
+      "iast": "maiṃ"
+    },
+    "de": [
+      "ich"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "मैं भूखा हूँ।",
+      "translit": {
+        "de": "main bhukha hun.",
+        "iast": "maiṃ bhūkhā hūṃ."
+      },
+      "de": "Ich bin hungrig."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0002",
+    "hi": "तुम",
+    "translit": {
+      "de": "tum",
+      "iast": "tum"
+    },
+    "de": [
+      "du, ihr (vertraut)"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik",
+      "register-vertraut"
+    ],
+    "example": {
+      "hi": "तुम कहाँ हो?",
+      "translit": {
+        "de": "tum kahan ho?",
+        "iast": "tum kahāṃ ho?"
+      },
+      "de": "Wo bist du?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Vertraute Anrede; in den Dialogen des Pakets wird standardmäßig आप benutzt.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0003",
+    "hi": "आप",
+    "translit": {
+      "de": "ap",
+      "iast": "āp"
+    },
+    "de": [
+      "Sie",
+      "ihr (höflich)"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core",
+      "register-hoeflich"
+    ],
+    "example": {
+      "hi": "आप कैसे हैं?",
+      "translit": {
+        "de": "ap kaise hain?",
+        "iast": "āp kaise haiṃ?"
+      },
+      "de": "Wie geht es Ihnen?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "aap"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0004",
+    "hi": "वह",
+    "translit": {
+      "de": "wah",
+      "iast": "vah"
+    },
+    "de": [
+      "er",
+      "sie",
+      "es",
+      "jener"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "वह मेरे पिताजी हैं।",
+      "translit": {
+        "de": "wah mere pitadschi hain.",
+        "iast": "vah mere pitājī haiṃ."
+      },
+      "de": "Das ist mein Vater."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Dritte Person fern; Formen im Obliquus: उस / उन.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0005",
+    "hi": "यह",
+    "translit": {
+      "de": "jah",
+      "iast": "yah"
+    },
+    "de": [
+      "dies",
+      "er",
+      "sie",
+      "es"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "यह क्या है?",
+      "translit": {
+        "de": "jah kja hai?",
+        "iast": "yah kyā hai?"
+      },
+      "de": "Was ist das?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Dritte Person nah; Obliquus: इस / इन.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0006",
+    "hi": "हम",
+    "translit": {
+      "de": "ham",
+      "iast": "ham"
+    },
+    "de": [
+      "wir"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "शाम को हम बगीचे में बैठते हैं।",
+      "translit": {
+        "de": "scham ko ham bagitsche men baithte hain.",
+        "iast": "śām ko ham bagīce meṃ baiṭhte haiṃ."
+      },
+      "de": "Abends sitzen wir im Garten."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0007",
+    "hi": "वे",
+    "translit": {
+      "de": "we",
+      "iast": "ve"
+    },
+    "de": [
+      "sie (Plural)"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "वे मेरे चाचा और चाची हैं।",
+      "translit": {
+        "de": "we mere tschatscha aur tschatschi hain.",
+        "iast": "ve mere cācā aur cācī haiṃ."
+      },
+      "de": "Das sind mein Onkel und meine Tante."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0008",
+    "hi": "ये",
+    "translit": {
+      "de": "je",
+      "iast": "ye"
+    },
+    "de": [
+      "diese (Plural)"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "ये मेरी माँ हैं।",
+      "translit": {
+        "de": "je meri man hain.",
+        "iast": "ye merī māṃ haiṃ."
+      },
+      "de": "Das ist meine Mutter."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0009",
+    "hi": "मेरा",
+    "translit": {
+      "de": "mera",
+      "iast": "merā"
+    },
+    "de": [
+      "mein"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "यह मेरा घर है।",
+      "translit": {
+        "de": "jah mera ghar hai.",
+        "iast": "yah merā ghar hai."
+      },
+      "de": "Das ist mein Haus."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "meraa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich nach Genus/Zahl: मेरा, मेरी, मेरे.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0010",
+    "hi": "आपका",
+    "translit": {
+      "de": "apka",
+      "iast": "āpkā"
+    },
+    "de": [
+      "Ihr"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik",
+      "register-hoeflich"
+    ],
+    "example": {
+      "hi": "आपके घर में कितने लोग हैं?",
+      "translit": {
+        "de": "apke ghar men kitne log hain?",
+        "iast": "āpke ghar meṃ kitne log haiṃ?"
+      },
+      "de": "Wie viele Leute sind in Ihrem Haus?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "aapkaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: आपका, आपकी, आपके.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0011",
+    "hi": "हमारा",
+    "translit": {
+      "de": "hamara",
+      "iast": "hamārā"
+    },
+    "de": [
+      "unser"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "हमारे घर में पाँच लोग हैं।",
+      "translit": {
+        "de": "hamare ghar men pantsch log hain.",
+        "iast": "hamāre ghar meṃ pāñc log haiṃ."
+      },
+      "de": "In unserem Haus sind fünf Leute."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "hamaaraa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: हमारा, हमारी, हमारे.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0012",
+    "hi": "उसका",
+    "translit": {
+      "de": "uska",
+      "iast": "uskā"
+    },
+    "de": [
+      "sein",
+      "ihr"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "उसके पास चाबी है।",
+      "translit": {
+        "de": "uske pas tschabi hai.",
+        "iast": "uske pās cābī hai."
+      },
+      "de": "Er hat den Schlüssel."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "uskaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: उसका, उसकी, उसके (nicht nach dem Geschlecht des Besitzers).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0013",
+    "hi": "कौन",
+    "translit": {
+      "de": "kaun",
+      "iast": "kaun"
+    },
+    "de": [
+      "wer"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "frage",
+      "core"
+    ],
+    "example": {
+      "hi": "यह कौन है?",
+      "translit": {
+        "de": "jah kaun hai?",
+        "iast": "yah kaun hai?"
+      },
+      "de": "Wer ist das?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0014",
+    "hi": "क्या",
+    "translit": {
+      "de": "kja",
+      "iast": "kyā"
+    },
+    "de": [
+      "was",
+      "(Fragepartikel)"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "frage",
+      "core"
+    ],
+    "example": {
+      "hi": "यह क्या है?",
+      "translit": {
+        "de": "jah kja hai?",
+        "iast": "yah kyā hai?"
+      },
+      "de": "Was ist das?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kjaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Steht auch am Satzanfang als Partikel einer Ja/Nein-Frage.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0015",
+    "hi": "कहाँ",
+    "translit": {
+      "de": "kahan",
+      "iast": "kahāṃ"
+    },
+    "de": [
+      "wo"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "frage",
+      "core"
+    ],
+    "example": {
+      "hi": "आप कहाँ रहते हैं?",
+      "translit": {
+        "de": "ap kahan rahte hain?",
+        "iast": "āp kahāṃ rahte haiṃ?"
+      },
+      "de": "Wo wohnen Sie?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kahaan"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0016",
+    "hi": "कब",
+    "translit": {
+      "de": "kab",
+      "iast": "kab"
+    },
+    "de": [
+      "wann"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "frage"
+    ],
+    "example": {
+      "hi": "वह कब आते हैं?",
+      "translit": {
+        "de": "wah kab ate hain?",
+        "iast": "vah kab āte haiṃ?"
+      },
+      "de": "Wann kommt er?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0017",
+    "hi": "कैसा",
+    "translit": {
+      "de": "kaisa",
+      "iast": "kaisā"
+    },
+    "de": [
+      "wie beschaffen",
+      "wie"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik",
+      "frage"
+    ],
+    "example": {
+      "hi": "आप कैसे हैं?",
+      "translit": {
+        "de": "ap kaise hain?",
+        "iast": "āp kaise haiṃ?"
+      },
+      "de": "Wie geht es Ihnen?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kaisaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: कैसा, कैसी, कैसे. कैसे (unverändert) heißt auch „wie (auf welche Art)“.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0018",
+    "hi": "कितना",
+    "translit": {
+      "de": "kitna",
+      "iast": "kitnā"
+    },
+    "de": [
+      "wie viel"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik",
+      "frage"
+    ],
+    "example": {
+      "hi": "आपके घर में कितने लोग हैं?",
+      "translit": {
+        "de": "apke ghar men kitne log hain?",
+        "iast": "āpke ghar meṃ kitne log haiṃ?"
+      },
+      "de": "Wie viele Leute sind in Ihrem Haus?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kitnaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: कितना, कितनी, कितने (bei Zählbarem: wie viele).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0019",
+    "hi": "यहाँ",
+    "translit": {
+      "de": "jahan",
+      "iast": "yahāṃ"
+    },
+    "de": [
+      "hier"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "ort",
+      "core"
+    ],
+    "example": {
+      "hi": "यहाँ बैठिए।",
+      "translit": {
+        "de": "jahan baithije.",
+        "iast": "yahāṃ baiṭhiye."
+      },
+      "de": "Setzen Sie sich bitte hierher."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "jahaan"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0020",
+    "hi": "वहाँ",
+    "translit": {
+      "de": "wahan",
+      "iast": "vahāṃ"
+    },
+    "de": [
+      "dort"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "ort"
+    ],
+    "example": {
+      "hi": "वहाँ मेरा कमरा है।",
+      "translit": {
+        "de": "wahan mera kamra hai.",
+        "iast": "vahāṃ merā kamrā hai."
+      },
+      "de": "Dort ist mein Zimmer."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "wahaan"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0021",
+    "hi": "में",
+    "translit": {
+      "de": "men",
+      "iast": "meṃ"
+    },
+    "de": [
+      "in",
+      "an (Zeitpunkt)"
+    ],
+    "pos": "postp",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "दादी रसोई में हैं।",
+      "translit": {
+        "de": "dadi rasoi men hain.",
+        "iast": "dādī rasoī meṃ haiṃ."
+      },
+      "de": "Großmutter ist in der Küche."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0022",
+    "hi": "पर",
+    "translit": {
+      "de": "par",
+      "iast": "par"
+    },
+    "de": [
+      "auf",
+      "an",
+      "bei"
+    ],
+    "pos": "postp",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "मेज़ पर किताब है।",
+      "translit": {
+        "de": "mes par kitab hai.",
+        "iast": "mez par kitāb hai."
+      },
+      "de": "Auf dem Tisch ist ein Buch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "घर पर = zu Hause.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0023",
+    "hi": "का",
+    "translit": {
+      "de": "ka",
+      "iast": "kā"
+    },
+    "de": [
+      "von",
+      "(Besitz, Genitiv)"
+    ],
+    "pos": "postp",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "कुर्सी मेज़ के पास है।",
+      "translit": {
+        "de": "kursi mes ke pas hai.",
+        "iast": "kursī mez ke pās hai."
+      },
+      "de": "Der Stuhl steht beim Tisch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: का, की, के (richtet sich nach dem Besitztum).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0024",
+    "hi": "को",
+    "translit": {
+      "de": "ko",
+      "iast": "ko"
+    },
+    "de": [
+      "(Dativ/Akkusativ)",
+      "zu",
+      "um (Tageszeit)"
+    ],
+    "pos": "postp",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "माँ बच्चे को दूध देती हैं।",
+      "translit": {
+        "de": "man batschtsche ko dudh deti hain.",
+        "iast": "māṃ bacce ko dūdh detī haiṃ."
+      },
+      "de": "Mutter gibt dem Kind Milch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0025",
+    "hi": "से",
+    "translit": {
+      "de": "se",
+      "iast": "se"
+    },
+    "de": [
+      "von",
+      "aus",
+      "mit"
+    ],
+    "pos": "postp",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "माँ पानी से बर्तन धोती हैं।",
+      "translit": {
+        "de": "man pani se bartan dhoti hain.",
+        "iast": "māṃ pānī se bartan dhotī haiṃ."
+      },
+      "de": "Mutter wäscht das Geschirr mit Wasser."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0026",
+    "hi": "साथ",
+    "translit": {
+      "de": "sath",
+      "iast": "sāth"
+    },
+    "de": [
+      "zusammen",
+      "mit"
+    ],
+    "pos": "postp",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "रात को हम सब साथ खाना खाते हैं।",
+      "translit": {
+        "de": "rat ko ham sab sath khana khate hain.",
+        "iast": "rāt ko ham sab sāth khānā khāte haiṃ."
+      },
+      "de": "Abends essen wir alle zusammen."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "saath"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Als Postposition: X के साथ = mit X; allein: साथ = zusammen.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0027",
+    "hi": "पास",
+    "translit": {
+      "de": "pas",
+      "iast": "pās"
+    },
+    "de": [
+      "bei",
+      "nahe",
+      "in der Nähe von"
+    ],
+    "pos": "postp",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "उसके पास चाबी है।",
+      "translit": {
+        "de": "uske pas tschabi hai.",
+        "iast": "uske pās cābī hai."
+      },
+      "de": "Er hat den Schlüssel."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "paas"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "X के पास = bei/nahe X; मेरे पास … है = ich habe … (Besitz).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0028",
+    "hi": "बजे",
+    "translit": {
+      "de": "badsche",
+      "iast": "baje"
+    },
+    "de": [
+      "Uhr (bei Uhrzeiten)"
+    ],
+    "pos": "other",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zeit"
+    ],
+    "example": {
+      "hi": "मैं सुबह छह बजे उठता हूँ।",
+      "translit": {
+        "de": "main subah tschhah badsche uthta hun.",
+        "iast": "maiṃ subah chah baje uṭhtā hūṃ."
+      },
+      "de": "Ich stehe morgens um sechs Uhr auf."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Nach der Zahl: छह बजे = um sechs Uhr.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0029",
+    "hi": "और",
+    "translit": {
+      "de": "aur",
+      "iast": "aur"
+    },
+    "de": [
+      "und",
+      "mehr"
+    ],
+    "pos": "other",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "बाथरूम में साबुन और तौलिया है।",
+      "translit": {
+        "de": "bathrum men sabun aur taulija hai.",
+        "iast": "bāthrūm meṃ sābun aur tauliyā hai."
+      },
+      "de": "Im Badezimmer sind Seife und ein Handtuch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0030",
+    "hi": "लेकिन",
+    "translit": {
+      "de": "lekin",
+      "iast": "lekin"
+    },
+    "de": [
+      "aber"
+    ],
+    "pos": "other",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "घर छोटा है, लेकिन साफ़ है।",
+      "translit": {
+        "de": "ghar tschhota hai, lekin saf hai.",
+        "iast": "ghar choṭā hai, lekin sāf hai."
+      },
+      "de": "Das Haus ist klein, aber sauber."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0031",
+    "hi": "या",
+    "translit": {
+      "de": "ja",
+      "iast": "yā"
+    },
+    "de": [
+      "oder"
+    ],
+    "pos": "other",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "ठंडा पानी या गर्म पानी?",
+      "translit": {
+        "de": "thanda pani ja garm pani?",
+        "iast": "ṭhaṇḍā pānī yā garm pānī?"
+      },
+      "de": "Kaltes oder warmes Wasser?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "jaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0032",
+    "hi": "भी",
+    "translit": {
+      "de": "bhi",
+      "iast": "bhī"
+    },
+    "de": [
+      "auch"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरी बहन भी पढ़ती है।",
+      "translit": {
+        "de": "meri bahan bhi parhti hai.",
+        "iast": "merī bahan bhī paṛhtī hai."
+      },
+      "de": "Meine Schwester lernt auch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "bhii"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0033",
+    "hi": "नहीं",
+    "translit": {
+      "de": "nahin",
+      "iast": "nahīṃ"
+    },
+    "de": [
+      "nicht",
+      "nein"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "पिताजी घर पर नहीं हैं।",
+      "translit": {
+        "de": "pitadschi ghar par nahin hain.",
+        "iast": "pitājī ghar par nahīṃ haiṃ."
+      },
+      "de": "Vater ist nicht zu Hause."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "nahiin"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0034",
+    "hi": "हाँ",
+    "translit": {
+      "de": "han",
+      "iast": "hāṃ"
+    },
+    "de": [
+      "ja"
+    ],
+    "pos": "other",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "जी हाँ, कृपया।",
+      "translit": {
+        "de": "dschi han, kripaja.",
+        "iast": "jī hāṃ, kr̥payā."
+      },
+      "de": "Ja, bitte."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "haan"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0035",
+    "hi": "जी",
+    "translit": {
+      "de": "dschi",
+      "iast": "jī"
+    },
+    "de": [
+      "(Höflichkeitspartikel)",
+      "ja (höflich)"
+    ],
+    "pos": "other",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "register-hoeflich"
+    ],
+    "example": {
+      "hi": "जी हाँ, कृपया।",
+      "translit": {
+        "de": "dschi han, kripaja.",
+        "iast": "jī hāṃ, kr̥payā."
+      },
+      "de": "Ja, bitte."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "dschii"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Nach Namen/Verwandtschaftsbezeichnungen und allein als höfliches „ja“ (जी हाँ).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0036",
+    "hi": "नमस्ते",
+    "translit": {
+      "de": "namaste",
+      "iast": "namaste"
+    },
+    "de": [
+      "Guten Tag",
+      "Hallo",
+      "Auf Wiedersehen"
+    ],
+    "pos": "other",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "begruessung",
+      "core"
+    ],
+    "example": {
+      "hi": "नमस्ते! धन्यवाद।",
+      "translit": {
+        "de": "namaste! dhanjawad.",
+        "iast": "namaste! dhanyavād."
+      },
+      "de": "Guten Tag! Danke."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0037",
+    "hi": "धन्यवाद",
+    "translit": {
+      "de": "dhanjawad",
+      "iast": "dhanyavād"
+    },
+    "de": [
+      "danke"
+    ],
+    "pos": "other",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "hoeflichkeit",
+      "core"
+    ],
+    "example": {
+      "hi": "मैं ठीक हूँ, धन्यवाद।",
+      "translit": {
+        "de": "main thik hun, dhanjawad.",
+        "iast": "maiṃ ṭhīk hūṃ, dhanyavād."
+      },
+      "de": "Mir geht es gut, danke."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "dhanjawaad"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Gebräuchlich ist auch शुक्रिया (nicht im Paket).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0038",
+    "hi": "कृपया",
+    "translit": {
+      "de": "kripaja",
+      "iast": "kr̥payā"
+    },
+    "de": [
+      "bitte"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "hoeflichkeit"
+    ],
+    "example": {
+      "hi": "कृपया दरवाज़ा खोलिए।",
+      "translit": {
+        "de": "kripaja darwasa kholije.",
+        "iast": "kr̥payā darvāzā kholiye."
+      },
+      "de": "Bitte öffnen Sie die Tür."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kripajaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Bitte vor einer Aufforderung; „bitte“ als Antwort auf Dank wird anders ausgedrückt.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0039",
+    "hi": "ठीक",
+    "translit": {
+      "de": "thik",
+      "iast": "ṭhīk"
+    },
+    "de": [
+      "in Ordnung",
+      "gut",
+      "richtig"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "alltag",
+      "core"
+    ],
+    "example": {
+      "hi": "मैं ठीक हूँ, धन्यवाद।",
+      "translit": {
+        "de": "main thik hun, dhanjawad.",
+        "iast": "maiṃ ṭhīk hūṃ, dhanyavād."
+      },
+      "de": "Mir geht es gut, danke."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "thiik"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "ठीक है = in Ordnung / okay.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0040",
+    "hi": "हर",
+    "translit": {
+      "de": "har",
+      "iast": "har"
+    },
+    "de": [
+      "jeder"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "दादी हर दिन सुबह जल्दी उठती हैं।",
+      "translit": {
+        "de": "dadi har din subah dschaldi uthti hain.",
+        "iast": "dādī har din subah jaldī uṭhtī haiṃ."
+      },
+      "de": "Großmutter steht jeden Tag früh auf."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Unveränderlich, steht vor dem Singular: हर दिन = jeden Tag.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0041",
+    "hi": "सब",
+    "translit": {
+      "de": "sab",
+      "iast": "sab"
+    },
+    "de": [
+      "alle",
+      "alles"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "रात को हम सब साथ खाना खाते हैं।",
+      "translit": {
+        "de": "rat ko ham sab sath khana khate hain.",
+        "iast": "rāt ko ham sab sāth khānā khāte haiṃ."
+      },
+      "de": "Abends essen wir alle zusammen."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0042",
+    "hi": "कुछ",
+    "translit": {
+      "de": "kutschh",
+      "iast": "kuch"
+    },
+    "de": [
+      "etwas",
+      "einige"
+    ],
+    "pos": "pron",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "मेज़ पर कुछ किताबें हैं।",
+      "translit": {
+        "de": "mes par kutschh kitaben hain.",
+        "iast": "mez par kuch kitābeṃ haiṃ."
+      },
+      "de": "Auf dem Tisch sind einige Bücher."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0043",
+    "hi": "बहुत",
+    "translit": {
+      "de": "bahut",
+      "iast": "bahut"
+    },
+    "de": [
+      "sehr",
+      "viel"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "grammatik",
+      "core"
+    ],
+    "example": {
+      "hi": "कमरा बहुत बड़ा है।",
+      "translit": {
+        "de": "kamra bahut bara hai.",
+        "iast": "kamrā bahut baṛā hai."
+      },
+      "de": "Das Zimmer ist sehr groß."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0044",
+    "hi": "थोड़ा",
+    "translit": {
+      "de": "thora",
+      "iast": "thoṛā"
+    },
+    "de": [
+      "ein wenig",
+      "wenig"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "grammatik"
+    ],
+    "example": {
+      "hi": "मुझे थोड़ा पानी चाहिए।",
+      "translit": {
+        "de": "mudschhe thora pani tschahije.",
+        "iast": "mujhe thoṛā pānī cāhiye."
+      },
+      "de": "Ich brauche ein wenig Wasser."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "thoraa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: थोड़ा, थोड़ी, थोड़े.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0045",
+    "hi": "अब",
+    "translit": {
+      "de": "ab",
+      "iast": "ab"
+    },
+    "de": [
+      "jetzt"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zeit"
+    ],
+    "example": {
+      "hi": "अब मैं घर पर हूँ।",
+      "translit": {
+        "de": "ab main ghar par hun.",
+        "iast": "ab maiṃ ghar par hūṃ."
+      },
+      "de": "Jetzt bin ich zu Hause."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0046",
+    "hi": "अभी",
+    "translit": {
+      "de": "abhi",
+      "iast": "abhī"
+    },
+    "de": [
+      "jetzt gleich",
+      "gerade eben"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zeit"
+    ],
+    "example": {
+      "hi": "माँ अभी रसोई में हैं।",
+      "translit": {
+        "de": "man abhi rasoi men hain.",
+        "iast": "māṃ abhī rasoī meṃ haiṃ."
+      },
+      "de": "Mutter ist gerade in der Küche."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "abhii"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0047",
+    "hi": "फिर",
+    "translit": {
+      "de": "phir",
+      "iast": "phir"
+    },
+    "de": [
+      "dann",
+      "wieder"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zeit"
+    ],
+    "example": {
+      "hi": "फिर आप क्या करते हैं?",
+      "translit": {
+        "de": "phir ap kja karte hain?",
+        "iast": "phir āp kyā karte haiṃ?"
+      },
+      "de": "Was machen Sie dann?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0048",
+    "hi": "आज",
+    "translit": {
+      "de": "adsch",
+      "iast": "āj"
+    },
+    "de": [
+      "heute"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zeit",
+      "core"
+    ],
+    "example": {
+      "hi": "आज मेरे चाचा आ रहे हैं।",
+      "translit": {
+        "de": "adsch mere tschatscha a rahe hain.",
+        "iast": "āj mere cācā ā rahe haiṃ."
+      },
+      "de": "Heute kommt mein Onkel."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "aadsch"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0049",
+    "hi": "कल",
+    "translit": {
+      "de": "kal",
+      "iast": "kal"
+    },
+    "de": [
+      "gestern",
+      "morgen"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zeit"
+    ],
+    "example": {
+      "hi": "कल मैं घर पर था।",
+      "translit": {
+        "de": "kal main ghar par tha.",
+        "iast": "kal maiṃ ghar par thā."
+      },
+      "de": "Gestern war ich zu Hause."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Bedeutet gestern UND morgen; die Zeitform des Satzes klärt es.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0050",
+    "hi": "हमेशा",
+    "translit": {
+      "de": "hamescha",
+      "iast": "hameśā"
+    },
+    "de": [
+      "immer"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zeit"
+    ],
+    "example": {
+      "hi": "दादी हमेशा रसोई में हैं।",
+      "translit": {
+        "de": "dadi hamescha rasoi men hain.",
+        "iast": "dādī hameśā rasoī meṃ haiṃ."
+      },
+      "de": "Großmutter ist immer in der Küche."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "hameschaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0051",
+    "hi": "जल्दी",
+    "translit": {
+      "de": "dschaldi",
+      "iast": "jaldī"
+    },
+    "de": [
+      "früh",
+      "schnell"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zeit"
+    ],
+    "example": {
+      "hi": "दादी हर दिन सुबह जल्दी उठती हैं।",
+      "translit": {
+        "de": "dadi har din subah dschaldi uthti hain.",
+        "iast": "dādī har din subah jaldī uṭhtī haiṃ."
+      },
+      "de": "Großmutter steht jeden Tag früh auf."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "dschaldii"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0052",
+    "hi": "धीरे",
+    "translit": {
+      "de": "dhire",
+      "iast": "dhīre"
+    },
+    "de": [
+      "langsam"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "alltag"
+    ],
+    "example": {
+      "hi": "धीरे बोलिए।",
+      "translit": {
+        "de": "dhire bolije.",
+        "iast": "dhīre boliye."
+      },
+      "de": "Sprechen Sie bitte langsam."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "dhiire"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0053",
+    "hi": "ऊपर",
+    "translit": {
+      "de": "upar",
+      "iast": "ūpar"
+    },
+    "de": [
+      "oben",
+      "hinauf"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "ort",
+      "zuhause"
+    ],
+    "example": {
+      "hi": "ऊपर छत है और नीचे आँगन है।",
+      "translit": {
+        "de": "upar tschhat hai aur nitsche angan hai.",
+        "iast": "ūpar chat hai aur nīce āṅgan hai."
+      },
+      "de": "Oben ist das Dach, unten ist der Hof."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "uupar"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0054",
+    "hi": "नीचे",
+    "translit": {
+      "de": "nitsche",
+      "iast": "nīce"
+    },
+    "de": [
+      "unten",
+      "hinunter"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "ort",
+      "zuhause"
+    ],
+    "example": {
+      "hi": "ऊपर छत है और नीचे आँगन है।",
+      "translit": {
+        "de": "upar tschhat hai aur nitsche angan hai.",
+        "iast": "ūpar chat hai aur nīce āṅgan hai."
+      },
+      "de": "Oben ist das Dach, unten ist der Hof."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "niitsche"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0055",
+    "hi": "अंदर",
+    "translit": {
+      "de": "andar",
+      "iast": "andar"
+    },
+    "de": [
+      "drinnen",
+      "hinein"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "ort",
+      "zuhause"
+    ],
+    "example": {
+      "hi": "आइए, अंदर आइए।",
+      "translit": {
+        "de": "aije, andar aije.",
+        "iast": "āiye, andar āiye."
+      },
+      "de": "Kommen Sie, treten Sie ein."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0056",
+    "hi": "बाहर",
+    "translit": {
+      "de": "bahar",
+      "iast": "bāhar"
+    },
+    "de": [
+      "draußen",
+      "hinaus"
+    ],
+    "pos": "adv",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "ort",
+      "zuhause"
+    ],
+    "example": {
+      "hi": "बच्चे घर के बाहर खेलते हैं।",
+      "translit": {
+        "de": "batschtsche ghar ke bahar khelte hain.",
+        "iast": "bacce ghar ke bāhar khelte haiṃ."
+      },
+      "de": "Die Kinder spielen vor dem Haus."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "baahar"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0057",
+    "hi": "एक",
+    "translit": {
+      "de": "ek",
+      "iast": "ek"
+    },
+    "de": [
+      "eins"
+    ],
+    "pos": "num",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zahl",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरी एक बहन है।",
+      "translit": {
+        "de": "meri ek bahan hai.",
+        "iast": "merī ek bahan hai."
+      },
+      "de": "Ich habe eine Schwester."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Auch unbestimmter Artikel „ein/eine“.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0058",
+    "hi": "दो",
+    "translit": {
+      "de": "do",
+      "iast": "do"
+    },
+    "de": [
+      "zwei"
+    ],
+    "pos": "num",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zahl",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरे दो भाई हैं।",
+      "translit": {
+        "de": "mere do bhai hain.",
+        "iast": "mere do bhāī haiṃ."
+      },
+      "de": "Ich habe zwei Brüder."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0059",
+    "hi": "तीन",
+    "translit": {
+      "de": "tin",
+      "iast": "tīn"
+    },
+    "de": [
+      "drei"
+    ],
+    "pos": "num",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zahl",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरे घर में तीन कमरे हैं।",
+      "translit": {
+        "de": "mere ghar men tin kamre hain.",
+        "iast": "mere ghar meṃ tīn kamre haiṃ."
+      },
+      "de": "In meinem Haus sind drei Zimmer."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tiin"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0060",
+    "hi": "चार",
+    "translit": {
+      "de": "tschar",
+      "iast": "cār"
+    },
+    "de": [
+      "vier"
+    ],
+    "pos": "num",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zahl",
+      "core"
+    ],
+    "example": {
+      "hi": "मेज़ के पास चार कुर्सियाँ हैं।",
+      "translit": {
+        "de": "mes ke pas tschar kursijan hain.",
+        "iast": "mez ke pās cār kursiyāṃ haiṃ."
+      },
+      "de": "Beim Tisch stehen vier Stühle."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tschaar"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0061",
+    "hi": "पाँच",
+    "translit": {
+      "de": "pantsch",
+      "iast": "pāñc"
+    },
+    "de": [
+      "fünf"
+    ],
+    "pos": "num",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zahl",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरे घर में पाँच लोग हैं।",
+      "translit": {
+        "de": "mere ghar men pantsch log hain.",
+        "iast": "mere ghar meṃ pāñc log haiṃ."
+      },
+      "de": "In meinem Haus sind fünf Leute."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "paantsch"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0062",
+    "hi": "छह",
+    "translit": {
+      "de": "tschhah",
+      "iast": "chah"
+    },
+    "de": [
+      "sechs"
+    ],
+    "pos": "num",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zahl",
+      "core"
+    ],
+    "example": {
+      "hi": "मैं सुबह छह बजे उठता हूँ।",
+      "translit": {
+        "de": "main subah tschhah badsche uthta hun.",
+        "iast": "maiṃ subah chah baje uṭhtā hūṃ."
+      },
+      "de": "Ich stehe morgens um sechs Uhr auf."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Auch छः/छे geschrieben.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0063",
+    "hi": "सात",
+    "translit": {
+      "de": "sat",
+      "iast": "sāt"
+    },
+    "de": [
+      "sieben"
+    ],
+    "pos": "num",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zahl"
+    ],
+    "example": {
+      "hi": "हम शाम को सात बजे खाना खाते हैं।",
+      "translit": {
+        "de": "ham scham ko sat badsche khana khate hain.",
+        "iast": "ham śām ko sāt baje khānā khāte haiṃ."
+      },
+      "de": "Wir essen abends um sieben Uhr."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "saat"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0064",
+    "hi": "आठ",
+    "translit": {
+      "de": "ath",
+      "iast": "āṭh"
+    },
+    "de": [
+      "acht"
+    ],
+    "pos": "num",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zahl"
+    ],
+    "example": {
+      "hi": "बच्चे आठ बजे सोते हैं।",
+      "translit": {
+        "de": "batschtsche ath badsche sote hain.",
+        "iast": "bacce āṭh baje sote haiṃ."
+      },
+      "de": "Die Kinder schlafen um acht Uhr."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "aath"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0065",
+    "hi": "परिवार",
+    "translit": {
+      "de": "pariwar",
+      "iast": "parivār"
+    },
+    "de": [
+      "Familie"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरा परिवार बड़ा है।",
+      "translit": {
+        "de": "mera pariwar bara hai.",
+        "iast": "merā parivār baṛā hai."
+      },
+      "de": "Meine Familie ist groß."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "pariwaar"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Familie"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0066",
+    "hi": "माँ",
+    "translit": {
+      "de": "man",
+      "iast": "māṃ"
+    },
+    "de": [
+      "Mutter"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "core"
+    ],
+    "example": {
+      "hi": "ये मेरी माँ हैं।",
+      "translit": {
+        "de": "je meri man hain.",
+        "iast": "ye merī māṃ haiṃ."
+      },
+      "de": "Das ist meine Mutter."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "maan"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Mutter"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0067",
+    "hi": "पिता",
+    "translit": {
+      "de": "pita",
+      "iast": "pitā"
+    },
+    "de": [
+      "Vater"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरे पिता घर पर हैं।",
+      "translit": {
+        "de": "mere pita ghar par hain.",
+        "iast": "mere pitā ghar par haiṃ."
+      },
+      "de": "Mein Vater ist zu Hause."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "pitaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Vater"
+      ]
+    },
+    "notes": "Anrede/Erwähnung höflich oft पिताजी.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0068",
+    "hi": "पिताजी",
+    "translit": {
+      "de": "pitadschi",
+      "iast": "pitājī"
+    },
+    "de": [
+      "Vater",
+      "Papa (respektvoll)"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "core",
+      "register-hoeflich"
+    ],
+    "example": {
+      "hi": "वह मेरे पिताजी हैं।",
+      "translit": {
+        "de": "wah mere pitadschi hain.",
+        "iast": "vah mere pitājī haiṃ."
+      },
+      "de": "Das ist mein Vater."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "pitaadschi",
+        "pitaadschii"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Vater"
+      ]
+    },
+    "notes": "Respektvolle Form mit जी (hier als eigenes Wort geführt).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0069",
+    "hi": "भाई",
+    "translit": {
+      "de": "bhai",
+      "iast": "bhāī"
+    },
+    "de": [
+      "Bruder"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरे दो भाई हैं।",
+      "translit": {
+        "de": "mere do bhai hain.",
+        "iast": "mere do bhāī haiṃ."
+      },
+      "de": "Ich habe zwei Brüder."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "bhaai",
+        "bhaaii"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Bruder"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0070",
+    "hi": "बहन",
+    "translit": {
+      "de": "bahan",
+      "iast": "bahan"
+    },
+    "de": [
+      "Schwester"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरी एक बहन है।",
+      "translit": {
+        "de": "meri ek bahan hai.",
+        "iast": "merī ek bahan hai."
+      },
+      "de": "Ich habe eine Schwester."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "die Schwester"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0071",
+    "hi": "दादा",
+    "translit": {
+      "de": "dada",
+      "iast": "dādā"
+    },
+    "de": [
+      "Großvater (väterlicherseits)"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "दादाजी बगीचे में बैठे हैं।",
+      "translit": {
+        "de": "dadadschi bagitsche men baithe hain.",
+        "iast": "dādājī bagīce meṃ baiṭhe haiṃ."
+      },
+      "de": "Großvater sitzt im Garten."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "daadaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Großvater (väterlicherseits)"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0072",
+    "hi": "दादी",
+    "translit": {
+      "de": "dadi",
+      "iast": "dādī"
+    },
+    "de": [
+      "Großmutter (väterlicherseits)"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "दादी रसोई में हैं।",
+      "translit": {
+        "de": "dadi rasoi men hain.",
+        "iast": "dādī rasoī meṃ haiṃ."
+      },
+      "de": "Großmutter ist in der Küche."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "daadi",
+        "daadii"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Großmutter (väterlicherseits)"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0073",
+    "hi": "नाना",
+    "translit": {
+      "de": "nana",
+      "iast": "nānā"
+    },
+    "de": [
+      "Großvater (mütterlicherseits)"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "नाना बगीचे में हैं।",
+      "translit": {
+        "de": "nana bagitsche men hain.",
+        "iast": "nānā bagīce meṃ haiṃ."
+      },
+      "de": "Der Großvater (mütterlicherseits) ist im Garten."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "naanaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Großvater (mütterlicherseits)"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0074",
+    "hi": "नानी",
+    "translit": {
+      "de": "nani",
+      "iast": "nānī"
+    },
+    "de": [
+      "Großmutter (mütterlicherseits)"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "नानी रसोई में खाना बनाती हैं।",
+      "translit": {
+        "de": "nani rasoi men khana banati hain.",
+        "iast": "nānī rasoī meṃ khānā banātī haiṃ."
+      },
+      "de": "Die Großmutter (mütterlicherseits) kocht in der Küche."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "naani",
+        "naanii"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Großmutter (mütterlicherseits)"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0075",
+    "hi": "बेटा",
+    "translit": {
+      "de": "beta",
+      "iast": "beṭā"
+    },
+    "de": [
+      "Sohn"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "मेरा बेटा कमरे में है।",
+      "translit": {
+        "de": "mera beta kamre men hai.",
+        "iast": "merā beṭā kamre meṃ hai."
+      },
+      "de": "Mein Sohn ist im Zimmer."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "betaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Sohn"
+      ]
+    },
+    "notes": "Auch liebevolle Anrede für Jungen/Kinder.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0076",
+    "hi": "बेटी",
+    "translit": {
+      "de": "beti",
+      "iast": "beṭī"
+    },
+    "de": [
+      "Tochter"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "बेटी कमरे में पढ़ती है।",
+      "translit": {
+        "de": "beti kamre men parhti hai.",
+        "iast": "beṭī kamre meṃ paṛhtī hai."
+      },
+      "de": "Die Tochter lernt im Zimmer."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "betii"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Tochter"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0077",
+    "hi": "पति",
+    "translit": {
+      "de": "pati",
+      "iast": "pati"
+    },
+    "de": [
+      "Ehemann"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "मेरे पति घर पर हैं।",
+      "translit": {
+        "de": "mere pati ghar par hain.",
+        "iast": "mere pati ghar par haiṃ."
+      },
+      "de": "Mein Mann ist zu Hause."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "der Ehemann"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0078",
+    "hi": "पत्नी",
+    "translit": {
+      "de": "patni",
+      "iast": "patnī"
+    },
+    "de": [
+      "Ehefrau"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "मेरी पत्नी रसोई में है।",
+      "translit": {
+        "de": "meri patni rasoi men hai.",
+        "iast": "merī patnī rasoī meṃ hai."
+      },
+      "de": "Meine Frau ist in der Küche."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "patnii"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Ehefrau"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0079",
+    "hi": "बच्चा",
+    "translit": {
+      "de": "batschtscha",
+      "iast": "baccā"
+    },
+    "de": [
+      "Kind"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "core"
+    ],
+    "example": {
+      "hi": "बच्चा सो रहा है।",
+      "translit": {
+        "de": "batschtscha so raha hai.",
+        "iast": "baccā so rahā hai."
+      },
+      "de": "Das Kind schläft gerade."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "batschtschaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Kind"
+      ]
+    },
+    "notes": "Grammatisch maskulin (बच्चे = Kinder).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0080",
+    "hi": "चाचा",
+    "translit": {
+      "de": "tschatscha",
+      "iast": "cācā"
+    },
+    "de": [
+      "Onkel (Bruder des Vaters)"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "आज मेरे चाचा आ रहे हैं।",
+      "translit": {
+        "de": "adsch mere tschatscha a rahe hain.",
+        "iast": "āj mere cācā ā rahe haiṃ."
+      },
+      "de": "Heute kommt mein Onkel."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tschaatschaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Onkel (Bruder des Vaters)"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0081",
+    "hi": "चाची",
+    "translit": {
+      "de": "tschatschi",
+      "iast": "cācī"
+    },
+    "de": [
+      "Tante (Frau des Onkels väterlicherseits)"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "चाची आँगन में बैठी हैं।",
+      "translit": {
+        "de": "tschatschi angan men baithi hain.",
+        "iast": "cācī āṅgan meṃ baiṭhī haiṃ."
+      },
+      "de": "Die Tante sitzt im Hof."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tschaatschi",
+        "tschaatschii"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Tante (Frau des Onkels väterlicherseits)"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0082",
+    "hi": "मामा",
+    "translit": {
+      "de": "mama",
+      "iast": "māmā"
+    },
+    "de": [
+      "Onkel (Bruder der Mutter)"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "मेरे मामा आज घर आते हैं।",
+      "translit": {
+        "de": "mere mama adsch ghar ate hain.",
+        "iast": "mere māmā āj ghar āte haiṃ."
+      },
+      "de": "Mein Onkel kommt heute ins Haus."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "maamaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Onkel (Bruder der Mutter)"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0083",
+    "hi": "मौसी",
+    "translit": {
+      "de": "mausi",
+      "iast": "mausī"
+    },
+    "de": [
+      "Tante (Schwester der Mutter)"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "मेरी मौसी बहुत अच्छी हैं।",
+      "translit": {
+        "de": "meri mausi bahut atschtschhi hain.",
+        "iast": "merī mausī bahut acchī haiṃ."
+      },
+      "de": "Meine Tante ist sehr nett."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "mausii"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Tante (Schwester der Mutter)"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0084",
+    "hi": "मेहमान",
+    "translit": {
+      "de": "mehman",
+      "iast": "mehmān"
+    },
+    "de": [
+      "Gast"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "zuhause"
+    ],
+    "example": {
+      "hi": "घर में मेहमान हैं।",
+      "translit": {
+        "de": "ghar men mehman hain.",
+        "iast": "ghar meṃ mehmān haiṃ."
+      },
+      "de": "Im Haus sind Gäste."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "mehmaan"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Gast"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0085",
+    "hi": "लड़का",
+    "translit": {
+      "de": "larka",
+      "iast": "laṛkā"
+    },
+    "de": [
+      "Junge"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "लड़का आँगन में खेलता है।",
+      "translit": {
+        "de": "larka angan men khelta hai.",
+        "iast": "laṛkā āṅgan meṃ kheltā hai."
+      },
+      "de": "Der Junge spielt im Hof."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "larkaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Junge"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0086",
+    "hi": "लड़की",
+    "translit": {
+      "de": "larki",
+      "iast": "laṛkī"
+    },
+    "de": [
+      "Mädchen"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "लड़की कमरे में पढ़ती है।",
+      "translit": {
+        "de": "larki kamre men parhti hai.",
+        "iast": "laṛkī kamre meṃ paṛhtī hai."
+      },
+      "de": "Das Mädchen lernt im Zimmer."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "larkii"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Mädchen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0087",
+    "hi": "लोग",
+    "translit": {
+      "de": "log",
+      "iast": "log"
+    },
+    "de": [
+      "Leute"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरे घर में पाँच लोग हैं।",
+      "translit": {
+        "de": "mere ghar men pantsch log hain.",
+        "iast": "mere ghar meṃ pāñc log haiṃ."
+      },
+      "de": "In meinem Haus sind fünf Leute."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "die Leute"
+      ]
+    },
+    "notes": "Meist im Plural gebraucht (maskulin Plural); Singular ungebräuchlich.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0088",
+    "hi": "आदमी",
+    "translit": {
+      "de": "admi",
+      "iast": "ādmī"
+    },
+    "de": [
+      "Mann",
+      "Mensch"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "वह आदमी मेरे पिताजी हैं।",
+      "translit": {
+        "de": "wah admi mere pitadschi hain.",
+        "iast": "vah ādmī mere pitājī haiṃ."
+      },
+      "de": "Dieser Mann ist mein Vater."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "aadmi",
+        "aadmii"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Mann"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0089",
+    "hi": "औरत",
+    "translit": {
+      "de": "aurat",
+      "iast": "aurat"
+    },
+    "de": [
+      "Frau"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie"
+    ],
+    "example": {
+      "hi": "वह औरत मेरी माँ हैं।",
+      "translit": {
+        "de": "wah aurat meri man hain.",
+        "iast": "vah aurat merī māṃ haiṃ."
+      },
+      "de": "Diese Frau ist meine Mutter."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "die Frau"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0090",
+    "hi": "नाम",
+    "translit": {
+      "de": "nam",
+      "iast": "nām"
+    },
+    "de": [
+      "Name"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "alltag",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरी बहन का नाम सीमा है।",
+      "translit": {
+        "de": "meri bahan ka nam sima hai.",
+        "iast": "merī bahan kā nām sīmā hai."
+      },
+      "de": "Der Name meiner Schwester ist Seema."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "naam"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Name"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0091",
+    "hi": "राहुल",
+    "translit": {
+      "de": "rahul",
+      "iast": "rāhul"
+    },
+    "de": [
+      "Rahul (männlicher Vorname)"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "eigenname",
+      "familie"
+    ],
+    "example": {
+      "hi": "राहुल मेरा भाई है।",
+      "translit": {
+        "de": "rahul mera bhai hai.",
+        "iast": "rāhul merā bhāī hai."
+      },
+      "de": "Rahul ist mein Bruder."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "raahul"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Eigenname; gehört nicht in den SRS-Lernwortschatz (Tag eigenname).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0092",
+    "hi": "सीमा",
+    "translit": {
+      "de": "sima",
+      "iast": "sīmā"
+    },
+    "de": [
+      "Seema (weiblicher Vorname)"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "eigenname",
+      "familie"
+    ],
+    "example": {
+      "hi": "मेरी बहन का नाम सीमा है।",
+      "translit": {
+        "de": "meri bahan ka nam sima hai.",
+        "iast": "merī bahan kā nām sīmā hai."
+      },
+      "de": "Der Name meiner Schwester ist Seema."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "simaa",
+        "siimaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Eigenname; gehört nicht in den SRS-Lernwortschatz (Tag eigenname). Als Gattungswort heißt सीमा „Grenze“.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0093",
+    "hi": "घर",
+    "translit": {
+      "de": "ghar",
+      "iast": "ghar"
+    },
+    "de": [
+      "Haus",
+      "Zuhause"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "core"
+    ],
+    "example": {
+      "hi": "यह मेरा घर है।",
+      "translit": {
+        "de": "jah mera ghar hai.",
+        "iast": "yah merā ghar hai."
+      },
+      "de": "Das ist mein Haus."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "das Haus"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0094",
+    "hi": "कमरा",
+    "translit": {
+      "de": "kamra",
+      "iast": "kamrā"
+    },
+    "de": [
+      "Zimmer"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "core"
+    ],
+    "example": {
+      "hi": "कमरा बहुत बड़ा है।",
+      "translit": {
+        "de": "kamra bahut bara hai.",
+        "iast": "kamrā bahut baṛā hai."
+      },
+      "de": "Das Zimmer ist sehr groß."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kamraa"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Zimmer"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0095",
+    "hi": "रसोई",
+    "translit": {
+      "de": "rasoi",
+      "iast": "rasoī"
+    },
+    "de": [
+      "Küche"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "core"
+    ],
+    "example": {
+      "hi": "रसोई साफ़ है।",
+      "translit": {
+        "de": "rasoi saf hai.",
+        "iast": "rasoī sāf hai."
+      },
+      "de": "Die Küche ist sauber."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "rasoii"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Küche"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0096",
+    "hi": "बाथरूम",
+    "translit": {
+      "de": "bathrum",
+      "iast": "bāthrūm"
+    },
+    "de": [
+      "Badezimmer"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause"
+    ],
+    "example": {
+      "hi": "बाथरूम में साबुन और तौलिया है।",
+      "translit": {
+        "de": "bathrum men sabun aur taulija hai.",
+        "iast": "bāthrūm meṃ sābun aur tauliyā hai."
+      },
+      "de": "Im Badezimmer sind Seife und ein Handtuch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "baathrum",
+        "baathruum"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Badezimmer"
+      ]
+    },
+    "notes": "Lehnwort aus dem Englischen; Genus maskulin (für v1 festgelegt).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0097",
+    "hi": "बगीचा",
+    "translit": {
+      "de": "bagitscha",
+      "iast": "bagīcā"
+    },
+    "de": [
+      "Garten"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause"
+    ],
+    "example": {
+      "hi": "दादाजी बगीचे में बैठे हैं।",
+      "translit": {
+        "de": "dadadschi bagitsche men baithe hain.",
+        "iast": "dādājī bagīce meṃ baiṭhe haiṃ."
+      },
+      "de": "Großvater sitzt im Garten."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "bagitschaa",
+        "bagiitschaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Garten"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0098",
+    "hi": "छत",
+    "translit": {
+      "de": "tschhat",
+      "iast": "chat"
+    },
+    "de": [
+      "Dach",
+      "Decke",
+      "Dachterrasse"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause"
+    ],
+    "example": {
+      "hi": "ऊपर छत है और नीचे आँगन है।",
+      "translit": {
+        "de": "upar tschhat hai aur nitsche angan hai.",
+        "iast": "ūpar chat hai aur nīce āṅgan hai."
+      },
+      "de": "Oben ist das Dach, unten ist der Hof."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "das Dach"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0099",
+    "hi": "दरवाज़ा",
+    "translit": {
+      "de": "darwasa",
+      "iast": "darvāzā"
+    },
+    "de": [
+      "Tür"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "core"
+    ],
+    "example": {
+      "hi": "दरवाज़ा बंद है।",
+      "translit": {
+        "de": "darwasa band hai.",
+        "iast": "darvāzā band hai."
+      },
+      "de": "Die Tür ist geschlossen."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "darwaasaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Tür"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0100",
+    "hi": "खिड़की",
+    "translit": {
+      "de": "khirki",
+      "iast": "khiṛkī"
+    },
+    "de": [
+      "Fenster"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "core"
+    ],
+    "example": {
+      "hi": "खिड़की खुली है।",
+      "translit": {
+        "de": "khirki khuli hai.",
+        "iast": "khiṛkī khulī hai."
+      },
+      "de": "Das Fenster ist offen."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "khirkii"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Fenster"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0101",
+    "hi": "आँगन",
+    "translit": {
+      "de": "angan",
+      "iast": "āṅgan"
+    },
+    "de": [
+      "Hof",
+      "Innenhof"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause"
+    ],
+    "example": {
+      "hi": "बच्चे आँगन में खेलते हैं।",
+      "translit": {
+        "de": "batschtsche angan men khelte hain.",
+        "iast": "bacce āṅgan meṃ khelte haiṃ."
+      },
+      "de": "Die Kinder spielen im Hof."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "aangan"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Hof"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0102",
+    "hi": "दीवार",
+    "translit": {
+      "de": "diwar",
+      "iast": "dīvār"
+    },
+    "de": [
+      "Wand"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause"
+    ],
+    "example": {
+      "hi": "घड़ी दीवार पर है।",
+      "translit": {
+        "de": "ghari diwar par hai.",
+        "iast": "ghaṛī dīvār par hai."
+      },
+      "de": "Die Uhr ist an der Wand."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "diwaar",
+        "diiwaar"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Wand"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0103",
+    "hi": "मेज़",
+    "translit": {
+      "de": "mes",
+      "iast": "mez"
+    },
+    "de": [
+      "Tisch"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand",
+      "core"
+    ],
+    "example": {
+      "hi": "मेज़ पर किताब है।",
+      "translit": {
+        "de": "mes par kitab hai.",
+        "iast": "mez par kitāb hai."
+      },
+      "de": "Auf dem Tisch ist ein Buch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "der Tisch"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0104",
+    "hi": "कुर्सी",
+    "translit": {
+      "de": "kursi",
+      "iast": "kursī"
+    },
+    "de": [
+      "Stuhl"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand",
+      "core"
+    ],
+    "example": {
+      "hi": "कुर्सी मेज़ के पास है।",
+      "translit": {
+        "de": "kursi mes ke pas hai.",
+        "iast": "kursī mez ke pās hai."
+      },
+      "de": "Der Stuhl steht beim Tisch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kursii"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Stuhl"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0105",
+    "hi": "बिस्तर",
+    "translit": {
+      "de": "bistar",
+      "iast": "bistar"
+    },
+    "de": [
+      "Bett"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "कमरे में एक बिस्तर है।",
+      "translit": {
+        "de": "kamre men ek bistar hai.",
+        "iast": "kamre meṃ ek bistar hai."
+      },
+      "de": "Im Zimmer ist ein Bett."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "das Bett"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0106",
+    "hi": "पंखा",
+    "translit": {
+      "de": "pankha",
+      "iast": "paṅkhā"
+    },
+    "de": [
+      "Ventilator"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "कमरे में पंखा है।",
+      "translit": {
+        "de": "kamre men pankha hai.",
+        "iast": "kamre meṃ paṅkhā hai."
+      },
+      "de": "Im Zimmer ist ein Ventilator."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "pankhaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Ventilator"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0107",
+    "hi": "अलमारी",
+    "translit": {
+      "de": "almari",
+      "iast": "almārī"
+    },
+    "de": [
+      "Schrank",
+      "Regal"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "कपड़े अलमारी में हैं।",
+      "translit": {
+        "de": "kapre almari men hain.",
+        "iast": "kapṛe almārī meṃ haiṃ."
+      },
+      "de": "Die Kleider sind im Schrank."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "almaari",
+        "almaarii"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Schrank"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0108",
+    "hi": "बत्ती",
+    "translit": {
+      "de": "batti",
+      "iast": "battī"
+    },
+    "de": [
+      "Licht",
+      "Lampe"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "कमरे की बत्ती बंद है।",
+      "translit": {
+        "de": "kamre ki batti band hai.",
+        "iast": "kamre kī battī band hai."
+      },
+      "de": "Das Licht im Zimmer ist aus."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "battii"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Licht"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0109",
+    "hi": "किताब",
+    "translit": {
+      "de": "kitab",
+      "iast": "kitāb"
+    },
+    "de": [
+      "Buch"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand",
+      "core"
+    ],
+    "example": {
+      "hi": "मेज़ पर किताब है।",
+      "translit": {
+        "de": "mes par kitab hai.",
+        "iast": "mez par kitāb hai."
+      },
+      "de": "Auf dem Tisch ist ein Buch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kitaab"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Buch"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0110",
+    "hi": "कपड़ा",
+    "translit": {
+      "de": "kapra",
+      "iast": "kapṛā"
+    },
+    "de": [
+      "Stoff",
+      "Kleidungsstück"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "माँ कपड़े धो रही हैं।",
+      "translit": {
+        "de": "man kapre dho rahi hain.",
+        "iast": "māṃ kapṛe dho rahī haiṃ."
+      },
+      "de": "Mutter wäscht gerade die Kleider."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kapraa"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Stoff"
+      ]
+    },
+    "notes": "Im Plural कपड़े = Kleider/Kleidung.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0111",
+    "hi": "बर्तन",
+    "translit": {
+      "de": "bartan",
+      "iast": "bartan"
+    },
+    "de": [
+      "Geschirr",
+      "Gefäß"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "रसोई में बहुत बर्तन हैं।",
+      "translit": {
+        "de": "rasoi men bahut bartan hain.",
+        "iast": "rasoī meṃ bahut bartan haiṃ."
+      },
+      "de": "In der Küche ist viel Geschirr."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "das Geschirr"
+      ]
+    },
+    "notes": "Meist im Plural als „Geschirr, Töpfe“ gebraucht.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0112",
+    "hi": "थाली",
+    "translit": {
+      "de": "thali",
+      "iast": "thālī"
+    },
+    "de": [
+      "Teller",
+      "Metallteller"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "essen-trinken"
+    ],
+    "example": {
+      "hi": "थाली मेज़ पर है।",
+      "translit": {
+        "de": "thali mes par hai.",
+        "iast": "thālī mez par hai."
+      },
+      "de": "Der Teller steht auf dem Tisch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "thaali",
+        "thaalii"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Teller"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0113",
+    "hi": "गिलास",
+    "translit": {
+      "de": "gilas",
+      "iast": "gilās"
+    },
+    "de": [
+      "Glas"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "essen-trinken"
+    ],
+    "example": {
+      "hi": "मुझे एक गिलास पानी चाहिए।",
+      "translit": {
+        "de": "mudschhe ek gilas pani tschahije.",
+        "iast": "mujhe ek gilās pānī cāhiye."
+      },
+      "de": "Ich brauche ein Glas Wasser."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "gilaas"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Glas"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0114",
+    "hi": "टीवी",
+    "translit": {
+      "de": "tiwi",
+      "iast": "ṭīvī"
+    },
+    "de": [
+      "Fernseher"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "भाई टीवी देखता है।",
+      "translit": {
+        "de": "bhai tiwi dekhta hai.",
+        "iast": "bhāī ṭīvī dekhtā hai."
+      },
+      "de": "Der Bruder sieht fern."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tiiwii"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Fernseher"
+      ]
+    },
+    "notes": "Lehnwort (TV), auch „Fernsehen“; Genus maskulin (für v1 festgelegt).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0115",
+    "hi": "फ़ोन",
+    "translit": {
+      "de": "fon",
+      "iast": "fon"
+    },
+    "de": [
+      "Telefon"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "बहन फ़ोन पर बात कर रही है।",
+      "translit": {
+        "de": "bahan fon par bat kar rahi hai.",
+        "iast": "bahan fon par bāt kar rahī hai."
+      },
+      "de": "Die Schwester telefoniert gerade."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "das Telefon"
+      ]
+    },
+    "notes": "Lehnwort aus dem Englischen; Genus maskulin (für v1 festgelegt).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0116",
+    "hi": "घड़ी",
+    "translit": {
+      "de": "ghari",
+      "iast": "ghaṛī"
+    },
+    "de": [
+      "Uhr",
+      "Armbanduhr"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "घड़ी दीवार पर है।",
+      "translit": {
+        "de": "ghari diwar par hai.",
+        "iast": "ghaṛī dīvār par hai."
+      },
+      "de": "Die Uhr ist an der Wand."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "gharii"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Uhr"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0117",
+    "hi": "चाबी",
+    "translit": {
+      "de": "tschabi",
+      "iast": "cābī"
+    },
+    "de": [
+      "Schlüssel"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "उसके पास चाबी है।",
+      "translit": {
+        "de": "uske pas tschabi hai.",
+        "iast": "uske pās cābī hai."
+      },
+      "de": "Er hat den Schlüssel."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tschaabi",
+        "tschaabii"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Schlüssel"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0118",
+    "hi": "साबुन",
+    "translit": {
+      "de": "sabun",
+      "iast": "sābun"
+    },
+    "de": [
+      "Seife"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "बाथरूम में साबुन और तौलिया है।",
+      "translit": {
+        "de": "bathrum men sabun aur taulija hai.",
+        "iast": "bāthrūm meṃ sābun aur tauliyā hai."
+      },
+      "de": "Im Badezimmer sind Seife und ein Handtuch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "saabun"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Seife"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0119",
+    "hi": "तौलिया",
+    "translit": {
+      "de": "taulija",
+      "iast": "tauliyā"
+    },
+    "de": [
+      "Handtuch"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "example": {
+      "hi": "बाथरूम में साबुन और तौलिया है।",
+      "translit": {
+        "de": "bathrum men sabun aur taulija hai.",
+        "iast": "bāthrūm meṃ sābun aur tauliyā hai."
+      },
+      "de": "Im Badezimmer sind Seife und ein Handtuch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "taulijaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Handtuch"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0120",
+    "hi": "चाय",
+    "translit": {
+      "de": "tschaj",
+      "iast": "cāy"
+    },
+    "de": [
+      "Tee"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken",
+      "core"
+    ],
+    "example": {
+      "hi": "चाय गर्म है।",
+      "translit": {
+        "de": "tschaj garm hai.",
+        "iast": "cāy garm hai."
+      },
+      "de": "Der Tee ist heiß."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tschaaj"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Tee"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0121",
+    "hi": "दूध",
+    "translit": {
+      "de": "dudh",
+      "iast": "dūdh"
+    },
+    "de": [
+      "Milch"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken"
+    ],
+    "example": {
+      "hi": "माँ बच्चे को दूध देती हैं।",
+      "translit": {
+        "de": "man batschtsche ko dudh deti hain.",
+        "iast": "māṃ bacce ko dūdh detī haiṃ."
+      },
+      "de": "Mutter gibt dem Kind Milch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "duudh"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Milch"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0122",
+    "hi": "पानी",
+    "translit": {
+      "de": "pani",
+      "iast": "pānī"
+    },
+    "de": [
+      "Wasser"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken",
+      "core"
+    ],
+    "example": {
+      "hi": "पानी ठंडा है।",
+      "translit": {
+        "de": "pani thanda hai.",
+        "iast": "pānī ṭhaṇḍā hai."
+      },
+      "de": "Das Wasser ist kalt."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "paani",
+        "paanii"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Wasser"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0123",
+    "hi": "खाना",
+    "translit": {
+      "de": "khana",
+      "iast": "khānā"
+    },
+    "de": [
+      "Essen",
+      "Mahlzeit"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken",
+      "core"
+    ],
+    "example": {
+      "hi": "मैं खाना खा रहा हूँ।",
+      "translit": {
+        "de": "main khana kha raha hun.",
+        "iast": "maiṃ khānā khā rahā hūṃ."
+      },
+      "de": "Ich esse gerade."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "khaanaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Essen"
+      ]
+    },
+    "notes": "Gleich geschrieben wie das Verb खाना (essen); hier das Nomen.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0124",
+    "hi": "रोटी",
+    "translit": {
+      "de": "roti",
+      "iast": "roṭī"
+    },
+    "de": [
+      "Fladenbrot",
+      "Brot"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken"
+    ],
+    "example": {
+      "hi": "मैं रोटी खाता हूँ।",
+      "translit": {
+        "de": "main roti khata hun.",
+        "iast": "maiṃ roṭī khātā hūṃ."
+      },
+      "de": "Ich esse Fladenbrot."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "rotii"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Fladenbrot"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0125",
+    "hi": "चावल",
+    "translit": {
+      "de": "tschawal",
+      "iast": "cāval"
+    },
+    "de": [
+      "Reis"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken"
+    ],
+    "example": {
+      "hi": "हम चावल और दाल खाते हैं।",
+      "translit": {
+        "de": "ham tschawal aur dal khate hain.",
+        "iast": "ham cāval aur dāl khāte haiṃ."
+      },
+      "de": "Wir essen Reis und Linsen."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tschaawal"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Reis"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0126",
+    "hi": "दाल",
+    "translit": {
+      "de": "dal",
+      "iast": "dāl"
+    },
+    "de": [
+      "Linsengericht",
+      "Linsen"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken"
+    ],
+    "example": {
+      "hi": "दाल गर्म है।",
+      "translit": {
+        "de": "dal garm hai.",
+        "iast": "dāl garm hai."
+      },
+      "de": "Die Linsen sind heiß."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "daal"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Linsengericht"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0127",
+    "hi": "सब्ज़ी",
+    "translit": {
+      "de": "sabsi",
+      "iast": "sabzī"
+    },
+    "de": [
+      "Gemüse",
+      "Gemüsegericht"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken"
+    ],
+    "example": {
+      "hi": "माँ सब्ज़ी बनाती हैं।",
+      "translit": {
+        "de": "man sabsi banati hain.",
+        "iast": "māṃ sabzī banātī haiṃ."
+      },
+      "de": "Mutter macht das Gemüse."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "sabsii"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Gemüse"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0128",
+    "hi": "फल",
+    "translit": {
+      "de": "phal",
+      "iast": "phal"
+    },
+    "de": [
+      "Frucht"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken"
+    ],
+    "example": {
+      "hi": "बच्चे फल खाते हैं।",
+      "translit": {
+        "de": "batschtsche phal khate hain.",
+        "iast": "bacce phal khāte haiṃ."
+      },
+      "de": "Die Kinder essen Obst."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "die Frucht"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0129",
+    "hi": "नाश्ता",
+    "translit": {
+      "de": "naschta",
+      "iast": "nāśtā"
+    },
+    "de": [
+      "Frühstück"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "essen-trinken"
+    ],
+    "example": {
+      "hi": "हम सुबह नाश्ता करते हैं।",
+      "translit": {
+        "de": "ham subah naschta karte hain.",
+        "iast": "ham subah nāśtā karte haiṃ."
+      },
+      "de": "Wir frühstücken morgens."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "naaschtaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Frühstück"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0130",
+    "hi": "दिन",
+    "translit": {
+      "de": "din",
+      "iast": "din"
+    },
+    "de": [
+      "Tag"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zeit",
+      "core"
+    ],
+    "example": {
+      "hi": "दादी हर दिन सुबह जल्दी उठती हैं।",
+      "translit": {
+        "de": "dadi har din subah dschaldi uthti hain.",
+        "iast": "dādī har din subah jaldī uṭhtī haiṃ."
+      },
+      "de": "Großmutter steht jeden Tag früh auf."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "der Tag"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0131",
+    "hi": "सुबह",
+    "translit": {
+      "de": "subah",
+      "iast": "subah"
+    },
+    "de": [
+      "Morgen",
+      "morgens"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zeit",
+      "core"
+    ],
+    "example": {
+      "hi": "मैं सुबह नहाता हूँ।",
+      "translit": {
+        "de": "main subah nahata hun.",
+        "iast": "maiṃ subah nahātā hūṃ."
+      },
+      "de": "Ich dusche morgens."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "der Morgen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0132",
+    "hi": "दोपहर",
+    "translit": {
+      "de": "dopahar",
+      "iast": "dopahar"
+    },
+    "de": [
+      "Mittag",
+      "Nachmittag"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zeit"
+    ],
+    "example": {
+      "hi": "दोपहर में माँ सोती हैं।",
+      "translit": {
+        "de": "dopahar men man soti hain.",
+        "iast": "dopahar meṃ māṃ sotī haiṃ."
+      },
+      "de": "Mittags schläft die Mutter."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "der Mittag"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0133",
+    "hi": "शाम",
+    "translit": {
+      "de": "scham",
+      "iast": "śām"
+    },
+    "de": [
+      "Abend"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zeit",
+      "core"
+    ],
+    "example": {
+      "hi": "शाम को हम बगीचे में बैठते हैं।",
+      "translit": {
+        "de": "scham ko ham bagitsche men baithte hain.",
+        "iast": "śām ko ham bagīce meṃ baiṭhte haiṃ."
+      },
+      "de": "Abends sitzen wir im Garten."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "schaam"
+      ],
+      "translitIast": [],
+      "de": [
+        "der Abend"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0134",
+    "hi": "रात",
+    "translit": {
+      "de": "rat",
+      "iast": "rāt"
+    },
+    "de": [
+      "Nacht"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zeit",
+      "core"
+    ],
+    "example": {
+      "hi": "रात को हम सब साथ खाना खाते हैं।",
+      "translit": {
+        "de": "rat ko ham sab sath khana khate hain.",
+        "iast": "rāt ko ham sab sāth khānā khāte haiṃ."
+      },
+      "de": "Abends essen wir alle zusammen."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "raat"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Nacht"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0135",
+    "hi": "समय",
+    "translit": {
+      "de": "samaj",
+      "iast": "samay"
+    },
+    "de": [
+      "Zeit",
+      "Uhrzeit"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zeit"
+    ],
+    "example": {
+      "hi": "आपके पास समय है?",
+      "translit": {
+        "de": "apke pas samaj hai?",
+        "iast": "āpke pās samay hai?"
+      },
+      "de": "Haben Sie Zeit?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "die Zeit"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0136",
+    "hi": "काम",
+    "translit": {
+      "de": "kam",
+      "iast": "kām"
+    },
+    "de": [
+      "Arbeit",
+      "Aufgabe"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "alltag",
+      "core"
+    ],
+    "example": {
+      "hi": "पिताजी काम पर हैं।",
+      "translit": {
+        "de": "pitadschi kam par hain.",
+        "iast": "pitājī kām par haiṃ."
+      },
+      "de": "Vater ist bei der Arbeit."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kaam"
+      ],
+      "translitIast": [],
+      "de": [
+        "die Arbeit"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0137",
+    "hi": "बात",
+    "translit": {
+      "de": "bat",
+      "iast": "bāt"
+    },
+    "de": [
+      "Gespräch",
+      "Sache",
+      "Wort"
+    ],
+    "pos": "noun",
+    "gender": "f",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "alltag"
+    ],
+    "example": {
+      "hi": "बहन फ़ोन पर बात कर रही है।",
+      "translit": {
+        "de": "bahan fon par bat kar rahi hai.",
+        "iast": "bahan fon par bāt kar rahī hai."
+      },
+      "de": "Die Schwester telefoniert gerade."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "baat"
+      ],
+      "translitIast": [],
+      "de": [
+        "das Gespräch"
+      ]
+    },
+    "notes": "बात करना = sprechen, sich unterhalten.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0138",
+    "hi": "खेल",
+    "translit": {
+      "de": "khel",
+      "iast": "khel"
+    },
+    "de": [
+      "Spiel"
+    ],
+    "pos": "noun",
+    "gender": "m",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "alltag"
+    ],
+    "example": {
+      "hi": "बच्चे खेल खेलते हैं।",
+      "translit": {
+        "de": "batschtsche khel khelte hain.",
+        "iast": "bacce khel khelte haiṃ."
+      },
+      "de": "Die Kinder spielen ein Spiel."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": [
+        "das Spiel"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0139",
+    "hi": "बड़ा",
+    "translit": {
+      "de": "bara",
+      "iast": "baṛā"
+    },
+    "de": [
+      "groß",
+      "älter"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "adjektiv",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरा परिवार बड़ा है।",
+      "translit": {
+        "de": "mera pariwar bara hai.",
+        "iast": "merā parivār baṛā hai."
+      },
+      "de": "Meine Familie ist groß."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "baraa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: बड़ा, बड़ी, बड़े. Bei Geschwistern: älter.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0140",
+    "hi": "छोटा",
+    "translit": {
+      "de": "tschhota",
+      "iast": "choṭā"
+    },
+    "de": [
+      "klein",
+      "jünger"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "adjektiv",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरा एक छोटा भाई है।",
+      "translit": {
+        "de": "mera ek tschhota bhai hai.",
+        "iast": "merā ek choṭā bhāī hai."
+      },
+      "de": "Ich habe einen jüngeren Bruder."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tschhotaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: छोटा, छोटी, छोटे. Bei Geschwistern: jünger.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0141",
+    "hi": "अच्छा",
+    "translit": {
+      "de": "atschtschha",
+      "iast": "acchā"
+    },
+    "de": [
+      "gut",
+      "schön"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "adjektiv",
+      "core"
+    ],
+    "example": {
+      "hi": "धन्यवाद, बहुत अच्छा खाना है।",
+      "translit": {
+        "de": "dhanjawad, bahut atschtschha khana hai.",
+        "iast": "dhanyavād, bahut acchā khānā hai."
+      },
+      "de": "Danke, das Essen ist sehr gut."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "atschtschhaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: अच्छा, अच्छी, अच्छे.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0142",
+    "hi": "नया",
+    "translit": {
+      "de": "naja",
+      "iast": "nayā"
+    },
+    "de": [
+      "neu"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "adjektiv"
+    ],
+    "example": {
+      "hi": "यह नया घर है।",
+      "translit": {
+        "de": "jah naja ghar hai.",
+        "iast": "yah nayā ghar hai."
+      },
+      "de": "Das ist ein neues Haus."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "najaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: नया, नई, नए.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0143",
+    "hi": "पुराना",
+    "translit": {
+      "de": "purana",
+      "iast": "purānā"
+    },
+    "de": [
+      "alt"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "adjektiv"
+    ],
+    "example": {
+      "hi": "यह पुराना घर है।",
+      "translit": {
+        "de": "jah purana ghar hai.",
+        "iast": "yah purānā ghar hai."
+      },
+      "de": "Das ist ein altes Haus."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "puraanaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: पुराना, पुरानी, पुराने (für Dinge; nicht für Personen höflich).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0144",
+    "hi": "साफ़",
+    "translit": {
+      "de": "saf",
+      "iast": "sāf"
+    },
+    "de": [
+      "sauber",
+      "klar"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "adjektiv",
+      "haushalt"
+    ],
+    "example": {
+      "hi": "रसोई साफ़ है।",
+      "translit": {
+        "de": "rasoi saf hai.",
+        "iast": "rasoī sāf hai."
+      },
+      "de": "Die Küche ist sauber."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "saaf"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Unveränderlich. साफ़ करना = sauber machen.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0145",
+    "hi": "गर्म",
+    "translit": {
+      "de": "garm",
+      "iast": "garm"
+    },
+    "de": [
+      "warm",
+      "heiß"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "adjektiv"
+    ],
+    "example": {
+      "hi": "चाय गर्म है।",
+      "translit": {
+        "de": "tschaj garm hai.",
+        "iast": "cāy garm hai."
+      },
+      "de": "Der Tee ist heiß."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Unveränderlich.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0146",
+    "hi": "ठंडा",
+    "translit": {
+      "de": "thanda",
+      "iast": "ṭhaṇḍā"
+    },
+    "de": [
+      "kalt",
+      "kühl"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "adjektiv"
+    ],
+    "example": {
+      "hi": "पानी ठंडा है।",
+      "translit": {
+        "de": "pani thanda hai.",
+        "iast": "pānī ṭhaṇḍā hai."
+      },
+      "de": "Das Wasser ist kalt."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "thandaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: ठंडा, ठंडी, ठंडे.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0147",
+    "hi": "खुश",
+    "translit": {
+      "de": "khusch",
+      "iast": "khuś"
+    },
+    "de": [
+      "froh",
+      "glücklich"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "adjektiv"
+    ],
+    "example": {
+      "hi": "बच्चे बहुत खुश हैं।",
+      "translit": {
+        "de": "batschtsche bahut khusch hain.",
+        "iast": "bacce bahut khuś haiṃ."
+      },
+      "de": "Die Kinder sind sehr froh."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Unveränderlich.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0148",
+    "hi": "भूखा",
+    "translit": {
+      "de": "bhukha",
+      "iast": "bhūkhā"
+    },
+    "de": [
+      "hungrig"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "adjektiv"
+    ],
+    "example": {
+      "hi": "मैं भूखा हूँ।",
+      "translit": {
+        "de": "main bhukha hun.",
+        "iast": "maiṃ bhūkhā hūṃ."
+      },
+      "de": "Ich bin hungrig."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "bhukhaa",
+        "bhuukhaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: भूखा, भूखी, भूखे.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0149",
+    "hi": "सुंदर",
+    "translit": {
+      "de": "sundar",
+      "iast": "sundar"
+    },
+    "de": [
+      "schön"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "adjektiv"
+    ],
+    "example": {
+      "hi": "आपका घर बहुत सुंदर है।",
+      "translit": {
+        "de": "apka ghar bahut sundar hai.",
+        "iast": "āpkā ghar bahut sundar hai."
+      },
+      "de": "Ihr Haus ist sehr schön."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Unveränderlich.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0150",
+    "hi": "बंद",
+    "translit": {
+      "de": "band",
+      "iast": "band"
+    },
+    "de": [
+      "geschlossen",
+      "zu"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "adjektiv",
+      "zuhause"
+    ],
+    "example": {
+      "hi": "दरवाज़ा बंद है।",
+      "translit": {
+        "de": "darwasa band hai.",
+        "iast": "darvāzā band hai."
+      },
+      "de": "Die Tür ist geschlossen."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Unveränderlich. बंद करना = schließen.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0151",
+    "hi": "खुला",
+    "translit": {
+      "de": "khula",
+      "iast": "khulā"
+    },
+    "de": [
+      "offen",
+      "geöffnet"
+    ],
+    "pos": "adj",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "adjektiv",
+      "zuhause"
+    ],
+    "example": {
+      "hi": "खिड़की खुली है।",
+      "translit": {
+        "de": "khirki khuli hai.",
+        "iast": "khiṛkī khulī hai."
+      },
+      "de": "Das Fenster ist offen."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "khulaa"
+      ],
+      "translitIast": [],
+      "de": []
+    },
+    "notes": "Veränderlich: खुला, खुली, खुले.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0152",
+    "hi": "होना",
+    "translit": {
+      "de": "hona",
+      "iast": "honā"
+    },
+    "de": [
+      "sein",
+      "werden"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "खिड़की खुली है।",
+      "translit": {
+        "de": "khirki khuli hai.",
+        "iast": "khiṛkī khulī hai."
+      },
+      "de": "Das Fenster ist offen."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "honaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu sein"
+      ]
+    },
+    "notes": "Formen im Paket: हूँ, है, हैं, था.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0153",
+    "hi": "करना",
+    "translit": {
+      "de": "karna",
+      "iast": "karnā"
+    },
+    "de": [
+      "tun",
+      "machen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "आप क्या कर रहे हैं?",
+      "translit": {
+        "de": "ap kja kar rahe hain?",
+        "iast": "āp kyā kar rahe haiṃ?"
+      },
+      "de": "Was machen Sie gerade?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "karnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu tun"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0154",
+    "hi": "जाना",
+    "translit": {
+      "de": "dschana",
+      "iast": "jānā"
+    },
+    "de": [
+      "gehen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "मैं कमरे में जाता हूँ।",
+      "translit": {
+        "de": "main kamre men dschata hun.",
+        "iast": "maiṃ kamre meṃ jātā hūṃ."
+      },
+      "de": "Ich gehe ins Zimmer."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "dschaanaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu gehen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0155",
+    "hi": "आना",
+    "translit": {
+      "de": "ana",
+      "iast": "ānā"
+    },
+    "de": [
+      "kommen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "आइए, अंदर आइए।",
+      "translit": {
+        "de": "aije, andar aije.",
+        "iast": "āiye, andar āiye."
+      },
+      "de": "Kommen Sie, treten Sie ein."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "aanaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu kommen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0156",
+    "hi": "खाना",
+    "translit": {
+      "de": "khana",
+      "iast": "khānā"
+    },
+    "de": [
+      "essen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "essen-trinken",
+      "core"
+    ],
+    "example": {
+      "hi": "मैं खाना खा रहा हूँ।",
+      "translit": {
+        "de": "main khana kha raha hun.",
+        "iast": "maiṃ khānā khā rahā hūṃ."
+      },
+      "de": "Ich esse gerade."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "khaanaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu essen"
+      ]
+    },
+    "notes": "Gleich geschrieben wie das Nomen खाना (Essen); hier das Verb.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0157",
+    "hi": "पीना",
+    "translit": {
+      "de": "pina",
+      "iast": "pīnā"
+    },
+    "de": [
+      "trinken"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "essen-trinken",
+      "core"
+    ],
+    "example": {
+      "hi": "पिताजी सुबह चाय पीते हैं।",
+      "translit": {
+        "de": "pitadschi subah tschaj pite hain.",
+        "iast": "pitājī subah cāy pīte haiṃ."
+      },
+      "de": "Vater trinkt morgens Tee."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "pinaa",
+        "piinaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu trinken"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0158",
+    "hi": "सोना",
+    "translit": {
+      "de": "sona",
+      "iast": "sonā"
+    },
+    "de": [
+      "schlafen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "बच्चा सो रहा है।",
+      "translit": {
+        "de": "batschtscha so raha hai.",
+        "iast": "baccā so rahā hai."
+      },
+      "de": "Das Kind schläft gerade."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "sonaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu schlafen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0159",
+    "hi": "उठना",
+    "translit": {
+      "de": "uthna",
+      "iast": "uṭhnā"
+    },
+    "de": [
+      "aufstehen",
+      "sich erheben"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "मैं सुबह छह बजे उठता हूँ।",
+      "translit": {
+        "de": "main subah tschhah badsche uthta hun.",
+        "iast": "maiṃ subah chah baje uṭhtā hūṃ."
+      },
+      "de": "Ich stehe morgens um sechs Uhr auf."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "uthnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu aufstehen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0160",
+    "hi": "बैठना",
+    "translit": {
+      "de": "baithna",
+      "iast": "baiṭhnā"
+    },
+    "de": [
+      "sitzen",
+      "sich setzen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "यहाँ बैठिए।",
+      "translit": {
+        "de": "jahan baithije.",
+        "iast": "yahāṃ baiṭhiye."
+      },
+      "de": "Setzen Sie sich bitte hierher."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "baithnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu sitzen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0161",
+    "hi": "देखना",
+    "translit": {
+      "de": "dekhna",
+      "iast": "dekhnā"
+    },
+    "de": [
+      "sehen",
+      "ansehen",
+      "schauen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "भाई टीवी देखता है।",
+      "translit": {
+        "de": "bhai tiwi dekhta hai.",
+        "iast": "bhāī ṭīvī dekhtā hai."
+      },
+      "de": "Der Bruder sieht fern."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "dekhnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu sehen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0162",
+    "hi": "बोलना",
+    "translit": {
+      "de": "bolna",
+      "iast": "bolnā"
+    },
+    "de": [
+      "sprechen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb"
+    ],
+    "example": {
+      "hi": "मेरी बहन धीरे बोलती है।",
+      "translit": {
+        "de": "meri bahan dhire bolti hai.",
+        "iast": "merī bahan dhīre boltī hai."
+      },
+      "de": "Meine Schwester spricht leise (langsam)."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "bolnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu sprechen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0163",
+    "hi": "सुनना",
+    "translit": {
+      "de": "sunna",
+      "iast": "sunnā"
+    },
+    "de": [
+      "hören",
+      "zuhören"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb"
+    ],
+    "example": {
+      "hi": "मैं माँ की बात सुनता हूँ।",
+      "translit": {
+        "de": "main man ki bat sunta hun.",
+        "iast": "maiṃ māṃ kī bāt suntā hūṃ."
+      },
+      "de": "Ich höre auf Mutter."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "sunnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu hören"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0164",
+    "hi": "पढ़ना",
+    "translit": {
+      "de": "parhna",
+      "iast": "paṛhnā"
+    },
+    "de": [
+      "lesen",
+      "lernen",
+      "studieren"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "मेरी बहन किताब पढ़ती है।",
+      "translit": {
+        "de": "meri bahan kitab parhti hai.",
+        "iast": "merī bahan kitāb paṛhtī hai."
+      },
+      "de": "Meine Schwester liest ein Buch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "parhnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu lesen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0165",
+    "hi": "लिखना",
+    "translit": {
+      "de": "likhna",
+      "iast": "likhnā"
+    },
+    "de": [
+      "schreiben"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb"
+    ],
+    "example": {
+      "hi": "बेटी किताब में लिखती है।",
+      "translit": {
+        "de": "beti kitab men likhti hai.",
+        "iast": "beṭī kitāb meṃ likhtī hai."
+      },
+      "de": "Die Tochter schreibt ins Buch."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "likhnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu schreiben"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0166",
+    "hi": "बनाना",
+    "translit": {
+      "de": "banana",
+      "iast": "banānā"
+    },
+    "de": [
+      "machen",
+      "herstellen",
+      "kochen (bei „Essen“)"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb",
+      "haushalt",
+      "core"
+    ],
+    "example": {
+      "hi": "माँ रसोई में खाना बनाती हैं।",
+      "translit": {
+        "de": "man rasoi men khana banati hain.",
+        "iast": "māṃ rasoī meṃ khānā banātī haiṃ."
+      },
+      "de": "Mutter kocht in der Küche."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "banaanaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu machen"
+      ]
+    },
+    "notes": "खाना बनाना = Essen kochen; चाय बनाना = Tee machen.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0167",
+    "hi": "धोना",
+    "translit": {
+      "de": "dhona",
+      "iast": "dhonā"
+    },
+    "de": [
+      "waschen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb",
+      "haushalt"
+    ],
+    "example": {
+      "hi": "माँ कपड़े धो रही हैं।",
+      "translit": {
+        "de": "man kapre dho rahi hain.",
+        "iast": "māṃ kapṛe dho rahī haiṃ."
+      },
+      "de": "Mutter wäscht gerade die Kleider."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "dhonaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu waschen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0168",
+    "hi": "खोलना",
+    "translit": {
+      "de": "kholna",
+      "iast": "kholnā"
+    },
+    "de": [
+      "öffnen",
+      "aufmachen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb",
+      "zuhause"
+    ],
+    "example": {
+      "hi": "कृपया दरवाज़ा खोलिए।",
+      "translit": {
+        "de": "kripaja darwasa kholije.",
+        "iast": "kr̥payā darvāzā kholiye."
+      },
+      "de": "Bitte öffnen Sie die Tür."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "kholnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu öffnen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0169",
+    "hi": "रहना",
+    "translit": {
+      "de": "rahna",
+      "iast": "rahnā"
+    },
+    "de": [
+      "wohnen",
+      "bleiben"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "verb",
+      "zuhause",
+      "core"
+    ],
+    "example": {
+      "hi": "आप कहाँ रहते हैं?",
+      "translit": {
+        "de": "ap kahan rahte hain?",
+        "iast": "āp kahāṃ rahte haiṃ?"
+      },
+      "de": "Wo wohnen Sie?"
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "rahnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu wohnen"
+      ]
+    },
+    "notes": "Auch Hilfsverb der Verlaufsform: कर रहा हूँ = ich bin gerade am Tun.",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0170",
+    "hi": "मिलना",
+    "translit": {
+      "de": "milna",
+      "iast": "milnā"
+    },
+    "de": [
+      "treffen",
+      "bekommen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb"
+    ],
+    "example": {
+      "hi": "मैं शाम को चाचा से मिलता हूँ।",
+      "translit": {
+        "de": "main scham ko tschatscha se milta hun.",
+        "iast": "maiṃ śām ko cācā se miltā hūṃ."
+      },
+      "de": "Abends treffe ich den Onkel."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "milnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu treffen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0171",
+    "hi": "देना",
+    "translit": {
+      "de": "dena",
+      "iast": "denā"
+    },
+    "de": [
+      "geben"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "मुझे पानी दीजिए।",
+      "translit": {
+        "de": "mudschhe pani didschije.",
+        "iast": "mujhe pānī dījiye."
+      },
+      "de": "Geben Sie mir bitte Wasser."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "denaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu geben"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0172",
+    "hi": "लेना",
+    "translit": {
+      "de": "lena",
+      "iast": "lenā"
+    },
+    "de": [
+      "nehmen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "यह लीजिए।",
+      "translit": {
+        "de": "jah lidschije.",
+        "iast": "yah lījiye."
+      },
+      "de": "Hier, bitte (nehmen Sie)."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "lenaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu nehmen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0173",
+    "hi": "खेलना",
+    "translit": {
+      "de": "khelna",
+      "iast": "khelnā"
+    },
+    "de": [
+      "spielen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb"
+    ],
+    "example": {
+      "hi": "बच्चे आँगन में खेलते हैं।",
+      "translit": {
+        "de": "batschtsche angan men khelte hain.",
+        "iast": "bacce āṅgan meṃ khelte haiṃ."
+      },
+      "de": "Die Kinder spielen im Hof."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "khelnaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu spielen"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0174",
+    "hi": "नहाना",
+    "translit": {
+      "de": "nahana",
+      "iast": "nahānā"
+    },
+    "de": [
+      "baden",
+      "duschen",
+      "sich waschen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb",
+      "haushalt"
+    ],
+    "example": {
+      "hi": "मैं सुबह नहाता हूँ।",
+      "translit": {
+        "de": "main subah nahata hun.",
+        "iast": "maiṃ subah nahātā hūṃ."
+      },
+      "de": "Ich dusche morgens."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "nahaanaa"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu baden"
+      ]
+    },
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "vocab.0175",
+    "hi": "चाहिए",
+    "translit": {
+      "de": "tschahije",
+      "iast": "cāhiye"
+    },
+    "de": [
+      "brauchen",
+      "wollen",
+      "sollen"
+    ],
+    "pos": "verb",
+    "gender": null,
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "verb",
+      "core"
+    ],
+    "example": {
+      "hi": "मुझे पानी चाहिए।",
+      "translit": {
+        "de": "mudschhe pani tschahije.",
+        "iast": "mujhe pānī cāhiye."
+      },
+      "de": "Ich brauche Wasser."
+    },
+    "acceptedVariants": {
+      "hi": [],
+      "translitDe": [
+        "tschaahije"
+      ],
+      "translitIast": [],
+      "de": [
+        "zu brauchen"
+      ]
+    },
+    "notes": "Unveränderliche Form: मुझे X चाहिए = ich brauche/möchte X (Person mit को, Gewünschtes ist Subjekt).",
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  }
+]

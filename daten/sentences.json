@@ -1,0 +1,5360 @@
+[
+  {
+    "id": "sent.a1.001",
+    "hi": "यह मेरा घर है।",
+    "translit": {
+      "de": "jah mera ghar hai.",
+      "iast": "yah merā ghar hai."
+    },
+    "de": "Das ist mein Haus.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "यह",
+        "vocabId": "vocab.0005",
+        "translit": {
+          "de": "jah",
+          "iast": "yah"
+        }
+      },
+      {
+        "hi": "मेरा",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "mera",
+          "iast": "merā"
+        }
+      },
+      {
+        "hi": "घर",
+        "vocabId": "vocab.0093",
+        "translit": {
+          "de": "ghar",
+          "iast": "ghar"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.001.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was wird gezeigt?"
+        },
+        "options": [
+          {
+            "de": "Mein Haus"
+          },
+          {
+            "de": "Dein Haus"
+          },
+          {
+            "de": "Mein Zimmer"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0005",
+      "vocab.0009",
+      "vocab.0093",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.002",
+    "hi": "मेरा परिवार बड़ा है।",
+    "translit": {
+      "de": "mera pariwar bara hai.",
+      "iast": "merā parivār baṛā hai."
+    },
+    "de": "Meine Familie ist groß.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie"
+    ],
+    "words": [
+      {
+        "hi": "मेरा",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "mera",
+          "iast": "merā"
+        }
+      },
+      {
+        "hi": "परिवार",
+        "vocabId": "vocab.0065",
+        "translit": {
+          "de": "pariwar",
+          "iast": "parivār"
+        }
+      },
+      {
+        "hi": "बड़ा",
+        "vocabId": "vocab.0139",
+        "translit": {
+          "de": "bara",
+          "iast": "baṛā"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.002.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie ist die Familie?"
+        },
+        "options": [
+          {
+            "de": "Klein"
+          },
+          {
+            "de": "Groß"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0009",
+      "vocab.0065",
+      "vocab.0139",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.003",
+    "hi": "मेरे घर में पाँच लोग हैं।",
+    "translit": {
+      "de": "mere ghar men pantsch log hain.",
+      "iast": "mere ghar meṃ pāñc log haiṃ."
+    },
+    "de": "In meinem Haus sind fünf Leute.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "zahl"
+    ],
+    "words": [
+      {
+        "hi": "मेरे",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "mere",
+          "iast": "mere"
+        },
+        "de": "mein (obl.)/meine (Pl.)"
+      },
+      {
+        "hi": "घर",
+        "vocabId": "vocab.0093",
+        "translit": {
+          "de": "ghar",
+          "iast": "ghar"
+        }
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "पाँच",
+        "vocabId": "vocab.0061",
+        "translit": {
+          "de": "pantsch",
+          "iast": "pāñc"
+        }
+      },
+      {
+        "hi": "लोग",
+        "vocabId": "vocab.0087",
+        "translit": {
+          "de": "log",
+          "iast": "log"
+        }
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.003.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie viele Leute sind im Haus?"
+        },
+        "options": [
+          {
+            "de": "Drei"
+          },
+          {
+            "de": "Vier"
+          },
+          {
+            "de": "Fünf"
+          }
+        ],
+        "answer": 2
+      },
+      {
+        "id": "sent.a1.003.q2",
+        "type": "tf",
+        "prompt": {
+          "de": "Im Haus sind fünf Leute."
+        },
+        "options": [
+          {
+            "de": "richtig"
+          },
+          {
+            "de": "falsch"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0009",
+      "vocab.0093",
+      "vocab.0021",
+      "vocab.0061",
+      "vocab.0087",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.004",
+    "hi": "ये मेरी माँ हैं।",
+    "translit": {
+      "de": "je meri man hain.",
+      "iast": "ye merī māṃ haiṃ."
+    },
+    "de": "Das ist meine Mutter.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie"
+    ],
+    "words": [
+      {
+        "hi": "ये",
+        "vocabId": "vocab.0008",
+        "translit": {
+          "de": "je",
+          "iast": "ye"
+        }
+      },
+      {
+        "hi": "मेरी",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "meri",
+          "iast": "merī"
+        },
+        "de": "meine (fem.)"
+      },
+      {
+        "hi": "माँ",
+        "vocabId": "vocab.0066",
+        "translit": {
+          "de": "man",
+          "iast": "māṃ"
+        }
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.004.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wer ist gemeint?"
+        },
+        "options": [
+          {
+            "de": "Die Mutter"
+          },
+          {
+            "de": "Die Schwester"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0008",
+      "vocab.0009",
+      "vocab.0066",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.005",
+    "hi": "वह मेरे पिताजी हैं।",
+    "translit": {
+      "de": "wah mere pitadschi hain.",
+      "iast": "vah mere pitājī haiṃ."
+    },
+    "de": "Das ist mein Vater.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie"
+    ],
+    "words": [
+      {
+        "hi": "वह",
+        "vocabId": "vocab.0004",
+        "translit": {
+          "de": "wah",
+          "iast": "vah"
+        }
+      },
+      {
+        "hi": "मेरे",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "mere",
+          "iast": "mere"
+        },
+        "de": "mein (obl.)/meine (Pl.)"
+      },
+      {
+        "hi": "पिताजी",
+        "vocabId": "vocab.0068",
+        "translit": {
+          "de": "pitadschi",
+          "iast": "pitājī"
+        }
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.005.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wer ist gemeint?"
+        },
+        "options": [
+          {
+            "de": "Der Bruder"
+          },
+          {
+            "de": "Der Vater"
+          },
+          {
+            "de": "Der Großvater"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0004",
+      "vocab.0009",
+      "vocab.0068",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.006",
+    "hi": "मेरी एक बहन है।",
+    "translit": {
+      "de": "meri ek bahan hai.",
+      "iast": "merī ek bahan hai."
+    },
+    "de": "Ich habe eine Schwester.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "zahl"
+    ],
+    "words": [
+      {
+        "hi": "मेरी",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "meri",
+          "iast": "merī"
+        },
+        "de": "meine (fem.)"
+      },
+      {
+        "hi": "एक",
+        "vocabId": "vocab.0057",
+        "translit": {
+          "de": "ek",
+          "iast": "ek"
+        }
+      },
+      {
+        "hi": "बहन",
+        "vocabId": "vocab.0070",
+        "translit": {
+          "de": "bahan",
+          "iast": "bahan"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.006.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie viele Schwestern hat die Person?"
+        },
+        "options": [
+          {
+            "de": "Eine"
+          },
+          {
+            "de": "Zwei"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0009",
+      "vocab.0057",
+      "vocab.0070",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.007",
+    "hi": "मेरे दो भाई हैं।",
+    "translit": {
+      "de": "mere do bhai hain.",
+      "iast": "mere do bhāī haiṃ."
+    },
+    "de": "Ich habe zwei Brüder.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "zahl"
+    ],
+    "words": [
+      {
+        "hi": "मेरे",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "mere",
+          "iast": "mere"
+        },
+        "de": "mein (obl.)/meine (Pl.)"
+      },
+      {
+        "hi": "दो",
+        "vocabId": "vocab.0058",
+        "translit": {
+          "de": "do",
+          "iast": "do"
+        }
+      },
+      {
+        "hi": "भाई",
+        "vocabId": "vocab.0069",
+        "translit": {
+          "de": "bhai",
+          "iast": "bhāī"
+        }
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.007.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie viele Brüder hat die Person?"
+        },
+        "options": [
+          {
+            "de": "Einen"
+          },
+          {
+            "de": "Zwei"
+          },
+          {
+            "de": "Drei"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0009",
+      "vocab.0058",
+      "vocab.0069",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.008",
+    "hi": "मेरी बहन का नाम सीमा है।",
+    "translit": {
+      "de": "meri bahan ka nam sima hai.",
+      "iast": "merī bahan kā nām sīmā hai."
+    },
+    "de": "Der Name meiner Schwester ist Seema.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "words": [
+      {
+        "hi": "मेरी",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "meri",
+          "iast": "merī"
+        },
+        "de": "meine (fem.)"
+      },
+      {
+        "hi": "बहन",
+        "vocabId": "vocab.0070",
+        "translit": {
+          "de": "bahan",
+          "iast": "bahan"
+        }
+      },
+      {
+        "hi": "का",
+        "vocabId": "vocab.0023",
+        "translit": {
+          "de": "ka",
+          "iast": "kā"
+        }
+      },
+      {
+        "hi": "नाम",
+        "vocabId": "vocab.0090",
+        "translit": {
+          "de": "nam",
+          "iast": "nām"
+        }
+      },
+      {
+        "hi": "सीमा",
+        "vocabId": "vocab.0092",
+        "translit": {
+          "de": "sima",
+          "iast": "sīmā"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.008.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie heißt die Schwester?"
+        },
+        "options": [
+          {
+            "de": "Seema"
+          },
+          {
+            "de": "Rahul"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0009",
+      "vocab.0070",
+      "vocab.0023",
+      "vocab.0090",
+      "vocab.0092",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.009",
+    "hi": "दादाजी बगीचे में बैठे हैं।",
+    "translit": {
+      "de": "dadadschi bagitsche men baithe hain.",
+      "iast": "dādājī bagīce meṃ baiṭhe haiṃ."
+    },
+    "de": "Großvater sitzt im Garten.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "दादाजी",
+        "vocabId": "vocab.0071",
+        "translit": {
+          "de": "dadadschi",
+          "iast": "dādājī"
+        },
+        "de": "Großvater (respektvoll)"
+      },
+      {
+        "hi": "बगीचे",
+        "vocabId": "vocab.0097",
+        "translit": {
+          "de": "bagitsche",
+          "iast": "bagīce"
+        },
+        "de": "Garten (obl.)"
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "बैठे",
+        "vocabId": "vocab.0160",
+        "translit": {
+          "de": "baithe",
+          "iast": "baiṭhe"
+        },
+        "de": "sitzend (m. Pl./höflich)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.009.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wo sitzt der Großvater?"
+        },
+        "options": [
+          {
+            "de": "In der Küche"
+          },
+          {
+            "de": "Im Garten"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0071",
+      "vocab.0097",
+      "vocab.0021",
+      "vocab.0160",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.010",
+    "hi": "दादी रसोई में हैं।",
+    "translit": {
+      "de": "dadi rasoi men hain.",
+      "iast": "dādī rasoī meṃ haiṃ."
+    },
+    "de": "Großmutter ist in der Küche.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "familie",
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "दादी",
+        "vocabId": "vocab.0072",
+        "translit": {
+          "de": "dadi",
+          "iast": "dādī"
+        }
+      },
+      {
+        "hi": "रसोई",
+        "vocabId": "vocab.0095",
+        "translit": {
+          "de": "rasoi",
+          "iast": "rasoī"
+        }
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.010.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wo ist die Großmutter?"
+        },
+        "options": [
+          {
+            "de": "Im Garten"
+          },
+          {
+            "de": "Im Zimmer"
+          },
+          {
+            "de": "In der Küche"
+          }
+        ],
+        "answer": 2
+      }
+    ],
+    "requires": [
+      "vocab.0072",
+      "vocab.0095",
+      "vocab.0021",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.011",
+    "hi": "माँ रसोई में खाना बनाती हैं।",
+    "translit": {
+      "de": "man rasoi men khana banati hain.",
+      "iast": "māṃ rasoī meṃ khānā banātī haiṃ."
+    },
+    "de": "Mutter kocht in der Küche.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "haushalt"
+    ],
+    "words": [
+      {
+        "hi": "माँ",
+        "vocabId": "vocab.0066",
+        "translit": {
+          "de": "man",
+          "iast": "māṃ"
+        }
+      },
+      {
+        "hi": "रसोई",
+        "vocabId": "vocab.0095",
+        "translit": {
+          "de": "rasoi",
+          "iast": "rasoī"
+        }
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "खाना",
+        "vocabId": "vocab.0123",
+        "translit": {
+          "de": "khana",
+          "iast": "khānā"
+        }
+      },
+      {
+        "hi": "बनाती",
+        "vocabId": "vocab.0166",
+        "translit": {
+          "de": "banati",
+          "iast": "banātī"
+        },
+        "de": "macht/kocht (f.)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.011.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was macht die Mutter?"
+        },
+        "options": [
+          {
+            "de": "Sie kocht"
+          },
+          {
+            "de": "Sie schläft"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0066",
+      "vocab.0095",
+      "vocab.0021",
+      "vocab.0123",
+      "vocab.0166",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.012",
+    "hi": "पिताजी सुबह चाय पीते हैं।",
+    "translit": {
+      "de": "pitadschi subah tschaj pite hain.",
+      "iast": "pitājī subah cāy pīte haiṃ."
+    },
+    "de": "Vater trinkt morgens Tee.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "essen-trinken"
+    ],
+    "words": [
+      {
+        "hi": "पिताजी",
+        "vocabId": "vocab.0068",
+        "translit": {
+          "de": "pitadschi",
+          "iast": "pitājī"
+        }
+      },
+      {
+        "hi": "सुबह",
+        "vocabId": "vocab.0131",
+        "translit": {
+          "de": "subah",
+          "iast": "subah"
+        }
+      },
+      {
+        "hi": "चाय",
+        "vocabId": "vocab.0120",
+        "translit": {
+          "de": "tschaj",
+          "iast": "cāy"
+        }
+      },
+      {
+        "hi": "पीते",
+        "vocabId": "vocab.0157",
+        "translit": {
+          "de": "pite",
+          "iast": "pīte"
+        },
+        "de": "trinken (m. Pl./höflich)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.012.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was trinkt der Vater?"
+        },
+        "options": [
+          {
+            "de": "Milch"
+          },
+          {
+            "de": "Wasser"
+          },
+          {
+            "de": "Tee"
+          }
+        ],
+        "answer": 2
+      },
+      {
+        "id": "sent.a1.012.q2",
+        "type": "mc",
+        "prompt": {
+          "de": "Wann trinkt er es?"
+        },
+        "options": [
+          {
+            "de": "Morgens"
+          },
+          {
+            "de": "Abends"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0068",
+      "vocab.0131",
+      "vocab.0120",
+      "vocab.0157",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.013",
+    "hi": "मैं सुबह छह बजे उठता हूँ।",
+    "translit": {
+      "de": "main subah tschhah badsche uthta hun.",
+      "iast": "maiṃ subah chah baje uṭhtā hūṃ."
+    },
+    "de": "Ich stehe morgens um sechs Uhr auf.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "alltag",
+      "zeit"
+    ],
+    "words": [
+      {
+        "hi": "मैं",
+        "vocabId": "vocab.0001",
+        "translit": {
+          "de": "main",
+          "iast": "maiṃ"
+        }
+      },
+      {
+        "hi": "सुबह",
+        "vocabId": "vocab.0131",
+        "translit": {
+          "de": "subah",
+          "iast": "subah"
+        }
+      },
+      {
+        "hi": "छह",
+        "vocabId": "vocab.0062",
+        "translit": {
+          "de": "tschhah",
+          "iast": "chah"
+        }
+      },
+      {
+        "hi": "बजे",
+        "vocabId": "vocab.0028",
+        "translit": {
+          "de": "badsche",
+          "iast": "baje"
+        }
+      },
+      {
+        "hi": "उठता",
+        "vocabId": "vocab.0159",
+        "translit": {
+          "de": "uthta",
+          "iast": "uṭhtā"
+        },
+        "de": "steht auf (m.)"
+      },
+      {
+        "hi": "हूँ",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hun",
+          "iast": "hūṃ"
+        },
+        "de": "bin"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.013.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Um wie viel Uhr steht die Person auf?"
+        },
+        "options": [
+          {
+            "de": "Um fünf"
+          },
+          {
+            "de": "Um sechs"
+          },
+          {
+            "de": "Um acht"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0001",
+      "vocab.0131",
+      "vocab.0062",
+      "vocab.0028",
+      "vocab.0159",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.014",
+    "hi": "मेरी बहन किताब पढ़ती है।",
+    "translit": {
+      "de": "meri bahan kitab parhti hai.",
+      "iast": "merī bahan kitāb paṛhtī hai."
+    },
+    "de": "Meine Schwester liest ein Buch.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "alltag"
+    ],
+    "words": [
+      {
+        "hi": "मेरी",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "meri",
+          "iast": "merī"
+        },
+        "de": "meine (fem.)"
+      },
+      {
+        "hi": "बहन",
+        "vocabId": "vocab.0070",
+        "translit": {
+          "de": "bahan",
+          "iast": "bahan"
+        }
+      },
+      {
+        "hi": "किताब",
+        "vocabId": "vocab.0109",
+        "translit": {
+          "de": "kitab",
+          "iast": "kitāb"
+        }
+      },
+      {
+        "hi": "पढ़ती",
+        "vocabId": "vocab.0164",
+        "translit": {
+          "de": "parhti",
+          "iast": "paṛhtī"
+        },
+        "de": "liest/lernt (f.)"
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.014.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was tut die Schwester?"
+        },
+        "options": [
+          {
+            "de": "Sie liest"
+          },
+          {
+            "de": "Sie spielt"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0009",
+      "vocab.0070",
+      "vocab.0109",
+      "vocab.0164",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.015",
+    "hi": "भाई टीवी देखता है।",
+    "translit": {
+      "de": "bhai tiwi dekhta hai.",
+      "iast": "bhāī ṭīvī dekhtā hai."
+    },
+    "de": "Der Bruder sieht fern.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "alltag"
+    ],
+    "words": [
+      {
+        "hi": "भाई",
+        "vocabId": "vocab.0069",
+        "translit": {
+          "de": "bhai",
+          "iast": "bhāī"
+        }
+      },
+      {
+        "hi": "टीवी",
+        "vocabId": "vocab.0114",
+        "translit": {
+          "de": "tiwi",
+          "iast": "ṭīvī"
+        }
+      },
+      {
+        "hi": "देखता",
+        "vocabId": "vocab.0161",
+        "translit": {
+          "de": "dekhta",
+          "iast": "dekhtā"
+        },
+        "de": "sieht (m.)"
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.015.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wer sieht fern?"
+        },
+        "options": [
+          {
+            "de": "Der Bruder"
+          },
+          {
+            "de": "Der Vater"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0069",
+      "vocab.0114",
+      "vocab.0161",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.016",
+    "hi": "बच्चे आँगन में खेलते हैं।",
+    "translit": {
+      "de": "batschtsche angan men khelte hain.",
+      "iast": "bacce āṅgan meṃ khelte haiṃ."
+    },
+    "de": "Die Kinder spielen im Hof.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "बच्चे",
+        "vocabId": "vocab.0079",
+        "translit": {
+          "de": "batschtsche",
+          "iast": "bacce"
+        },
+        "de": "Kinder (Pl.)/Kind (obl.)"
+      },
+      {
+        "hi": "आँगन",
+        "vocabId": "vocab.0101",
+        "translit": {
+          "de": "angan",
+          "iast": "āṅgan"
+        }
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "खेलते",
+        "vocabId": "vocab.0173",
+        "translit": {
+          "de": "khelte",
+          "iast": "khelte"
+        },
+        "de": "spielen (m. Pl.)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.016.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wo spielen die Kinder?"
+        },
+        "options": [
+          {
+            "de": "Im Hof"
+          },
+          {
+            "de": "Im Bad"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0079",
+      "vocab.0101",
+      "vocab.0021",
+      "vocab.0173",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.017",
+    "hi": "आप कहाँ रहते हैं?",
+    "translit": {
+      "de": "ap kahan rahte hain?",
+      "iast": "āp kahāṃ rahte haiṃ?"
+    },
+    "de": "Wo wohnen Sie?",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "alltag",
+      "frage"
+    ],
+    "words": [
+      {
+        "hi": "आप",
+        "vocabId": "vocab.0003",
+        "translit": {
+          "de": "ap",
+          "iast": "āp"
+        }
+      },
+      {
+        "hi": "कहाँ",
+        "vocabId": "vocab.0015",
+        "translit": {
+          "de": "kahan",
+          "iast": "kahāṃ"
+        }
+      },
+      {
+        "hi": "रहते",
+        "vocabId": "vocab.0169",
+        "translit": {
+          "de": "rahte",
+          "iast": "rahte"
+        },
+        "de": "wohnen (m. Pl./höflich)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.017.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wonach wird gefragt?"
+        },
+        "options": [
+          {
+            "de": "Nach dem Wohnort"
+          },
+          {
+            "de": "Nach dem Namen"
+          },
+          {
+            "de": "Nach der Uhrzeit"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0003",
+      "vocab.0015",
+      "vocab.0169",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.018",
+    "hi": "मैं इस घर में रहता हूँ।",
+    "translit": {
+      "de": "main is ghar men rahta hun.",
+      "iast": "maiṃ is ghar meṃ rahtā hūṃ."
+    },
+    "de": "Ich wohne in diesem Haus.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "मैं",
+        "vocabId": "vocab.0001",
+        "translit": {
+          "de": "main",
+          "iast": "maiṃ"
+        }
+      },
+      {
+        "hi": "इस",
+        "vocabId": "vocab.0005",
+        "translit": {
+          "de": "is",
+          "iast": "is"
+        },
+        "de": "diesem (Obliquus)"
+      },
+      {
+        "hi": "घर",
+        "vocabId": "vocab.0093",
+        "translit": {
+          "de": "ghar",
+          "iast": "ghar"
+        }
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "रहता",
+        "vocabId": "vocab.0169",
+        "translit": {
+          "de": "rahta",
+          "iast": "rahtā"
+        },
+        "de": "wohnt (m.)"
+      },
+      {
+        "hi": "हूँ",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hun",
+          "iast": "hūṃ"
+        },
+        "de": "bin"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.018.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wo wohnt die Person?"
+        },
+        "options": [
+          {
+            "de": "In diesem Haus"
+          },
+          {
+            "de": "In einem Garten"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0001",
+      "vocab.0005",
+      "vocab.0093",
+      "vocab.0021",
+      "vocab.0169",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.019",
+    "hi": "कमरे में एक बिस्तर है।",
+    "translit": {
+      "de": "kamre men ek bistar hai.",
+      "iast": "kamre meṃ ek bistar hai."
+    },
+    "de": "Im Zimmer ist ein Bett.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "words": [
+      {
+        "hi": "कमरे",
+        "vocabId": "vocab.0094",
+        "translit": {
+          "de": "kamre",
+          "iast": "kamre"
+        },
+        "de": "Zimmer (Pl./obl.)"
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "एक",
+        "vocabId": "vocab.0057",
+        "translit": {
+          "de": "ek",
+          "iast": "ek"
+        }
+      },
+      {
+        "hi": "बिस्तर",
+        "vocabId": "vocab.0105",
+        "translit": {
+          "de": "bistar",
+          "iast": "bistar"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.019.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was steht im Zimmer?"
+        },
+        "options": [
+          {
+            "de": "Ein Tisch"
+          },
+          {
+            "de": "Ein Bett"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0094",
+      "vocab.0021",
+      "vocab.0057",
+      "vocab.0105",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.020",
+    "hi": "मेज़ पर किताब है।",
+    "translit": {
+      "de": "mes par kitab hai.",
+      "iast": "mez par kitāb hai."
+    },
+    "de": "Auf dem Tisch ist ein Buch.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "words": [
+      {
+        "hi": "मेज़",
+        "vocabId": "vocab.0103",
+        "translit": {
+          "de": "mes",
+          "iast": "mez"
+        }
+      },
+      {
+        "hi": "पर",
+        "vocabId": "vocab.0022",
+        "translit": {
+          "de": "par",
+          "iast": "par"
+        }
+      },
+      {
+        "hi": "किताब",
+        "vocabId": "vocab.0109",
+        "translit": {
+          "de": "kitab",
+          "iast": "kitāb"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.020.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was liegt auf dem Tisch?"
+        },
+        "options": [
+          {
+            "de": "Ein Buch"
+          },
+          {
+            "de": "Ein Telefon"
+          },
+          {
+            "de": "Ein Schlüssel"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0103",
+      "vocab.0022",
+      "vocab.0109",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.021",
+    "hi": "कुर्सी मेज़ के पास है।",
+    "translit": {
+      "de": "kursi mes ke pas hai.",
+      "iast": "kursī mez ke pās hai."
+    },
+    "de": "Der Stuhl steht beim Tisch.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "words": [
+      {
+        "hi": "कुर्सी",
+        "vocabId": "vocab.0104",
+        "translit": {
+          "de": "kursi",
+          "iast": "kursī"
+        }
+      },
+      {
+        "hi": "मेज़",
+        "vocabId": "vocab.0103",
+        "translit": {
+          "de": "mes",
+          "iast": "mez"
+        }
+      },
+      {
+        "hi": "के",
+        "vocabId": "vocab.0023",
+        "translit": {
+          "de": "ke",
+          "iast": "ke"
+        },
+        "de": "von (obl./Pl.)"
+      },
+      {
+        "hi": "पास",
+        "vocabId": "vocab.0027",
+        "translit": {
+          "de": "pas",
+          "iast": "pās"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.021.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wo steht der Stuhl?"
+        },
+        "options": [
+          {
+            "de": "Beim Tisch"
+          },
+          {
+            "de": "Im Garten"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0104",
+      "vocab.0103",
+      "vocab.0023",
+      "vocab.0027",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.022",
+    "hi": "खिड़की खुली है।",
+    "translit": {
+      "de": "khirki khuli hai.",
+      "iast": "khiṛkī khulī hai."
+    },
+    "de": "Das Fenster ist offen.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "खिड़की",
+        "vocabId": "vocab.0100",
+        "translit": {
+          "de": "khirki",
+          "iast": "khiṛkī"
+        }
+      },
+      {
+        "hi": "खुली",
+        "vocabId": "vocab.0151",
+        "translit": {
+          "de": "khuli",
+          "iast": "khulī"
+        },
+        "de": "offen (fem.)"
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.022.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie ist das Fenster?"
+        },
+        "options": [
+          {
+            "de": "Offen"
+          },
+          {
+            "de": "Geschlossen"
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "id": "sent.a1.022.q2",
+        "type": "tf",
+        "prompt": {
+          "de": "Das Fenster ist geschlossen."
+        },
+        "options": [
+          {
+            "de": "richtig"
+          },
+          {
+            "de": "falsch"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0100",
+      "vocab.0151",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.023",
+    "hi": "दरवाज़ा बंद है।",
+    "translit": {
+      "de": "darwasa band hai.",
+      "iast": "darvāzā band hai."
+    },
+    "de": "Die Tür ist geschlossen.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "दरवाज़ा",
+        "vocabId": "vocab.0099",
+        "translit": {
+          "de": "darwasa",
+          "iast": "darvāzā"
+        }
+      },
+      {
+        "hi": "बंद",
+        "vocabId": "vocab.0150",
+        "translit": {
+          "de": "band",
+          "iast": "band"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.023.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie ist die Tür?"
+        },
+        "options": [
+          {
+            "de": "Offen"
+          },
+          {
+            "de": "Geschlossen"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0099",
+      "vocab.0150",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.024",
+    "hi": "रसोई साफ़ है।",
+    "translit": {
+      "de": "rasoi saf hai.",
+      "iast": "rasoī sāf hai."
+    },
+    "de": "Die Küche ist sauber.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause",
+      "haushalt"
+    ],
+    "words": [
+      {
+        "hi": "रसोई",
+        "vocabId": "vocab.0095",
+        "translit": {
+          "de": "rasoi",
+          "iast": "rasoī"
+        }
+      },
+      {
+        "hi": "साफ़",
+        "vocabId": "vocab.0144",
+        "translit": {
+          "de": "saf",
+          "iast": "sāf"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.024.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie ist die Küche?"
+        },
+        "options": [
+          {
+            "de": "Sauber"
+          },
+          {
+            "de": "Klein"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0095",
+      "vocab.0144",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.025",
+    "hi": "कमरा बहुत बड़ा है।",
+    "translit": {
+      "de": "kamra bahut bara hai.",
+      "iast": "kamrā bahut baṛā hai."
+    },
+    "de": "Das Zimmer ist sehr groß.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "कमरा",
+        "vocabId": "vocab.0094",
+        "translit": {
+          "de": "kamra",
+          "iast": "kamrā"
+        }
+      },
+      {
+        "hi": "बहुत",
+        "vocabId": "vocab.0043",
+        "translit": {
+          "de": "bahut",
+          "iast": "bahut"
+        }
+      },
+      {
+        "hi": "बड़ा",
+        "vocabId": "vocab.0139",
+        "translit": {
+          "de": "bara",
+          "iast": "baṛā"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.025.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie groß ist das Zimmer?"
+        },
+        "options": [
+          {
+            "de": "Klein"
+          },
+          {
+            "de": "Sehr groß"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0094",
+      "vocab.0043",
+      "vocab.0139",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.026",
+    "hi": "पानी ठंडा है।",
+    "translit": {
+      "de": "pani thanda hai.",
+      "iast": "pānī ṭhaṇḍā hai."
+    },
+    "de": "Das Wasser ist kalt.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken"
+    ],
+    "words": [
+      {
+        "hi": "पानी",
+        "vocabId": "vocab.0122",
+        "translit": {
+          "de": "pani",
+          "iast": "pānī"
+        }
+      },
+      {
+        "hi": "ठंडा",
+        "vocabId": "vocab.0146",
+        "translit": {
+          "de": "thanda",
+          "iast": "ṭhaṇḍā"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.026.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie ist das Wasser?"
+        },
+        "options": [
+          {
+            "de": "Warm"
+          },
+          {
+            "de": "Kalt"
+          }
+        ],
+        "answer": 1
+      },
+      {
+        "id": "sent.a1.026.q2",
+        "type": "tf",
+        "prompt": {
+          "de": "Das Wasser ist kalt."
+        },
+        "options": [
+          {
+            "de": "richtig"
+          },
+          {
+            "de": "falsch"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0122",
+      "vocab.0146",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.027",
+    "hi": "चाय गर्म है।",
+    "translit": {
+      "de": "tschaj garm hai.",
+      "iast": "cāy garm hai."
+    },
+    "de": "Der Tee ist heiß.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "essen-trinken"
+    ],
+    "words": [
+      {
+        "hi": "चाय",
+        "vocabId": "vocab.0120",
+        "translit": {
+          "de": "tschaj",
+          "iast": "cāy"
+        }
+      },
+      {
+        "hi": "गर्म",
+        "vocabId": "vocab.0145",
+        "translit": {
+          "de": "garm",
+          "iast": "garm"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.027.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie ist der Tee?"
+        },
+        "options": [
+          {
+            "de": "Heiß"
+          },
+          {
+            "de": "Kalt"
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "id": "sent.a1.027.q2",
+        "type": "tf",
+        "prompt": {
+          "de": "Der Tee ist kalt."
+        },
+        "options": [
+          {
+            "de": "richtig"
+          },
+          {
+            "de": "falsch"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0120",
+      "vocab.0145",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.028",
+    "hi": "मैं भूखा हूँ।",
+    "translit": {
+      "de": "main bhukha hun.",
+      "iast": "maiṃ bhūkhā hūṃ."
+    },
+    "de": "Ich bin hungrig.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "alltag"
+    ],
+    "words": [
+      {
+        "hi": "मैं",
+        "vocabId": "vocab.0001",
+        "translit": {
+          "de": "main",
+          "iast": "maiṃ"
+        }
+      },
+      {
+        "hi": "भूखा",
+        "vocabId": "vocab.0148",
+        "translit": {
+          "de": "bhukha",
+          "iast": "bhūkhā"
+        }
+      },
+      {
+        "hi": "हूँ",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hun",
+          "iast": "hūṃ"
+        },
+        "de": "bin"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.028.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie fühlt sich die Person?"
+        },
+        "options": [
+          {
+            "de": "Hungrig"
+          },
+          {
+            "de": "Glücklich"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0001",
+      "vocab.0148",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.029",
+    "hi": "मुझे पानी चाहिए।",
+    "translit": {
+      "de": "mudschhe pani tschahije.",
+      "iast": "mujhe pānī cāhiye."
+    },
+    "de": "Ich brauche Wasser.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "essen-trinken",
+      "alltag"
+    ],
+    "words": [
+      {
+        "hi": "मुझे",
+        "vocabId": "vocab.0001",
+        "translit": {
+          "de": "mudschhe",
+          "iast": "mujhe"
+        },
+        "de": "mir/mich"
+      },
+      {
+        "hi": "पानी",
+        "vocabId": "vocab.0122",
+        "translit": {
+          "de": "pani",
+          "iast": "pānī"
+        }
+      },
+      {
+        "hi": "चाहिए",
+        "vocabId": "vocab.0175",
+        "translit": {
+          "de": "tschahije",
+          "iast": "cāhiye"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.029.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was braucht die Person?"
+        },
+        "options": [
+          {
+            "de": "Milch"
+          },
+          {
+            "de": "Wasser"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0001",
+      "vocab.0122",
+      "vocab.0175"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.030",
+    "hi": "आपको चाय चाहिए?",
+    "translit": {
+      "de": "apko tschaj tschahije?",
+      "iast": "āpko cāy cāhiye?"
+    },
+    "de": "Möchten Sie Tee?",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "essen-trinken",
+      "alltag"
+    ],
+    "words": [
+      {
+        "hi": "आपको",
+        "vocabId": "vocab.0003",
+        "translit": {
+          "de": "apko",
+          "iast": "āpko"
+        },
+        "de": "Ihnen/Sie (Dativ/Akkusativ)"
+      },
+      {
+        "hi": "चाय",
+        "vocabId": "vocab.0120",
+        "translit": {
+          "de": "tschaj",
+          "iast": "cāy"
+        }
+      },
+      {
+        "hi": "चाहिए",
+        "vocabId": "vocab.0175",
+        "translit": {
+          "de": "tschahije",
+          "iast": "cāhiye"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.030.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was wird angeboten?"
+        },
+        "options": [
+          {
+            "de": "Tee"
+          },
+          {
+            "de": "Wasser"
+          },
+          {
+            "de": "Essen"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0003",
+      "vocab.0120",
+      "vocab.0175"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.031",
+    "hi": "आप क्या कर रहे हैं?",
+    "translit": {
+      "de": "ap kja kar rahe hain?",
+      "iast": "āp kyā kar rahe haiṃ?"
+    },
+    "de": "Was machen Sie gerade?",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "alltag",
+      "frage"
+    ],
+    "words": [
+      {
+        "hi": "आप",
+        "vocabId": "vocab.0003",
+        "translit": {
+          "de": "ap",
+          "iast": "āp"
+        }
+      },
+      {
+        "hi": "क्या",
+        "vocabId": "vocab.0014",
+        "translit": {
+          "de": "kja",
+          "iast": "kyā"
+        }
+      },
+      {
+        "hi": "कर",
+        "vocabId": "vocab.0153",
+        "translit": {
+          "de": "kar",
+          "iast": "kar"
+        },
+        "de": "Verbstamm: mach-"
+      },
+      {
+        "hi": "रहे",
+        "vocabId": "vocab.0169",
+        "translit": {
+          "de": "rahe",
+          "iast": "rahe"
+        },
+        "de": "Verlaufsform (m. Pl./höflich)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.031.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wonach wird gefragt?"
+        },
+        "options": [
+          {
+            "de": "Nach dem, was jemand gerade tut"
+          },
+          {
+            "de": "Nach dem Wohnort"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0003",
+      "vocab.0014",
+      "vocab.0153",
+      "vocab.0169",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.032",
+    "hi": "मैं खाना खा रहा हूँ।",
+    "translit": {
+      "de": "main khana kha raha hun.",
+      "iast": "maiṃ khānā khā rahā hūṃ."
+    },
+    "de": "Ich esse gerade.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "alltag",
+      "essen-trinken"
+    ],
+    "words": [
+      {
+        "hi": "मैं",
+        "vocabId": "vocab.0001",
+        "translit": {
+          "de": "main",
+          "iast": "maiṃ"
+        }
+      },
+      {
+        "hi": "खाना",
+        "vocabId": "vocab.0123",
+        "translit": {
+          "de": "khana",
+          "iast": "khānā"
+        }
+      },
+      {
+        "hi": "खा",
+        "vocabId": "vocab.0156",
+        "translit": {
+          "de": "kha",
+          "iast": "khā"
+        },
+        "de": "Verbstamm: ess-"
+      },
+      {
+        "hi": "रहा",
+        "vocabId": "vocab.0169",
+        "translit": {
+          "de": "raha",
+          "iast": "rahā"
+        },
+        "de": "Verlaufsform (m. Sg.)"
+      },
+      {
+        "hi": "हूँ",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hun",
+          "iast": "hūṃ"
+        },
+        "de": "bin"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.032.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was tut die Person gerade?"
+        },
+        "options": [
+          {
+            "de": "Sie isst"
+          },
+          {
+            "de": "Sie schläft"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0001",
+      "vocab.0123",
+      "vocab.0156",
+      "vocab.0169",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.033",
+    "hi": "माँ कपड़े धो रही हैं।",
+    "translit": {
+      "de": "man kapre dho rahi hain.",
+      "iast": "māṃ kapṛe dho rahī haiṃ."
+    },
+    "de": "Mutter wäscht gerade die Kleider.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "haushalt"
+    ],
+    "words": [
+      {
+        "hi": "माँ",
+        "vocabId": "vocab.0066",
+        "translit": {
+          "de": "man",
+          "iast": "māṃ"
+        }
+      },
+      {
+        "hi": "कपड़े",
+        "vocabId": "vocab.0110",
+        "translit": {
+          "de": "kapre",
+          "iast": "kapṛe"
+        },
+        "de": "Kleider (Pl.)"
+      },
+      {
+        "hi": "धो",
+        "vocabId": "vocab.0167",
+        "translit": {
+          "de": "dho",
+          "iast": "dho"
+        },
+        "de": "Verbstamm: wasch-"
+      },
+      {
+        "hi": "रही",
+        "vocabId": "vocab.0169",
+        "translit": {
+          "de": "rahi",
+          "iast": "rahī"
+        },
+        "de": "Verlaufsform (f. Sg.)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.033.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was wäscht die Mutter?"
+        },
+        "options": [
+          {
+            "de": "Das Geschirr"
+          },
+          {
+            "de": "Die Kleider"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0066",
+      "vocab.0110",
+      "vocab.0167",
+      "vocab.0169",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.034",
+    "hi": "बहन फ़ोन पर बात कर रही है।",
+    "translit": {
+      "de": "bahan fon par bat kar rahi hai.",
+      "iast": "bahan fon par bāt kar rahī hai."
+    },
+    "de": "Die Schwester telefoniert gerade.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "familie",
+      "alltag"
+    ],
+    "words": [
+      {
+        "hi": "बहन",
+        "vocabId": "vocab.0070",
+        "translit": {
+          "de": "bahan",
+          "iast": "bahan"
+        }
+      },
+      {
+        "hi": "फ़ोन",
+        "vocabId": "vocab.0115",
+        "translit": {
+          "de": "fon",
+          "iast": "fon"
+        }
+      },
+      {
+        "hi": "पर",
+        "vocabId": "vocab.0022",
+        "translit": {
+          "de": "par",
+          "iast": "par"
+        }
+      },
+      {
+        "hi": "बात",
+        "vocabId": "vocab.0137",
+        "translit": {
+          "de": "bat",
+          "iast": "bāt"
+        }
+      },
+      {
+        "hi": "कर",
+        "vocabId": "vocab.0153",
+        "translit": {
+          "de": "kar",
+          "iast": "kar"
+        },
+        "de": "Verbstamm: mach-"
+      },
+      {
+        "hi": "रही",
+        "vocabId": "vocab.0169",
+        "translit": {
+          "de": "rahi",
+          "iast": "rahī"
+        },
+        "de": "Verlaufsform (f. Sg.)"
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.034.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was macht die Schwester?"
+        },
+        "options": [
+          {
+            "de": "Sie telefoniert"
+          },
+          {
+            "de": "Sie liest"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0070",
+      "vocab.0115",
+      "vocab.0022",
+      "vocab.0137",
+      "vocab.0153",
+      "vocab.0169",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.035",
+    "hi": "पिताजी घर पर नहीं हैं।",
+    "translit": {
+      "de": "pitadschi ghar par nahin hain.",
+      "iast": "pitājī ghar par nahīṃ haiṃ."
+    },
+    "de": "Vater ist nicht zu Hause.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "पिताजी",
+        "vocabId": "vocab.0068",
+        "translit": {
+          "de": "pitadschi",
+          "iast": "pitājī"
+        }
+      },
+      {
+        "hi": "घर",
+        "vocabId": "vocab.0093",
+        "translit": {
+          "de": "ghar",
+          "iast": "ghar"
+        }
+      },
+      {
+        "hi": "पर",
+        "vocabId": "vocab.0022",
+        "translit": {
+          "de": "par",
+          "iast": "par"
+        }
+      },
+      {
+        "hi": "नहीं",
+        "vocabId": "vocab.0033",
+        "translit": {
+          "de": "nahin",
+          "iast": "nahīṃ"
+        }
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.035.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wo ist der Vater?"
+        },
+        "options": [
+          {
+            "de": "Zu Hause"
+          },
+          {
+            "de": "Nicht zu Hause"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0068",
+      "vocab.0093",
+      "vocab.0022",
+      "vocab.0033",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.036",
+    "hi": "बच्चा सो रहा है।",
+    "translit": {
+      "de": "batschtscha so raha hai.",
+      "iast": "baccā so rahā hai."
+    },
+    "de": "Das Kind schläft gerade.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "alltag"
+    ],
+    "words": [
+      {
+        "hi": "बच्चा",
+        "vocabId": "vocab.0079",
+        "translit": {
+          "de": "batschtscha",
+          "iast": "baccā"
+        }
+      },
+      {
+        "hi": "सो",
+        "vocabId": "vocab.0158",
+        "translit": {
+          "de": "so",
+          "iast": "so"
+        },
+        "de": "Verbstamm: schlaf-"
+      },
+      {
+        "hi": "रहा",
+        "vocabId": "vocab.0169",
+        "translit": {
+          "de": "raha",
+          "iast": "rahā"
+        },
+        "de": "Verlaufsform (m. Sg.)"
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.036.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was tut das Kind?"
+        },
+        "options": [
+          {
+            "de": "Es schläft"
+          },
+          {
+            "de": "Es spielt"
+          },
+          {
+            "de": "Es isst"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0079",
+      "vocab.0158",
+      "vocab.0169",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.037",
+    "hi": "रात को हम सब साथ खाना खाते हैं।",
+    "translit": {
+      "de": "rat ko ham sab sath khana khate hain.",
+      "iast": "rāt ko ham sab sāth khānā khāte haiṃ."
+    },
+    "de": "Abends essen wir alle zusammen.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "familie",
+      "essen-trinken"
+    ],
+    "words": [
+      {
+        "hi": "रात",
+        "vocabId": "vocab.0134",
+        "translit": {
+          "de": "rat",
+          "iast": "rāt"
+        }
+      },
+      {
+        "hi": "को",
+        "vocabId": "vocab.0024",
+        "translit": {
+          "de": "ko",
+          "iast": "ko"
+        }
+      },
+      {
+        "hi": "हम",
+        "vocabId": "vocab.0006",
+        "translit": {
+          "de": "ham",
+          "iast": "ham"
+        }
+      },
+      {
+        "hi": "सब",
+        "vocabId": "vocab.0041",
+        "translit": {
+          "de": "sab",
+          "iast": "sab"
+        }
+      },
+      {
+        "hi": "साथ",
+        "vocabId": "vocab.0026",
+        "translit": {
+          "de": "sath",
+          "iast": "sāth"
+        }
+      },
+      {
+        "hi": "खाना",
+        "vocabId": "vocab.0123",
+        "translit": {
+          "de": "khana",
+          "iast": "khānā"
+        }
+      },
+      {
+        "hi": "खाते",
+        "vocabId": "vocab.0156",
+        "translit": {
+          "de": "khate",
+          "iast": "khāte"
+        },
+        "de": "essen (m. Pl./höflich)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.037.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wer isst zusammen?"
+        },
+        "options": [
+          {
+            "de": "Nur die Eltern"
+          },
+          {
+            "de": "Alle"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0134",
+      "vocab.0024",
+      "vocab.0006",
+      "vocab.0041",
+      "vocab.0026",
+      "vocab.0123",
+      "vocab.0156",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.038",
+    "hi": "कृपया दरवाज़ा खोलिए।",
+    "translit": {
+      "de": "kripaja darwasa kholije.",
+      "iast": "kr̥payā darvāzā kholiye."
+    },
+    "de": "Bitte öffnen Sie die Tür.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "hoeflichkeit",
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "कृपया",
+        "vocabId": "vocab.0038",
+        "translit": {
+          "de": "kripaja",
+          "iast": "kr̥payā"
+        }
+      },
+      {
+        "hi": "दरवाज़ा",
+        "vocabId": "vocab.0099",
+        "translit": {
+          "de": "darwasa",
+          "iast": "darvāzā"
+        }
+      },
+      {
+        "hi": "खोलिए",
+        "vocabId": "vocab.0168",
+        "translit": {
+          "de": "kholije",
+          "iast": "kholiye"
+        },
+        "de": "öffnen Sie (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.038.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Worum wird gebeten?"
+        },
+        "options": [
+          {
+            "de": "Die Tür zu öffnen"
+          },
+          {
+            "de": "Das Fenster zu schließen"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0038",
+      "vocab.0099",
+      "vocab.0168"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.039",
+    "hi": "आइए, अंदर आइए।",
+    "translit": {
+      "de": "aije, andar aije.",
+      "iast": "āiye, andar āiye."
+    },
+    "de": "Kommen Sie, treten Sie ein.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "hoeflichkeit",
+      "begruessung",
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "आइए",
+        "vocabId": "vocab.0155",
+        "translit": {
+          "de": "aije",
+          "iast": "āiye"
+        },
+        "de": "kommen Sie (höflich)"
+      },
+      {
+        "hi": "अंदर",
+        "vocabId": "vocab.0055",
+        "translit": {
+          "de": "andar",
+          "iast": "andar"
+        }
+      },
+      {
+        "hi": "आइए",
+        "vocabId": "vocab.0155",
+        "translit": {
+          "de": "aije",
+          "iast": "āiye"
+        },
+        "de": "kommen Sie (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.039.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was sagt der Gastgeber?"
+        },
+        "options": [
+          {
+            "de": "Man soll hereinkommen"
+          },
+          {
+            "de": "Man soll draußen warten"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0155",
+      "vocab.0055"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.040",
+    "hi": "यहाँ बैठिए।",
+    "translit": {
+      "de": "jahan baithije.",
+      "iast": "yahāṃ baiṭhiye."
+    },
+    "de": "Setzen Sie sich bitte hierher.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "hoeflichkeit",
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "यहाँ",
+        "vocabId": "vocab.0019",
+        "translit": {
+          "de": "jahan",
+          "iast": "yahāṃ"
+        }
+      },
+      {
+        "hi": "बैठिए",
+        "vocabId": "vocab.0160",
+        "translit": {
+          "de": "baithije",
+          "iast": "baiṭhiye"
+        },
+        "de": "setzen Sie sich (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.040.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was wird gesagt?"
+        },
+        "options": [
+          {
+            "de": "Setzen Sie sich"
+          },
+          {
+            "de": "Stehen Sie auf"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0019",
+      "vocab.0160"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.041",
+    "hi": "मुझे पानी दीजिए।",
+    "translit": {
+      "de": "mudschhe pani didschije.",
+      "iast": "mujhe pānī dījiye."
+    },
+    "de": "Geben Sie mir bitte Wasser.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "hoeflichkeit",
+      "essen-trinken"
+    ],
+    "words": [
+      {
+        "hi": "मुझे",
+        "vocabId": "vocab.0001",
+        "translit": {
+          "de": "mudschhe",
+          "iast": "mujhe"
+        },
+        "de": "mir/mich"
+      },
+      {
+        "hi": "पानी",
+        "vocabId": "vocab.0122",
+        "translit": {
+          "de": "pani",
+          "iast": "pānī"
+        }
+      },
+      {
+        "hi": "दीजिए",
+        "vocabId": "vocab.0171",
+        "translit": {
+          "de": "didschije",
+          "iast": "dījiye"
+        },
+        "de": "geben Sie (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.041.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Worum wird gebeten?"
+        },
+        "options": [
+          {
+            "de": "Um Tee"
+          },
+          {
+            "de": "Um Wasser"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0001",
+      "vocab.0122",
+      "vocab.0171"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.042",
+    "hi": "धन्यवाद, बहुत अच्छा खाना है।",
+    "translit": {
+      "de": "dhanjawad, bahut atschtschha khana hai.",
+      "iast": "dhanyavād, bahut acchā khānā hai."
+    },
+    "de": "Danke, das Essen ist sehr gut.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "hoeflichkeit",
+      "essen-trinken"
+    ],
+    "words": [
+      {
+        "hi": "धन्यवाद",
+        "vocabId": "vocab.0037",
+        "translit": {
+          "de": "dhanjawad",
+          "iast": "dhanyavād"
+        }
+      },
+      {
+        "hi": "बहुत",
+        "vocabId": "vocab.0043",
+        "translit": {
+          "de": "bahut",
+          "iast": "bahut"
+        }
+      },
+      {
+        "hi": "अच्छा",
+        "vocabId": "vocab.0141",
+        "translit": {
+          "de": "atschtschha",
+          "iast": "acchā"
+        }
+      },
+      {
+        "hi": "खाना",
+        "vocabId": "vocab.0123",
+        "translit": {
+          "de": "khana",
+          "iast": "khānā"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.042.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was sagt die Person?"
+        },
+        "options": [
+          {
+            "de": "Das Essen ist sehr gut"
+          },
+          {
+            "de": "Das Essen ist kalt"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0037",
+      "vocab.0043",
+      "vocab.0141",
+      "vocab.0123",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.043",
+    "hi": "यह क्या है?",
+    "translit": {
+      "de": "jah kja hai?",
+      "iast": "yah kyā hai?"
+    },
+    "de": "Was ist das?",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "frage"
+    ],
+    "words": [
+      {
+        "hi": "यह",
+        "vocabId": "vocab.0005",
+        "translit": {
+          "de": "jah",
+          "iast": "yah"
+        }
+      },
+      {
+        "hi": "क्या",
+        "vocabId": "vocab.0014",
+        "translit": {
+          "de": "kja",
+          "iast": "kyā"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.043.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wonach wird gefragt?"
+        },
+        "options": [
+          {
+            "de": "Nach einer Sache"
+          },
+          {
+            "de": "Nach einer Person"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0005",
+      "vocab.0014",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.044",
+    "hi": "आपके घर में कितने लोग हैं?",
+    "translit": {
+      "de": "apke ghar men kitne log hain?",
+      "iast": "āpke ghar meṃ kitne log haiṃ?"
+    },
+    "de": "Wie viele Leute sind in Ihrem Haus?",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "frage"
+    ],
+    "words": [
+      {
+        "hi": "आपके",
+        "vocabId": "vocab.0010",
+        "translit": {
+          "de": "apke",
+          "iast": "āpke"
+        },
+        "de": "Ihr (obl.)/Ihre (Pl.)"
+      },
+      {
+        "hi": "घर",
+        "vocabId": "vocab.0093",
+        "translit": {
+          "de": "ghar",
+          "iast": "ghar"
+        }
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "कितने",
+        "vocabId": "vocab.0018",
+        "translit": {
+          "de": "kitne",
+          "iast": "kitne"
+        },
+        "de": "wie viele"
+      },
+      {
+        "hi": "लोग",
+        "vocabId": "vocab.0087",
+        "translit": {
+          "de": "log",
+          "iast": "log"
+        }
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.044.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wonach wird gefragt?"
+        },
+        "options": [
+          {
+            "de": "Nach der Zahl der Personen"
+          },
+          {
+            "de": "Nach der Zahl der Zimmer"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0010",
+      "vocab.0093",
+      "vocab.0021",
+      "vocab.0018",
+      "vocab.0087",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.045",
+    "hi": "मेरा एक छोटा भाई है।",
+    "translit": {
+      "de": "mera ek tschhota bhai hai.",
+      "iast": "merā ek choṭā bhāī hai."
+    },
+    "de": "Ich habe einen jüngeren Bruder.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie"
+    ],
+    "words": [
+      {
+        "hi": "मेरा",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "mera",
+          "iast": "merā"
+        }
+      },
+      {
+        "hi": "एक",
+        "vocabId": "vocab.0057",
+        "translit": {
+          "de": "ek",
+          "iast": "ek"
+        }
+      },
+      {
+        "hi": "छोटा",
+        "vocabId": "vocab.0140",
+        "translit": {
+          "de": "tschhota",
+          "iast": "choṭā"
+        }
+      },
+      {
+        "hi": "भाई",
+        "vocabId": "vocab.0069",
+        "translit": {
+          "de": "bhai",
+          "iast": "bhāī"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.045.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie ist der Bruder?"
+        },
+        "options": [
+          {
+            "de": "Älter"
+          },
+          {
+            "de": "Jünger"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0009",
+      "vocab.0057",
+      "vocab.0140",
+      "vocab.0069",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true,
+    "notes": "PRÜFEN (Muttersprachler): „एक“ vor „छोटा भाई“; alternativ ohne एक."
+  },
+  {
+    "id": "sent.a1.046",
+    "hi": "आज मेरे चाचा आ रहे हैं।",
+    "translit": {
+      "de": "adsch mere tschatscha a rahe hain.",
+      "iast": "āj mere cācā ā rahe haiṃ."
+    },
+    "de": "Heute kommt mein Onkel.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "familie",
+      "zeit"
+    ],
+    "words": [
+      {
+        "hi": "आज",
+        "vocabId": "vocab.0048",
+        "translit": {
+          "de": "adsch",
+          "iast": "āj"
+        }
+      },
+      {
+        "hi": "मेरे",
+        "vocabId": "vocab.0009",
+        "translit": {
+          "de": "mere",
+          "iast": "mere"
+        },
+        "de": "mein (obl.)/meine (Pl.)"
+      },
+      {
+        "hi": "चाचा",
+        "vocabId": "vocab.0080",
+        "translit": {
+          "de": "tschatscha",
+          "iast": "cācā"
+        }
+      },
+      {
+        "hi": "आ",
+        "vocabId": "vocab.0155",
+        "translit": {
+          "de": "a",
+          "iast": "ā"
+        },
+        "de": "Verbstamm: komm-"
+      },
+      {
+        "hi": "रहे",
+        "vocabId": "vocab.0169",
+        "translit": {
+          "de": "rahe",
+          "iast": "rahe"
+        },
+        "de": "Verlaufsform (m. Pl./höflich)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.046.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wer kommt heute?"
+        },
+        "options": [
+          {
+            "de": "Der Onkel"
+          },
+          {
+            "de": "Der Großvater"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0048",
+      "vocab.0009",
+      "vocab.0080",
+      "vocab.0155",
+      "vocab.0169",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.047",
+    "hi": "कल मैं घर पर था।",
+    "translit": {
+      "de": "kal main ghar par tha.",
+      "iast": "kal maiṃ ghar par thā."
+    },
+    "de": "Gestern war ich zu Hause.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "zeit",
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "कल",
+        "vocabId": "vocab.0049",
+        "translit": {
+          "de": "kal",
+          "iast": "kal"
+        }
+      },
+      {
+        "hi": "मैं",
+        "vocabId": "vocab.0001",
+        "translit": {
+          "de": "main",
+          "iast": "maiṃ"
+        }
+      },
+      {
+        "hi": "घर",
+        "vocabId": "vocab.0093",
+        "translit": {
+          "de": "ghar",
+          "iast": "ghar"
+        }
+      },
+      {
+        "hi": "पर",
+        "vocabId": "vocab.0022",
+        "translit": {
+          "de": "par",
+          "iast": "par"
+        }
+      },
+      {
+        "hi": "था",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "tha",
+          "iast": "thā"
+        },
+        "de": "war (m.)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.047.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wann war die Person zu Hause?"
+        },
+        "options": [
+          {
+            "de": "Gestern"
+          },
+          {
+            "de": "Heute"
+          },
+          {
+            "de": "Morgen"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0049",
+      "vocab.0001",
+      "vocab.0093",
+      "vocab.0022",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.048",
+    "hi": "शाम को हम बगीचे में बैठते हैं।",
+    "translit": {
+      "de": "scham ko ham bagitsche men baithte hain.",
+      "iast": "śām ko ham bagīce meṃ baiṭhte haiṃ."
+    },
+    "de": "Abends sitzen wir im Garten.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "zuhause",
+      "zeit"
+    ],
+    "words": [
+      {
+        "hi": "शाम",
+        "vocabId": "vocab.0133",
+        "translit": {
+          "de": "scham",
+          "iast": "śām"
+        }
+      },
+      {
+        "hi": "को",
+        "vocabId": "vocab.0024",
+        "translit": {
+          "de": "ko",
+          "iast": "ko"
+        }
+      },
+      {
+        "hi": "हम",
+        "vocabId": "vocab.0006",
+        "translit": {
+          "de": "ham",
+          "iast": "ham"
+        }
+      },
+      {
+        "hi": "बगीचे",
+        "vocabId": "vocab.0097",
+        "translit": {
+          "de": "bagitsche",
+          "iast": "bagīce"
+        },
+        "de": "Garten (obl.)"
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "बैठते",
+        "vocabId": "vocab.0160",
+        "translit": {
+          "de": "baithte",
+          "iast": "baiṭhte"
+        },
+        "de": "sitzen (m. Pl.)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.048.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wann sitzen sie im Garten?"
+        },
+        "options": [
+          {
+            "de": "Morgens"
+          },
+          {
+            "de": "Abends"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0133",
+      "vocab.0024",
+      "vocab.0006",
+      "vocab.0097",
+      "vocab.0021",
+      "vocab.0160",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.049",
+    "hi": "दोपहर में माँ सोती हैं।",
+    "translit": {
+      "de": "dopahar men man soti hain.",
+      "iast": "dopahar meṃ māṃ sotī haiṃ."
+    },
+    "de": "Mittags schläft die Mutter.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "familie",
+      "zeit"
+    ],
+    "words": [
+      {
+        "hi": "दोपहर",
+        "vocabId": "vocab.0132",
+        "translit": {
+          "de": "dopahar",
+          "iast": "dopahar"
+        }
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "माँ",
+        "vocabId": "vocab.0066",
+        "translit": {
+          "de": "man",
+          "iast": "māṃ"
+        }
+      },
+      {
+        "hi": "सोती",
+        "vocabId": "vocab.0158",
+        "translit": {
+          "de": "soti",
+          "iast": "sotī"
+        },
+        "de": "schläft (f.)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.049.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wer schläft mittags?"
+        },
+        "options": [
+          {
+            "de": "Die Mutter"
+          },
+          {
+            "de": "Das Kind"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0132",
+      "vocab.0021",
+      "vocab.0066",
+      "vocab.0158",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.050",
+    "hi": "आप कैसे हैं?",
+    "translit": {
+      "de": "ap kaise hain?",
+      "iast": "āp kaise haiṃ?"
+    },
+    "de": "Wie geht es Ihnen?",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "begruessung",
+      "frage"
+    ],
+    "words": [
+      {
+        "hi": "आप",
+        "vocabId": "vocab.0003",
+        "translit": {
+          "de": "ap",
+          "iast": "āp"
+        }
+      },
+      {
+        "hi": "कैसे",
+        "vocabId": "vocab.0017",
+        "translit": {
+          "de": "kaise",
+          "iast": "kaise"
+        },
+        "de": "wie (Plural/Art und Weise)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.050.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was wird gefragt?"
+        },
+        "options": [
+          {
+            "de": "Wie es jemandem geht"
+          },
+          {
+            "de": "Wo jemand wohnt"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0003",
+      "vocab.0017",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.051",
+    "hi": "मैं ठीक हूँ, धन्यवाद।",
+    "translit": {
+      "de": "main thik hun, dhanjawad.",
+      "iast": "maiṃ ṭhīk hūṃ, dhanyavād."
+    },
+    "de": "Mir geht es gut, danke.",
+    "level": "A1",
+    "difficulty": 1,
+    "tags": [
+      "begruessung",
+      "hoeflichkeit"
+    ],
+    "words": [
+      {
+        "hi": "मैं",
+        "vocabId": "vocab.0001",
+        "translit": {
+          "de": "main",
+          "iast": "maiṃ"
+        }
+      },
+      {
+        "hi": "ठीक",
+        "vocabId": "vocab.0039",
+        "translit": {
+          "de": "thik",
+          "iast": "ṭhīk"
+        }
+      },
+      {
+        "hi": "हूँ",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hun",
+          "iast": "hūṃ"
+        },
+        "de": "bin"
+      },
+      {
+        "hi": "धन्यवाद",
+        "vocabId": "vocab.0037",
+        "translit": {
+          "de": "dhanjawad",
+          "iast": "dhanyavād"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.051.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wie geht es der Person?"
+        },
+        "options": [
+          {
+            "de": "Gut"
+          },
+          {
+            "de": "Schlecht"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0001",
+      "vocab.0039",
+      "vocab.0152",
+      "vocab.0037"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.052",
+    "hi": "दादी हर दिन सुबह जल्दी उठती हैं।",
+    "translit": {
+      "de": "dadi har din subah dschaldi uthti hain.",
+      "iast": "dādī har din subah jaldī uṭhtī haiṃ."
+    },
+    "de": "Großmutter steht jeden Tag früh auf.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "familie",
+      "zeit"
+    ],
+    "words": [
+      {
+        "hi": "दादी",
+        "vocabId": "vocab.0072",
+        "translit": {
+          "de": "dadi",
+          "iast": "dādī"
+        }
+      },
+      {
+        "hi": "हर",
+        "vocabId": "vocab.0040",
+        "translit": {
+          "de": "har",
+          "iast": "har"
+        }
+      },
+      {
+        "hi": "दिन",
+        "vocabId": "vocab.0130",
+        "translit": {
+          "de": "din",
+          "iast": "din"
+        }
+      },
+      {
+        "hi": "सुबह",
+        "vocabId": "vocab.0131",
+        "translit": {
+          "de": "subah",
+          "iast": "subah"
+        }
+      },
+      {
+        "hi": "जल्दी",
+        "vocabId": "vocab.0051",
+        "translit": {
+          "de": "dschaldi",
+          "iast": "jaldī"
+        }
+      },
+      {
+        "hi": "उठती",
+        "vocabId": "vocab.0159",
+        "translit": {
+          "de": "uthti",
+          "iast": "uṭhtī"
+        },
+        "de": "steht auf (f.)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.052.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wann steht die Großmutter auf?"
+        },
+        "options": [
+          {
+            "de": "Spät"
+          },
+          {
+            "de": "Früh"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0072",
+      "vocab.0040",
+      "vocab.0130",
+      "vocab.0131",
+      "vocab.0051",
+      "vocab.0159",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.053",
+    "hi": "बेटी कमरे में पढ़ती है।",
+    "translit": {
+      "de": "beti kamre men parhti hai.",
+      "iast": "beṭī kamre meṃ paṛhtī hai."
+    },
+    "de": "Die Tochter lernt im Zimmer.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "familie",
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "बेटी",
+        "vocabId": "vocab.0076",
+        "translit": {
+          "de": "beti",
+          "iast": "beṭī"
+        }
+      },
+      {
+        "hi": "कमरे",
+        "vocabId": "vocab.0094",
+        "translit": {
+          "de": "kamre",
+          "iast": "kamre"
+        },
+        "de": "Zimmer (Pl./obl.)"
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "पढ़ती",
+        "vocabId": "vocab.0164",
+        "translit": {
+          "de": "parhti",
+          "iast": "paṛhtī"
+        },
+        "de": "liest/lernt (f.)"
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.053.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wo lernt die Tochter?"
+        },
+        "options": [
+          {
+            "de": "Im Zimmer"
+          },
+          {
+            "de": "Im Garten"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0076",
+      "vocab.0094",
+      "vocab.0021",
+      "vocab.0164",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.054",
+    "hi": "माँ बच्चे को दूध देती हैं।",
+    "translit": {
+      "de": "man batschtsche ko dudh deti hain.",
+      "iast": "māṃ bacce ko dūdh detī haiṃ."
+    },
+    "de": "Mutter gibt dem Kind Milch.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "familie",
+      "essen-trinken"
+    ],
+    "words": [
+      {
+        "hi": "माँ",
+        "vocabId": "vocab.0066",
+        "translit": {
+          "de": "man",
+          "iast": "māṃ"
+        }
+      },
+      {
+        "hi": "बच्चे",
+        "vocabId": "vocab.0079",
+        "translit": {
+          "de": "batschtsche",
+          "iast": "bacce"
+        },
+        "de": "Kinder (Pl.)/Kind (obl.)"
+      },
+      {
+        "hi": "को",
+        "vocabId": "vocab.0024",
+        "translit": {
+          "de": "ko",
+          "iast": "ko"
+        }
+      },
+      {
+        "hi": "दूध",
+        "vocabId": "vocab.0121",
+        "translit": {
+          "de": "dudh",
+          "iast": "dūdh"
+        }
+      },
+      {
+        "hi": "देती",
+        "vocabId": "vocab.0171",
+        "translit": {
+          "de": "deti",
+          "iast": "detī"
+        },
+        "de": "gibt (f.)"
+      },
+      {
+        "hi": "हैं",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hain",
+          "iast": "haiṃ"
+        },
+        "de": "sind/ist (höflich)"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.054.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was bekommt das Kind?"
+        },
+        "options": [
+          {
+            "de": "Tee"
+          },
+          {
+            "de": "Milch"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0066",
+      "vocab.0079",
+      "vocab.0024",
+      "vocab.0121",
+      "vocab.0171",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.055",
+    "hi": "उसके पास चाबी है।",
+    "translit": {
+      "de": "uske pas tschabi hai.",
+      "iast": "uske pās cābī hai."
+    },
+    "de": "Er hat den Schlüssel.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "gegenstand"
+    ],
+    "words": [
+      {
+        "hi": "उसके",
+        "vocabId": "vocab.0012",
+        "translit": {
+          "de": "uske",
+          "iast": "uske"
+        },
+        "de": "sein/ihr (obl.)"
+      },
+      {
+        "hi": "पास",
+        "vocabId": "vocab.0027",
+        "translit": {
+          "de": "pas",
+          "iast": "pās"
+        }
+      },
+      {
+        "hi": "चाबी",
+        "vocabId": "vocab.0117",
+        "translit": {
+          "de": "tschabi",
+          "iast": "cābī"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.055.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was hat er?"
+        },
+        "options": [
+          {
+            "de": "Den Schlüssel"
+          },
+          {
+            "de": "Das Telefon"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0012",
+      "vocab.0027",
+      "vocab.0117",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.056",
+    "hi": "घड़ी दीवार पर है।",
+    "translit": {
+      "de": "ghari diwar par hai.",
+      "iast": "ghaṛī dīvār par hai."
+    },
+    "de": "Die Uhr ist an der Wand.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "words": [
+      {
+        "hi": "घड़ी",
+        "vocabId": "vocab.0116",
+        "translit": {
+          "de": "ghari",
+          "iast": "ghaṛī"
+        }
+      },
+      {
+        "hi": "दीवार",
+        "vocabId": "vocab.0102",
+        "translit": {
+          "de": "diwar",
+          "iast": "dīvār"
+        }
+      },
+      {
+        "hi": "पर",
+        "vocabId": "vocab.0022",
+        "translit": {
+          "de": "par",
+          "iast": "par"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.056.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wo ist die Uhr?"
+        },
+        "options": [
+          {
+            "de": "Auf dem Tisch"
+          },
+          {
+            "de": "An der Wand"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0116",
+      "vocab.0102",
+      "vocab.0022",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.057",
+    "hi": "ऊपर छत है और नीचे आँगन है।",
+    "translit": {
+      "de": "upar tschhat hai aur nitsche angan hai.",
+      "iast": "ūpar chat hai aur nīce āṅgan hai."
+    },
+    "de": "Oben ist das Dach, unten ist der Hof.",
+    "level": "A1",
+    "difficulty": 3,
+    "tags": [
+      "zuhause"
+    ],
+    "words": [
+      {
+        "hi": "ऊपर",
+        "vocabId": "vocab.0053",
+        "translit": {
+          "de": "upar",
+          "iast": "ūpar"
+        }
+      },
+      {
+        "hi": "छत",
+        "vocabId": "vocab.0098",
+        "translit": {
+          "de": "tschhat",
+          "iast": "chat"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      },
+      {
+        "hi": "और",
+        "vocabId": "vocab.0029",
+        "translit": {
+          "de": "aur",
+          "iast": "aur"
+        }
+      },
+      {
+        "hi": "नीचे",
+        "vocabId": "vocab.0054",
+        "translit": {
+          "de": "nitsche",
+          "iast": "nīce"
+        }
+      },
+      {
+        "hi": "आँगन",
+        "vocabId": "vocab.0101",
+        "translit": {
+          "de": "angan",
+          "iast": "āṅgan"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.057.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was ist unten?"
+        },
+        "options": [
+          {
+            "de": "Das Dach"
+          },
+          {
+            "de": "Der Hof"
+          }
+        ],
+        "answer": 1
+      }
+    ],
+    "requires": [
+      "vocab.0053",
+      "vocab.0098",
+      "vocab.0152",
+      "vocab.0029",
+      "vocab.0054",
+      "vocab.0101"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true,
+    "notes": "PRÜFEN (Muttersprachler): Natürlichkeit/Wortwahl (छत als Dach vs. Dachterrasse)."
+  },
+  {
+    "id": "sent.a1.058",
+    "hi": "बाथरूम में साबुन और तौलिया है।",
+    "translit": {
+      "de": "bathrum men sabun aur taulija hai.",
+      "iast": "bāthrūm meṃ sābun aur tauliyā hai."
+    },
+    "de": "Im Badezimmer sind Seife und ein Handtuch.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "zuhause",
+      "gegenstand"
+    ],
+    "words": [
+      {
+        "hi": "बाथरूम",
+        "vocabId": "vocab.0096",
+        "translit": {
+          "de": "bathrum",
+          "iast": "bāthrūm"
+        }
+      },
+      {
+        "hi": "में",
+        "vocabId": "vocab.0021",
+        "translit": {
+          "de": "men",
+          "iast": "meṃ"
+        }
+      },
+      {
+        "hi": "साबुन",
+        "vocabId": "vocab.0118",
+        "translit": {
+          "de": "sabun",
+          "iast": "sābun"
+        }
+      },
+      {
+        "hi": "और",
+        "vocabId": "vocab.0029",
+        "translit": {
+          "de": "aur",
+          "iast": "aur"
+        }
+      },
+      {
+        "hi": "तौलिया",
+        "vocabId": "vocab.0119",
+        "translit": {
+          "de": "taulija",
+          "iast": "tauliyā"
+        }
+      },
+      {
+        "hi": "है",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hai",
+          "iast": "hai"
+        },
+        "de": "ist"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.058.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Was ist im Badezimmer?"
+        },
+        "options": [
+          {
+            "de": "Seife und Handtuch"
+          },
+          {
+            "de": "Tee und Brot"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0096",
+      "vocab.0021",
+      "vocab.0118",
+      "vocab.0029",
+      "vocab.0119",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  },
+  {
+    "id": "sent.a1.059",
+    "hi": "मैं सुबह नहाता हूँ।",
+    "translit": {
+      "de": "main subah nahata hun.",
+      "iast": "maiṃ subah nahātā hūṃ."
+    },
+    "de": "Ich dusche morgens.",
+    "level": "A1",
+    "difficulty": 2,
+    "tags": [
+      "alltag",
+      "haushalt"
+    ],
+    "words": [
+      {
+        "hi": "मैं",
+        "vocabId": "vocab.0001",
+        "translit": {
+          "de": "main",
+          "iast": "maiṃ"
+        }
+      },
+      {
+        "hi": "सुबह",
+        "vocabId": "vocab.0131",
+        "translit": {
+          "de": "subah",
+          "iast": "subah"
+        }
+      },
+      {
+        "hi": "नहाता",
+        "vocabId": "vocab.0174",
+        "translit": {
+          "de": "nahata",
+          "iast": "nahātā"
+        },
+        "de": "badet/duscht (m.)"
+      },
+      {
+        "hi": "हूँ",
+        "vocabId": "vocab.0152",
+        "translit": {
+          "de": "hun",
+          "iast": "hūṃ"
+        },
+        "de": "bin"
+      }
+    ],
+    "questions": [
+      {
+        "id": "sent.a1.059.q1",
+        "type": "mc",
+        "prompt": {
+          "de": "Wann duscht die Person?"
+        },
+        "options": [
+          {
+            "de": "Morgens"
+          },
+          {
+            "de": "Abends"
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "requires": [
+      "vocab.0001",
+      "vocab.0131",
+      "vocab.0174",
+      "vocab.0152"
+    ],
+    "source": {
+      "origin": "content-bot",
+      "license": "CC-BY-4.0",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    "draft": true
+  }
+]

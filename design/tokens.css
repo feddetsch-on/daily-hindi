@@ -1,0 +1,219 @@
+/* =============================================================================
+   Daily Hindi – Design-Tokens (Variante A)
+   -----------------------------------------------------------------------------
+   Quelle der Wahrheit für Farben, Typografie und Radien.
+   Die spätere App kann diese Datei unverändert übernehmen.
+
+   Themen:
+   - Hell ist der Default (:root).
+   - Dunkel: [data-theme="dark"] oder prefers-color-scheme: dark.
+   - [data-theme="light"] bzw. [data-theme="dark"] überschreibt die
+     Systempräferenz (Einstellung „System / Hell / Dunkel“).
+
+   data-theme am Element <html> setzen.
+   ============================================================================= */
+
+:root {
+  /* Typografie */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-deva: "Noto Sans Devanagari", sans-serif;
+
+  /* Radien */
+  --radius-card: 16px;
+  --radius-button: 14px;
+  --radius-phone: 28px;
+
+  /* Aliase für die Mockup-Komponenten (zeigen auf die semantischen Tokens) */
+  --font: var(--font-sans);
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --text: var(--color-text);
+  --muted: var(--color-text-muted);
+  --ph: var(--color-text-translit);
+  --accent: var(--color-accent);
+  --accent-ink: var(--color-accent-ink);
+  --accent-soft: var(--color-accent-soft);
+  --onaccent: var(--color-on-accent);
+  --line: var(--color-line);
+  --chip: var(--color-chip-bg);
+  --chiptext: var(--color-chip-text);
+  --chipborder: var(--color-chip-border);
+  --r: var(--radius-card);
+  --rb: var(--radius-button);
+  --cardborder: 1px solid var(--color-border);
+  --shadow: none;
+  --track: var(--color-track);
+  --bar: var(--color-bar);
+  --canvasbg: var(--color-canvas);
+  --grid: var(--color-grid);
+  --ghost: var(--color-ghost);
+  --ink: var(--color-ink);
+  --good: var(--color-success);
+  --okbg: var(--color-success-bg);
+  --oktext: var(--color-success-text);
+  --badbg: var(--color-error-bg);
+  --badtext: var(--color-error-text);
+  --hl: var(--color-highlight);
+  --page: var(--color-page);
+  --frame: var(--color-frame);
+  --segment-on: var(--color-segment-on);
+  --segment-on-text: var(--color-segment-on-text);
+}
+
+/* ---------------------------------------------------------------------------
+   Hell (Default + explizit)
+   --------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-page: #E9EBEF;          /* Artboard um die Mockups */
+  --color-frame: #CFD3DA;         /* Geräte-Rahmen */
+
+  --color-bg: #F6F7F9;            /* App-Hintergrund */
+  --color-surface: #FFFFFF;       /* Karten, Flächen */
+  --color-canvas: #FFFFFF;        /* Zeichenfläche */
+  --color-border: #E1E4EA;        /* Kartenrahmen */
+  --color-line: #D5D9E1;          /* Teilungslinien, Ghost-Buttons */
+  --color-track: #E3E6EC;         /* Fortschrittsbahn, Segment-Hintergrund */
+  --color-grid: #D9DDE5;          /* Linien im Schreibfeld */
+  --color-ghost: #C9CEDA;         /* Lösungs-Glyphe (Vorlage) */
+  --color-scrim: rgba(16, 18, 28, 0.40);
+
+  --color-text: #161A22;          /* Fließtext, Titel */
+  --color-text-muted: #4F5766;    /* Hinweise, Labels */
+  --color-text-translit: #3F4756; /* Lautschrift */
+
+  --color-accent: #3347B8;        /* Primär-Buttons, aktiver Fokus */
+  --color-accent-ink: #2A3A9E;    /* Links, akzentfarbiger Text */
+  --color-accent-soft: #E8EBFA;   /* sanfte Akzentfläche */
+  --color-on-accent: #FFFFFF;     /* Text auf Primär-Button */
+  --color-bar: #3347B8;           /* Fortschrittsbalken */
+  --color-ink: #3347B8;           /* Nutzer-Zeichnung */
+  --color-highlight: #E8EBFA;     /* angetipptes Wort */
+  --color-segment-on: #FFFFFF;    /* aktiver Segment-Button */
+  --color-segment-on-text: #2A3A9E;
+
+  --color-chip-bg: #FFFFFF;
+  --color-chip-text: #161A22;
+  --color-chip-border: #D5D9E1;
+
+  --color-success: #1F7A4D;       /* Badge, positiv */
+  --color-success-bg: #E3F3EA;
+  --color-success-text: #14633D;
+  --color-error-bg: #FBE9E7;
+  --color-error-text: #9C2A1B;
+
+  --color-rate-again: #B3392B;    /* Nochmal */
+  --color-rate-hard: #B7791F;     /* Schwer */
+  --color-rate-good: #1F7A4D;     /* Gut */
+  --color-rate-easy: #3347B8;     /* Leicht */
+
+  --shadow-device: 0 0 0 1px var(--color-frame), 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+/* ---------------------------------------------------------------------------
+   Dunkel über Systempräferenz, sofern nicht explizit „Hell“ gewählt ist
+   --------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-page: #12141A;
+    --color-frame: #4A5268;
+
+    --color-bg: #1A1D26;
+    --color-surface: #252A36;
+    --color-canvas: #1E2230;
+    --color-border: #3A4050;
+    --color-line: #4A5268;
+    --color-track: #3A4050;
+    --color-grid: #3A4050;
+    --color-ghost: #6A7288;
+    --color-scrim: rgba(4, 6, 12, 0.58);
+
+    --color-text: #E8EAEE;
+    --color-text-muted: #A8B0C0;
+    --color-text-translit: #C5CAD6;
+
+    /* Indigo aufgehellt: Button bleibt dunkel genug für weiße Schrift (AA),
+       Text-Akzent und Balken sind heller, damit sie auf Dunkel lesbar sind. */
+    --color-accent: #4F68E2;
+    --color-accent-ink: #A8B4FF;
+    --color-accent-soft: #2A3152;
+    --color-on-accent: #FFFFFF;
+    --color-bar: #A8B4FF;
+    --color-ink: #8B9BFF;
+    --color-highlight: #2A3152;
+    --color-segment-on: #4A5268;
+    --color-segment-on-text: #E8EAEE;
+
+    --color-chip-bg: #2C3140;
+    --color-chip-text: #E8EAEE;
+    --color-chip-border: #4A5268;
+
+    --color-success: #1F7A4D;
+    --color-success-bg: #1A3328;
+    --color-success-text: #7ED9A8;
+    --color-error-bg: #3A2422;
+    --color-error-text: #F0A8A0;
+
+    --color-rate-again: #E05548;
+    --color-rate-hard: #D49A3C;
+    --color-rate-good: #3DAA6C;
+    --color-rate-easy: #4F68E2;
+
+    --shadow-device: 0 0 0 1px var(--color-frame), 0 16px 36px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Dunkel explizit (Einstellung „Dunkel“) – gleiche Werte wie oben
+   --------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-page: #12141A;
+  --color-frame: #4A5268;
+
+  --color-bg: #1A1D26;
+  --color-surface: #252A36;
+  --color-canvas: #1E2230;
+  --color-border: #3A4050;
+  --color-line: #4A5268;
+  --color-track: #3A4050;
+  --color-grid: #3A4050;
+  --color-ghost: #6A7288;
+  --color-scrim: rgba(4, 6, 12, 0.58);
+
+  --color-text: #E8EAEE;
+  --color-text-muted: #A8B0C0;
+  --color-text-translit: #C5CAD6;
+
+  --color-accent: #4F68E2;
+  --color-accent-ink: #A8B4FF;
+  --color-accent-soft: #2A3152;
+  --color-on-accent: #FFFFFF;
+  --color-bar: #A8B4FF;
+  --color-ink: #8B9BFF;
+  --color-highlight: #2A3152;
+  --color-segment-on: #4A5268;
+  --color-segment-on-text: #E8EAEE;
+
+  --color-chip-bg: #2C3140;
+  --color-chip-text: #E8EAEE;
+  --color-chip-border: #4A5268;
+
+  --color-success: #1F7A4D;
+  --color-success-bg: #1A3328;
+  --color-success-text: #7ED9A8;
+  --color-error-bg: #3A2422;
+  --color-error-text: #F0A8A0;
+
+  --color-rate-again: #E05548;
+  --color-rate-hard: #D49A3C;
+  --color-rate-good: #3DAA6C;
+  --color-rate-easy: #4F68E2;
+
+  --shadow-device: 0 0 0 1px var(--color-frame), 0 16px 36px rgba(0, 0, 0, 0.45);
+}

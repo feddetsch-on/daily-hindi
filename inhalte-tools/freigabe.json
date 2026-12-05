@@ -1,0 +1,2126 @@
+{
+  "description": "Optionale Freigabeliste für ein späteres Review (Spec 6.10). reviewed.by (Name) und reviewed.date (YYYY-MM-DD) je Item-ID setzen; null = noch nicht freigegeben. build_daten.py synchronisiert die IDs und behält vorhandene Freigaben.",
+  "entries": [
+    {
+      "id": "char.a",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.aa",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.i",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ii",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.u",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.uu",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ri",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.e",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ai",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.o",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.au",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ka",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.kha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ga",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.gha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.nga",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ca",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.cha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ja",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.jha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.nya",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.tta",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ttha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.dda",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ddha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.nna",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ta",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.tha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.da",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.dha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.na",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.pa",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.pha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ba",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.bha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ma",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ya",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ra",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.la",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.va",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.sha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ssa",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.sa",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.ha",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.aa",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.i",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.ii",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.u",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.uu",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.ri",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.e",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.ai",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.o",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "char.matra.au",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0001",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0002",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0003",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0004",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0005",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0006",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0007",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0008",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0009",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0010",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0011",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0012",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0013",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0014",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0015",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0016",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0017",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0018",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0019",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0020",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0021",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0022",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0023",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0024",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0025",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0026",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0027",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0028",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0029",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0030",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0031",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0032",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0033",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0034",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0035",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0036",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0037",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0038",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0039",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0040",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0041",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0042",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0043",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0044",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0045",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0046",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0047",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0048",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0049",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0050",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0051",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0052",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0053",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0054",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0055",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0056",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0057",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0058",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0059",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0060",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0061",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0062",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0063",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0064",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0065",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0066",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0067",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0068",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0069",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0070",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0071",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0072",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0073",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0074",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0075",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0076",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0077",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0078",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0079",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0080",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0081",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0082",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0083",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0084",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0085",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0086",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0087",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0088",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0089",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0090",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0091",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0092",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0093",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0094",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0095",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0096",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0097",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0098",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0099",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0100",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0101",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0102",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0103",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0104",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0105",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0106",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0107",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0108",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0109",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0110",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0111",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0112",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0113",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0114",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0115",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0116",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0117",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0118",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0119",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0120",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0121",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0122",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0123",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0124",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0125",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0126",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0127",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0128",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0129",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0130",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0131",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0132",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0133",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0134",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0135",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0136",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0137",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0138",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0139",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0140",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0141",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0142",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0143",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0144",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0145",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0146",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0147",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0148",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0149",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0150",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0151",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0152",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0153",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0154",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0155",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0156",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0157",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0158",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0159",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0160",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0161",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0162",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0163",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0164",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0165",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0166",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0167",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0168",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0169",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0170",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0171",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0172",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0173",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0174",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "vocab.0175",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.001",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.002",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.003",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.004",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.005",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.006",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.007",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.008",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.009",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.010",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.011",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.012",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.013",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.014",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.015",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.016",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.017",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.018",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.019",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.020",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.021",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.022",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.023",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.024",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.025",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.026",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.027",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.028",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.029",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.030",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.031",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.032",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.033",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.034",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.035",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.036",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.037",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.038",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.039",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.040",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.041",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.042",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.043",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.044",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.045",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.046",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.047",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.048",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.049",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.050",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.051",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.052",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.053",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.054",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.055",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.056",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.057",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.058",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "sent.a1.059",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.001",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.002",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.003",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.004",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.005",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.006",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.007",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.008",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.009",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.010",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "dlg.a1.011",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "story.a1.001",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "story.a1.002",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "story.a1.003",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    },
+    {
+      "id": "story.a1.004",
+      "reviewed": {
+        "by": null,
+        "date": null
+      }
+    }
+  ]
+}

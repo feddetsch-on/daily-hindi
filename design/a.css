@@ -1,0 +1,16 @@
+/* Variante A – Struktur. Farben kommen aus tokens.css. */
+.tile{background:var(--color-surface);border:1px solid var(--color-border);color:var(--color-text)}
+.tile .g{color:var(--color-accent-ink)}
+.tile small{color:var(--color-text-muted)}
+.tile.wide{background:var(--color-surface)}
+.hero h1{font-weight:700;letter-spacing:-.01em}
+.r{background:var(--color-surface);border:2px solid var(--color-line);color:var(--color-text)}
+.r small{color:var(--color-text-muted)}
+.r0{border-bottom:5px solid var(--color-rate-again)}
+.r1{border-bottom:5px solid var(--color-rate-hard)}
+.r2{border-bottom:5px solid var(--color-rate-good)}
+.r3{border-bottom:5px solid var(--color-rate-easy)}
+.flash{border:1px solid var(--color-border)}
+.situation{border-left-color:var(--color-accent)}
+.phone{box-shadow:var(--shadow-device)}
+.scrim{background:var(--color-scrim)}
