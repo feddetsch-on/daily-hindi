@@ -151,16 +151,16 @@ await page.reload();
 await page.goto(`${URL}#/kann-ich-schon`);
 await page.getByText('Kann ich schon').first().waitFor({ timeout: 8000 }).catch(async () => { console.log('DEBUG', page.url(), (await page.locator('body').innerText()).slice(0, 300)); throw new Error('Kann-ich-schon nicht sichtbar'); });
 const rows = page.locator('.known-list label.known');
-for (let i = 0; i < 14; i++) {
+for (let i = 0; i < 8; i++) {
   await rows.nth(i).click();
   await page.waitForTimeout(120);
 }
 await page.waitForTimeout(400);
 await page.goto(`${URL}#/vokabeln`);
 await page.getByText('Aktuelle Lektion').waitFor();
-ok((await page.locator('.card.due').first().getByText('42 von 42 sitzen').count()) === 1, '„Kann ich schon“: 14 Wörter × 3 Richtungen sitzen sofort (42 von 42)');
+ok((await page.locator('.card.due').first().getByText('24 von 24 sitzen').count()) === 1, '„Kann ich schon“: 8 Wörter × 3 Richtungen sitzen sofort (24 von 24)');
 ok((await page.locator('.lesson-row.ph-locked').count()) >= 5, 'Vokabeln: weitere Lektionen sichtbar und gesperrt');
-const VL = 'vocab:A1:s1:p1';
+const VL = 'vocab:A1:s1:t1';
 const byHi = (t) => vocab.filter((v) => v.hi === t.trim());
 const byTl = (t) => vocab.filter((v) => v.translit.de === t.trim());
 const byDe = (t) => vocab.filter((v) => v.de.join(', ') === t.trim());
@@ -193,12 +193,12 @@ async function answerVocab(correct) {
 await page.goto(START('vokabeln', VL, 'test'));
 await page.locator('.flash').first().waitFor();
 const T = await page.locator('.appbar small').textContent();
-ok(/Test 1 von 12/.test(T), `Vokabel-Test: 12 gemischte Aufgaben (${T.trim()})`);
+ok(/Test 1 von 10/.test(T), `Vokabel-Test: 10 gemischte Aufgaben bei 8 Wörtern (${T.trim()})`);
 const facetsSeen = new Set();
 let helpLeak = false;
-for (let i = 0; i < 12; i++) {
+for (let i = 0; i < 10; i++) {
   helpLeak ||= (await page.getByRole('button', { name: /Umschrift (an|aus)/ }).count()) > 0 || (await page.getByRole('button', { name: /Anhören|Hören/ }).count()) > 0;
-  const f = await answerVocab(i >= 5); // die ersten 5 bewusst falsch → 7/12 = 58 %
+  const f = await answerVocab(i >= 5); // die ersten 5 bewusst falsch → 5/10 = 50 %
   facetsSeen.add(f);
   if (i === 0) {
     await page.locator('.feedback').first().waitFor();
@@ -210,7 +210,7 @@ for (let i = 0; i < 12; i++) {
 ok(!helpLeak, 'Test: Umschrift-Schalter und Sprachausgabe sind nicht verfügbar');
 ok(facetsSeen.size >= 2, `Test: gemischte Richtungen (${[...facetsSeen].join(', ')})`);
 await page.getByText('Noch nicht bestanden').waitFor({ timeout: 6000 }).catch(async () => { console.log('DEBUG', (await page.locator('body').innerText()).slice(0, 400)); throw new Error('kein Ergebnis'); });
-ok((await page.locator('.result-card .big').textContent()).trim() === '58 %', 'Test: 7 von 12 = 58 % → nicht bestanden');
+ok((await page.locator('.result-card .big').textContent()).trim() === '50 %', 'Test: 5 von 10 = 50 % → nicht bestanden');
 ok(await page.getByText('5 falsche Aufgaben gehen zurück in die Lektion').isVisible(), 'Test: 5 falsche Aufgaben gehen zurück in die Lektion');
 let r = await db.get('lessons', VL);
 ok(r && r.passedAt === null && r.attempts === 1, 'Test: Lektion nicht bestanden gespeichert');
@@ -218,7 +218,7 @@ const open = (await db.all('progress')).filter((p) => p.module === 'vocab' && p.
 ok(open.length === 5 && open.every((p) => p.recheckAt), 'Test: 5 Aufgaben wieder „offen“ (nicht mehr sitzend), Kontrolle morgen');
 await page.goto(`${URL}#/lektion?id=${encodeURIComponent(VL)}`);
 await page.getByText('Lektion fortsetzen').first().waitFor();
-ok((await page.locator('.lesson-list, .card.due').first().getByText('37 von 42 sitzen').count()) === 1, 'Lektion: 37 von 42 sitzen nach dem Test');
+ok((await page.locator('.lesson-list, .card.due').first().getByText('19 von 24 sitzen').count()) === 1, 'Lektion: 19 von 24 sitzen nach dem Test');
 ok((await page.getByRole('link', { name: 'A1 · Stufe 1 · Teil 2' }).count()) === 0 && (await page.getByText(/Gesperrt|Abschlusstest \(frei/).count()) >= 0, 'Nächste Lektion bleibt gesperrt');
 // Wiederholung der offenen Aufgaben: „Weiß ich nicht“ → Richtig (Vorschlag überschreiben)
 await page.goto(START('vokabeln', VL));
@@ -234,19 +234,19 @@ while (n < 12 && !(await page.getByText('Geschafft!').isVisible().catch(() => fa
 ok(n === 5, `Lektion: nur die 5 offenen Aufgaben kommen wieder (${n})`);
 // Test erneut, alles richtig
 await page.goto(START('vokabeln', VL, 'test'));
-for (let i = 0; i < 12; i++) {
+for (let i = 0; i < 10; i++) {
   await answerVocab(true);
   await page.locator('.btn.next').click();
   await page.waitForTimeout(80);
 }
 await page.getByText('Bestanden!').waitFor();
-ok((await page.locator('.result-card .big').textContent()).trim() === '100 %', 'Test wiederholt: 12 von 12 = 100 % → bestanden');
+ok((await page.locator('.result-card .big').textContent()).trim() === '100 %', 'Test wiederholt: 10 von 10 = 100 % → bestanden');
 r = await db.get('lessons', VL);
 ok(r.passedAt && r.attempts === 2 && r.bestScore === 100, 'Test: bestanden gespeichert (Versuche 2, bester 100 %)');
 const mastered = (await db.all('progress')).filter((p) => p.module === 'vocab' && p.status === 'mastered');
 const wk = mastered.filter((p) => p.stage === 0 && p.dueAt > Date.now() + 6 * DAY && p.dueAt < Date.now() + 8 * DAY);
 const shortIv = mastered.filter((p) => p.stage === -1 && p.dueAt > Date.now() && p.dueAt <= Date.now() + 1.2 * DAY);
-ok(mastered.length === 42 && wk.length >= 37 && shortIv.length <= 5 && wk.length + shortIv.length === 42, `Bestanden: 42 gefestigt, 37 mit Auffrischung in 1 Woche, 5 (zuvor falsch) mit kurzem Abstand (${wk.length}/${shortIv.length})`);
+ok(mastered.length === 24 && wk.length >= 19 && shortIv.length <= 5 && wk.length + shortIv.length === 24, `Bestanden: 24 gefestigt, ≥ 19 mit Auffrischung in 1 Woche, 5 (zuvor falsch) mit kurzem Abstand (${wk.length}/${shortIv.length})`);
 await page.goto(`${URL}#/vokabeln`);
 await page.getByText('Aktuelle Lektion').waitFor();
 ok((await page.locator('.card.due').first().getByText('A1 · Stufe 1 · Teil 2').count()) === 1, 'Nach dem Test: nächste Lektion ist die aktuelle (freigeschaltet)');
@@ -288,6 +288,53 @@ await page.locator('.tok').first().click();
 await page.getByRole('dialog').waitFor();
 ok(await page.getByRole('dialog').getByText(/Vokabel-Lektion|Lücke in den Daten|Eigenname/).count() > 0, 'Wort-Tipp: Hinweis auf die Vokabel-Lektion');
 await page.keyboard.press('Escape');
+
+// --- Meine Wörter: Wort aus dem Lesen übernehmen ------------------------------
+let adopted = null;
+for (const s0 of sentences.slice(10, 40)) {
+  await page.goto(`${URL}#/buchstaben`);
+  await page.goto(`${URL}#/lesen/text?id=${s0.id}`);
+  await page.locator('.reader').waitFor();
+  const toks = page.locator('.tok');
+  const nt = await toks.count();
+  for (let i = 0; i < nt && !adopted; i++) {
+    await toks.nth(i).click();
+    const dlg = page.getByRole('dialog');
+    await dlg.waitFor();
+    const btn = dlg.getByRole('button', { name: 'In Meine Wörter übernehmen' });
+    if ((await btn.count()) && !(await dlg.getByText('sitzt schon').count())) {
+      await btn.click();
+      await dlg.getByText('In „Meine Wörter“ ✓').waitFor();
+      adopted = (await db.all('userVocab'))[0]?.id ?? null;
+    }
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(80);
+  }
+  if (adopted) break;
+}
+ok(!!adopted, `Wort-Tipp: „In Meine Wörter übernehmen“ legt das Wort an (${adopted})`);
+const ap = (await db.all('progress')).filter((p) => p.itemId === adopted);
+ok(ap.length === 3 && ap.every((p) => p.status === 'open' || p.status === 'sits' || p.status === 'mastered') && ap.some((p) => p.status === 'open'), 'Übernommenes Wort: sofort offene Aufgaben (3 Richtungen)');
+await page.goto(`${URL}#/vokabeln`);
+await page.locator('.card.mine').waitFor();
+ok(/Meine Wörter/.test(await page.locator('.card.mine').textContent()) && /1 übernommene/.test(await page.locator('.card.mine').textContent()), 'Vokabeln: „Meine Wörter“ oben, mit 1 Wort');
+const openMine = ap.filter((p) => p.status === 'open').length;
+await page.goto(START('vokabeln', 'vocab:mine'));
+for (let i = 0; i < openMine; i++) {
+  await answerVocab(true);
+  await page.locator('.judge .j.ok').click();
+  await page.waitForTimeout(120);
+}
+await page.getByText('Geschafft!').waitFor();
+ok(await page.getByText('3 von 3 sitzen').count() > 0, 'Meine Wörter: nach richtigen Antworten sitzt alles (3 von 3)');
+const ap2 = (await db.all('progress')).filter((p) => p.itemId === adopted);
+ok(ap2.length === 3 && ap2.every((p) => p.status === 'sits' || p.status === 'mastered'), 'Ein Lernstand je Wort und Richtung (zählt auch in der regulären Lektion)');
+await page.goto(`${URL}#/lektion?id=vocab%3Amine`);
+await page.getByText(/Abschlusstest \(optional, ab 10 Wörtern/).waitFor();
+ok(true, 'Meine Wörter: Test erst ab 10 Wörtern');
+await page.getByRole('button', { name: /aus „Meine Wörter“ entfernen/ }).click();
+await page.waitForTimeout(300);
+ok((await db.all('userVocab')).length === 0 && (await db.all('progress')).filter((p) => p.itemId === adopted).length === 3, 'Entfernen: Wort raus aus der Liste, Lernstand bleibt');
 
 // --- Auffrischen -----------------------------------------------------------
 await page.goto(`${URL}#/buchstaben`);
@@ -418,10 +465,17 @@ const mig = (await db2.all('progress')).sort((a, b) => a.id.localeCompare(b.id))
 ok(mig.length === 2 && mig[0].status === 'sits' && mig[1].status === 'open', 'Überführung: alter Stand (6 Tage → sitzt, 1 Tag → offen, nie geübt entfällt)');
 ok((await db2.all('reviewLog'))[0]?.correct === false, 'Überführung: altes „Nochmal“ im Verlauf = falsch');
 ok((await page2.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Überführung behält die Einstellungen (Darstellung dunkel)');
-ok((await page2.getByRole('region', { name: 'Vokabeln' }).getByText(/1 von 56 sitzen/).count()) === 1, 'Überführung: Startseite zeigt „1 von 56 sitzen“');
+ok((await page2.getByRole('region', { name: 'Vokabeln' }).getByText(/1 von 32 sitzen/).count()) === 1, 'Überführung: Startseite zeigt „1 von 32 sitzen“');
 ok(((await db2.all('cards')).length) === 3, 'Überführung: alte Karten bleiben als Rückfallkopie');
 await page2.reload();
 ok((await db2.all('progress')).length === 2, 'Überführung läuft nur einmal');
+// alter Vokabel-Zuschnitt (15 Wörter, …:p1) bestanden → neue 8-Wörter-Lektion mit denselben Wörtern gilt als bestanden
+await db2.put('lessons', { id: 'vocab:A1:s1:p1', passedAt: T0 - DAY, attempts: 1, lastScore: 90, bestScore: 90, lastTestAt: T0 - DAY, updatedAt: T0 - DAY });
+await page2.reload();
+await page2.getByRole('region', { name: 'Vokabeln' }).waitFor();
+await page2.waitForTimeout(500);
+const t1 = await db2.get('lessons', 'vocab:A1:s1:t1');
+ok(t1?.passedAt === T0 - DAY && !(await db2.get('lessons', 'vocab:A1:s1:t2')) && !!(await db2.get('lessons', 'vocab:A1:s1:p1')), 'Neuer Zuschnitt: bestandene alte Lektion überträgt sich auf die neue mit denselben Wörtern (alter Eintrag bleibt)');
 
 ok(errors.length === 0, `keine JS-Fehler${errors.length ? ': ' + errors.join('; ') : ''}`);
 await browser.close();

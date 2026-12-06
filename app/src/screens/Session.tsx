@@ -18,7 +18,7 @@ const MODE_LABEL: Record<Mode, string> = { lesson: 'Lektion', test: 'Abschlusste
 function Result({ out, module }: { out: TestOutcome; module: ModuleId }) {
   const { statuses } = useApp();
   const l = out.lesson;
-  const next = statuses[module].find((s) => s.lesson.index === l.index + 1);
+  const next = l.personal ? undefined : statuses[module].find((s) => s.lesson.index === l.index + 1);
   return (
     <div class="scr-body">
       <section class={`card flash result-card ${out.passed ? 'ok' : 'bad'}`}>
@@ -52,7 +52,7 @@ export function Session({ module }: { module: ModuleId }) {
   const q = useMemo(() => new URLSearchParams(location.hash.split('?')[1] ?? ''), []);
   const mode: Mode = MODES[q.get('modus') ?? 'frei'] ?? 'free';
   const lessonId = q.get('lektion');
-  const status = lessonId ? statuses[module].find((s) => s.lesson.id === lessonId) : undefined;
+  const status = app.findStatus(module, lessonId);
   const lesson = status?.lesson ?? null;
   const forced = q.get('id');
   const art = q.get('art');
@@ -72,7 +72,7 @@ export function Session({ module }: { module: ModuleId }) {
   // Zugang nur beim Start prüfen: während/nach dem Test ändert sich der Stand (falsche Aufgaben werden offen)
   const gate = useRef<boolean | null>(null);
   if (gate.current === null && (status || !needsLesson))
-    gate.current = needsLesson && (!status!.unlocked || (mode === 'test' && !status!.allSit && !status!.passed));
+    gate.current = needsLesson && (!status!.unlocked || (mode === 'test' && !status!.canTest));
   const blocked = gate.current ?? false;
   const back = lesson ? lessonHref(lesson) : MODULE_HOME[module];
 
@@ -97,14 +97,14 @@ export function Session({ module }: { module: ModuleId }) {
         <div class="scr-body">
           <section class="card flash">
             <div class="q">{!status?.unlocked ? 'Noch gesperrt' : 'Test noch nicht freigeschaltet'}</div>
-            <p>{!status?.unlocked ? 'Bestehe zuerst den Abschlusstest der vorigen Lektion.' : 'Der Test ist frei, sobald in dieser Lektion alles sitzt.'}</p>
+            <p>{!status?.unlocked ? 'Bestehe zuerst den Abschlusstest der vorigen Lektion.' : status?.lesson.personal ? 'Der Test für „Meine Wörter“ ist frei ab 10 Wörtern, wenn alles sitzt.' : 'Der Test ist frei, sobald in dieser Lektion alles sitzt.'}</p>
           </section>
           <a class="btn primary" href={back}>Zurück</a>
         </div>
       </div>
     );
 
-  const st = lesson ? statuses[module].find((s) => s.lesson.id === lesson.id) : undefined;
+  const st = lesson ? app.findStatus(module, lesson.id) : undefined;
   const sub =
     mode === 'test'
       ? `${lesson?.title} · Test ${Math.min(sess.counts.answered + 1, sess.testTotal)} von ${sess.testTotal}`
@@ -137,7 +137,7 @@ export function Session({ module }: { module: ModuleId }) {
             {mode === 'lesson' && st && (
               <small class="muted">
                 {st.sitting} von {st.total} sitzen
-                {st.allSit ? ' – der Abschlusstest ist freigeschaltet.' : ` – ${plural(st.total - st.sitting, 'Aufgabe sitzt', 'Aufgaben sitzen')} noch nicht.`}
+                {st.canTest ? ' – der Abschlusstest ist freigeschaltet.' : st.allSit ? ' – alles sitzt.' : ` – ${plural(st.total - st.sitting, 'Aufgabe sitzt', 'Aufgaben sitzen')} noch nicht.`}
               </small>
             )}
             {mode === 'lesson' && st && st.recheck === 0 && st.open > 0 && (
@@ -145,7 +145,7 @@ export function Session({ module }: { module: ModuleId }) {
             )}
             {mode === 'free' && <small class="muted">Freies Üben verändert nur positiv: Richtiges sitzt, Falsches schadet nicht.</small>}
           </section>
-          {mode === 'lesson' && st?.allSit && !st.passed && <a class="btn primary" href={lessonTest(st.lesson)}>Abschlusstest starten</a>}
+          {mode === 'lesson' && st?.canTest && !st.passed && <a class="btn primary" href={lessonTest(st.lesson)}>Abschlusstest starten</a>}
           {mode === 'lesson' && st && !st.allSit && st.open + st.fresh > 0 && (
             <button type="button" class="btn primary" onClick={sess.again}>Weiter üben</button>
           )}

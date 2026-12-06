@@ -1,7 +1,7 @@
 import { CARRIER_ID, displayText, promptTranslit } from '../chars/chars';
 import { isSitting, PASS_RATIO } from '../lesson/engine';
 import { freeHref, lessonTest, MODULE_HOME, refreshHref } from '../lesson/links';
-import { MODULE_LABEL, type LessonStatus } from '../lesson/lessons';
+import { MODULE_LABEL, MY_TEST_MIN, type LessonStatus } from '../lesson/lessons';
 import { plural, shortDate } from '../lib/text';
 import { itemTitleDe, itemTitleHi, KIND_LABEL, readItems } from '../read/read';
 import { useApp } from '../state';
@@ -35,6 +35,9 @@ function Contents({ st }: { st: LessonStatus }) {
               <Hi cls="wl-hi">{v.hi}</Hi>
               <span class="wl-de">{settings.helpTranslation === 'off' ? '' : v.de.join(', ')}</span>
               <CardState ids={l.facets.map((f) => `vocab:${id}:${f}`)} />
+              {l.personal && (
+                <button type="button" class="mini rm" aria-label={`${v.hi} aus „Meine Wörter“ entfernen`} onClick={() => app.removeMyWord(id)}>Entfernen</button>
+              )}
             </li>
           );
         })}
@@ -86,14 +89,14 @@ function Contents({ st }: { st: LessonStatus }) {
 export function LessonScreen() {
   const app = useApp();
   const id = new URLSearchParams(location.hash.split('?')[1] ?? '').get('id');
-  const all = Object.values(app.statuses).flat();
+  const all = [...Object.values(app.statuses).flat(), ...(app.mine ? [app.mine] : [])];
   const st = all.find((s) => s.lesson.id === id);
   if (!app.content) return <div class="screen"><AppBar title="Lektion" /><p class="pad">Lade Inhalte …</p></div>;
   if (!st) return <div class="screen"><AppBar title="Lektion" back="#/" /><p class="pad">Lektion nicht gefunden.</p></div>;
   const l = st.lesson;
   const rec = app.records.get(l.id);
   const prev = app.statuses[l.module].find((s) => s.lesson.index === l.index - 1);
-  const canTest = st.unlocked && (st.allSit || st.passed);
+  const canTest = st.canTest;
   return (
     <div class="screen">
       <AppBar title={l.title} sub={MODULE_LABEL[l.module]} back={MODULE_HOME[l.module]} />
@@ -118,7 +121,7 @@ export function LessonScreen() {
           <LessonCta st={st} />
           {st.unlocked && st.phase !== 'test-ready' && (
             <a class={`btn ghost${canTest ? '' : ' disabled'}`} href={canTest ? lessonTest(l) : undefined} aria-disabled={!canTest}>
-              {st.passed ? 'Test wiederholen' : canTest ? 'Abschlusstest starten' : 'Abschlusstest (frei, wenn alles sitzt)'}
+              {st.passed ? 'Test wiederholen' : canTest ? 'Abschlusstest starten' : l.personal ? `Abschlusstest (optional, ab ${MY_TEST_MIN} Wörtern, wenn alles sitzt)` : 'Abschlusstest (frei, wenn alles sitzt)'}
             </a>
           )}
           {st.refresh > 0 && <a class="btn ghost" href={refreshHref(l.module)}>Auffrischen</a>}
@@ -129,14 +132,20 @@ export function LessonScreen() {
             </small>
           )}
           <small class="muted">
-            Abschlusstest: {Math.min(12, l.cardIds.length)} gemischte Aufgaben, ohne Hilfe (keine Umschrift, keine Übersetzung), bestanden ab {Math.round(PASS_RATIO * 100)} %. Du kannst ihn beliebig oft wiederholen.
+            Abschlusstest: {Math.max(Math.min(l.items.length, 12), Math.min(10, l.cardIds.length))} gemischte Aufgaben, ohne Hilfe (keine Umschrift, keine Übersetzung), bestanden ab {Math.round(PASS_RATIO * 100)} %. Du kannst ihn beliebig oft wiederholen.
           </small>
         </section>
 
         <section class="grp">
           <h3>Inhalt</h3>
           <Contents st={st} />
-          {l.module !== 'char' && <small class="muted">Tippe bei Lesetexten auf eine Zeile, um sie einzeln zu üben (freies Üben).</small>}
+          {l.personal && (
+            <small class="muted">
+              Wörter übernimmst du beim Lesen (Wort antippen → „In Meine Wörter“). Sie zählen gleichzeitig in ihrer regulären Lektion –
+              jede Richtung wird nur einmal abgefragt. „Entfernen“ nimmt das Wort aus der Liste, der Lernstand bleibt.
+            </small>
+          )}
+          {l.module === 'read' && <small class="muted">Tippe bei Lesetexten auf eine Zeile, um sie einzeln zu üben (freies Üben).</small>}
         </section>
       </div>
     </div>

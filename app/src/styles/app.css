@@ -261,3 +261,7 @@ label.btn{position:relative}
 .flash .badge.bad{background:var(--badtext)}
 .tiles .tile.soon{min-height:90px}
 .pron{display:block;font-size:15px;line-height:1.4}
+/* Meine Wörter */
+.word-row:has(.rm){grid-template-columns:80px 1fr auto auto}
+.word-row .rm{font-size:12px;padding:4px 8px}
+.card.mine{border-left:4px solid var(--accent)}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { getMeta } from '../db/db';
 import { currentLesson, MODULE_LABEL, MODULES, type LessonStatus } from '../lesson/lessons';
-import { freeHref, lessonHref, MODULE_HOME, refreshHref } from '../lesson/links';
+import { freeHref, lessonHref, lessonStart, MODULE_HOME, refreshHref } from '../lesson/links';
 import type { ModuleId } from '../lesson/types';
 import { longToday, plural } from '../lib/text';
 import { useApp } from '../state';
@@ -13,7 +13,7 @@ import { exportNow } from './Settings';
 
 const GLYPH: Record<ModuleId, string> = { char: 'क', vocab: 'पानी', read: 'माँ' };
 
-function ModuleCard({ module, sts }: { module: ModuleId; sts: LessonStatus[] }) {
+function ModuleCard({ module, sts, mine }: { module: ModuleId; sts: LessonStatus[]; mine?: LessonStatus | null }) {
   const cur = currentLesson(sts);
   const refresh = sts.reduce((n, s) => n + s.refresh, 0);
   const passed = sts.filter((s) => s.passed).length;
@@ -39,6 +39,9 @@ function ModuleCard({ module, sts }: { module: ModuleId; sts: LessonStatus[] }) 
           {cur.recheck > 0 && <small class="muted">{plural(cur.recheck, 'Aufgabe', 'Aufgaben')} von gestern zur Kontrolle</small>}
           {allDone ? <small class="muted">Alle Lektionen bestanden – frei üben oder auffrischen.</small> : <LessonCta st={cur} />}
         </>
+      )}
+      {mine && mine.total > 0 && mine.sitting < mine.total && (
+        <a class="btn ghost" href={lessonStart(mine.lesson)}>Meine Wörter üben · {mine.total - mine.sitting} offen</a>
       )}
       {refresh > 0 && <a class="btn ghost" href={refreshHref(module)}>Auffrischen fällig · {refresh}</a>}
       {allDone && refresh === 0 && <a class="btn ghost" href={freeHref(module)}>Freies Üben</a>}
@@ -105,7 +108,7 @@ export function Home() {
           </small>
         </section>
 
-        {MODULES.map((m) => <ModuleCard module={m} sts={statuses[m]} />)}
+        {MODULES.map((m) => <ModuleCard module={m} sts={statuses[m]} mine={m === 'vocab' ? app.mine : null} />)}
 
         {backupDue && (
           <section class="card notice">

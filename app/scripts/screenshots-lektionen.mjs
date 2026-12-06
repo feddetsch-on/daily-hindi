@@ -41,8 +41,8 @@ for (const theme of ['light', 'dark']) {
   const prog = (module, itemId, facet, over = {}) => ({ id: `${module}:${itemId}:${facet}`, itemId, facet, module, status: 'sits', recheckAt: null, stage: 0, dueAt: null, reps: 2, lapses: 0, lastAnswerAt: now, createdAt: now, updatedAt: now, ...over });
   const rows = [];
   // Vokabeln: Teil 1 bestanden (Auffrischung teils fällig), Teil 2 zu ~40 % sitzend, ein offenes
-  words.slice(0, 14).forEach((w, i) => FACETS.forEach((f) => rows.push(prog('vocab', w.id, f, { status: 'mastered', dueAt: i < 3 ? now - 3600_000 : now + 6 * DAY, createdAt: now - 8 * DAY }))));
-  words.slice(14, 28).forEach((w, i) => FACETS.forEach((f, j) => { if (i < 6) rows.push(prog('vocab', w.id, f, i === 5 && j > 0 ? { status: 'open', recheckAt: now + DAY } : {})); }));
+  words.slice(0, 8).forEach((w, i) => FACETS.forEach((f) => rows.push(prog('vocab', w.id, f, { status: 'mastered', dueAt: i < 3 ? now - 3600_000 : now + 6 * DAY, createdAt: now - 8 * DAY }))));
+  words.slice(8, 16).forEach((w, i) => FACETS.forEach((f, j) => { if (i < 6) rows.push(prog('vocab', w.id, f, i === 5 && j > 0 ? { status: 'open', recheckAt: now + DAY } : {})); }));
   // Buchstaben: Vokale 1 bestanden, Vokale 2 fast alles sitzt
   const chars = await page.evaluate(async (u) => (await fetch(`${u}content/characters.json`)).json(), URL);
   const vowels = chars.filter((c) => c.type === 'vowel');
@@ -50,7 +50,7 @@ for (const theme of ['light', 'dark']) {
   vowels.slice(6, 10).forEach((c) => rows.push(prog('char', c.id, 'write')));
   await putAll(page, 'progress', rows);
   await putAll(page, 'lessons', [
-    { id: 'vocab:A1:s1:p1', passedAt: now - 8 * DAY, attempts: 2, lastScore: 92, bestScore: 92, lastTestAt: now - 8 * DAY, updatedAt: now },
+    { id: 'vocab:A1:s1:t1', passedAt: now - 8 * DAY, attempts: 2, lastScore: 92, bestScore: 92, lastTestAt: now - 8 * DAY, updatedAt: now },
     { id: 'char:vowel:1', passedAt: now - 5 * DAY, attempts: 1, lastScore: 100, bestScore: 100, lastTestAt: now - 5 * DAY, updatedAt: now },
   ]);
   await settingsPut(page, { theme, helpTranslit: 'after', helpTranslation: 'after' });
@@ -60,11 +60,11 @@ for (const theme of ['light', 'dark']) {
   await shot('01-start');
   await page.goto(`${URL}#/vokabeln`); await page.getByText('Lektionen').first().waitFor(); await shot('02-vokabeln-lektionen');
   await page.goto(`${URL}#/buchstaben`); await page.getByText('Lektionen').first().waitFor(); await shot('03-buchstaben-lektionen');
-  await page.goto(`${URL}#/lektion?id=${encodeURIComponent('vocab:A1:s1:p2')}`); await page.waitForTimeout(500); await shot('04-lektion-teil2');
-  await page.goto(START('vokabeln', 'vocab:A1:s1:p2', 'lektion')); await page.locator('.flash').first().waitFor();
+  await page.goto(`${URL}#/lektion?id=${encodeURIComponent('vocab:A1:s1:t2')}`); await page.waitForTimeout(500); await shot('04-lektion-teil2');
+  await page.goto(START('vokabeln', 'vocab:A1:s1:t2', 'lektion')); await page.locator('.flash').first().waitFor();
   await page.getByRole('button', { name: /Weiß ich nicht|Lösung zeigen/ }).first().click().catch(() => {});
   await page.locator('.judge').waitFor({ timeout: 4000 }).catch(() => {}); await shot('05-ueben-richtig-falsch');
-  await page.goto(START('vokabeln', 'vocab:A1:s1:p1', 'test')); await page.locator('.flash').first().waitFor(); await shot('06-abschlusstest-frage');
+  await page.goto(START('vokabeln', 'vocab:A1:s1:t1', 'test')); await page.locator('.flash').first().waitFor(); await shot('06-abschlusstest-frage');
   for (let i = 0; i < 14 && !(await page.getByText('Noch nicht bestanden').isVisible().catch(() => false)); i++) {
     await page.getByRole('button', { name: /Weiß ich nicht/ }).first().click().catch(() => {});
     await page.locator('.btn.next').click({ timeout: 3000 }).catch(() => {});

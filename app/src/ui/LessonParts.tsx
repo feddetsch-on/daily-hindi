@@ -51,6 +51,10 @@ export function LessonRow({ st }: { st: LessonStatus }) {
 
 /** Hauptknopf je Stand der Lektion */
 export function LessonCta({ st }: { st: LessonStatus }) {
+  if (st.lesson.personal && st.total === 0)
+    return <span class="btn primary disabled" aria-disabled="true">Noch keine Wörter – beim Lesen ein Wort antippen und übernehmen</span>;
+  if (st.lesson.personal && st.allSit && !st.canTest && !st.passed)
+    return <span class="btn primary disabled" aria-disabled="true">Alles sitzt</span>;
   if (!st.unlocked) return <span class="btn primary disabled" aria-disabled="true">Gesperrt – erst den Test der vorigen Lektion bestehen</span>;
   if (st.phase === 'test-ready') return <a class="btn primary" href={lessonTest(st.lesson)}>Abschlusstest starten</a>;
   if (st.phase === 'passed') {

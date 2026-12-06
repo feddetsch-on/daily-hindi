@@ -100,6 +100,20 @@ function testAnswer(p: Progress, correct: boolean, now: number): Progress {
   return { ...base, status: 'open', recheckAt: inDays(now, 1), stage: 0, dueAt: null, lapses: p.lapses + 1 };
 }
 
+/**
+ * Wort in „Meine Wörter“ übernehmen: noch nicht begonnene Aufgaben werden sofort „offen“ (kommen dran);
+ * begonnene behalten ihren Stand (ein Lernstand je Wort und Richtung). Liefert nur geänderte Einträge.
+ */
+export function adoptWord(existing: (Progress | undefined)[], itemId: string, facets: string[], module: string, now: number): Progress[] {
+  const out: Progress[] = [];
+  facets.forEach((f, i) => {
+    const p = existing[i];
+    if (p && p.status !== 'new') return;
+    out.push({ ...(p ?? newProgress(itemId, f, module, now)), status: 'open', recheckAt: null, updatedAt: now });
+  });
+  return out;
+}
+
 /** „Kann ich schon“: Aufgabe sitzt sofort (in einer bestandenen Lektion direkt gefestigt). */
 export function markKnown(existing: Progress | undefined, itemId: string, facet: string, module: string, now: number, lessonPassed: boolean): Progress {
   const base: Progress = {

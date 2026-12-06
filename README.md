@@ -15,6 +15,9 @@ Fertig:
 - **Lektionen statt Tageslimits:** Jede Stufe ist eine Lektion mit festem Inhalt, Fortschritt je Lektion
   („14 von 20 sitzen“). Buchstaben: 7 Lektionen (Vokale 1/2, Konsonanten 1–3, Matras 1/2). Vokabeln und Lesen:
   je Stufe, große Stufen gleichmäßig geteilt.
+- **Meine Wörter:** Wort im Lesen antippen → „In Meine Wörter übernehmen“. Die persönliche Lektion ist immer frei,
+  das Wort kommt sofort als offene Aufgabe dran und zählt zugleich in seiner regulären Lektion (ein Lernstand je
+  Wort und Richtung). Vokabel-Lektionen haben jetzt höchstens 8 Wörter (≤ 32 Aufgaben).
 - **Üben mit Hilfe:** nach jeder Aufgabe nur *Richtig* / *Falsch* (die App schlägt vor, du kannst ändern).
   Falsch → nach 3–5 anderen Aufgaben wieder, und am nächsten Tag (Tagesgrenze 04:00). Richtig → „sitzt“.
 - **Abschlusstest** (ohne jede Hilfe, 10–12 gemischte Aufgaben, bestanden ab 80 %) schaltet die nächste Lektion
@@ -28,7 +31,7 @@ Fertig:
 - **Buchstaben:** Zeichnen nach Lautschrift, Abgleich ohne KI, Lösung mit Strichfolge (ungeprüft) und
   Aussprache-Hinweis (`pronunciationDe`, noch nicht fachlich geprüft).
 - **Lesen:** Sätze, Dialoge, Geschichten; Umschrift/Übersetzung standardmäßig „Nach Antwort“; Wort antippen →
-  Bedeutung, Link zur Vokabellektion, „Kenne ich schon“. Im Test: eine Frage je Text, keine Hilfe.
+  Bedeutung, „In Meine Wörter übernehmen“, Link zur Vokabellektion, „Kenne ich schon“. Im Test: eine Frage je Text, keine Hilfe.
 - **Einstellungen:** Darstellung, Umschrift/Übersetzung, Umschrift-Modus, Zeichengenauigkeit, Tagesziel,
   Vokabel-Richtungen, „Alle Stufen freischalten“, Sprachausgabe-Test, Export/Import, Zurücksetzen.
 - **PWA:** Manifest, Icons, Service Worker (Offline-Cache), Update-Hinweis.

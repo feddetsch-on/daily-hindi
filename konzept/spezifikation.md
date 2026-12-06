@@ -842,10 +842,21 @@ Gefiltert nach Art/Schwierigkeit (Vokabeln, Lesen) bzw. Gruppe (Buchstaben). **N
 | Modul | Zuschnitt |
 |---|---|
 | Buchstaben | Feste Positionsblöcke in Datenreihenfolge: Vokale 1 (6), Vokale 2 (5), Konsonanten 1/2/3 (10/10/13), Matras 1/2 (5/5) = 7 Lektionen. Kommen mit neuen Daten weitere Zeichen dazu, entstehen Zusatzlektionen („Rest“). |
-| Vokabeln | Stufe = Schwierigkeit (je Niveau). Große Stufen werden gleichmäßig geteilt (höchstens 15 Wörter je Lektion), Wörter nach ID; Eigennamen sind ausgenommen. Reihenfolge der Aufgaben: Blöcke von 5 Wörtern × alle aktiven Richtungen. |
+| Vokabeln | Stufe = Schwierigkeit (je Niveau). Große Stufen werden gleichmäßig geteilt (**höchstens 8 Wörter** je Lektion, bei 4 Richtungen ≤ 32 Aufgaben), Wörter nach ID; Eigennamen sind ausgenommen. Reihenfolge der Aufgaben: Blöcke von 4 Wörtern × alle aktiven Richtungen. Lektions-IDs `vocab:<Niveau>:s<Stufe>:t<Teil>`. |
 | Lesen | Stufe = Schwierigkeit. Große Stufen gleichmäßig geteilt (höchstens 20 Texte); Sätze, Dialoge und Geschichten gemischt. |
 
-Mit Stand `contentVersion 2026-12-06.1`: Buchstaben 7 Lektionen; Vokabeln Stufe 1 = 8 Lektionen, Stufe 2 = 5; Lesen Stufe 1 = 3, Stufe 2 = 3, Stufe 3 = 1.
+Mit Stand `contentVersion 2026-12-06.1`: Buchstaben 7 Lektionen; Vokabeln Stufe 1 = 14 Lektionen (108 Wörter, 7–8 je Lektion), Stufe 2 = 9 (65 Wörter, 7–8 je Lektion); Lesen Stufe 1 = 3, Stufe 2 = 3, Stufe 3 = 1.
+
+**Neuzuschnitt Vokabeln (vorher 15 Wörter, IDs `…:p<Teil>`):** Der Lernstand hängt an Wort × Richtung und bleibt unverändert. Bestandene alte Lektionen werden übertragen: Eine neue Lektion gilt als bestanden, wenn alle ihre Wörter in bestandenen alten Lektionen lagen (idempotent, läuft auch nach Import einer älteren Sicherung; alte Einträge bleiben liegen). Neue Lektionen, die nur teilweise in bestandenen alten liegen, brauchen den Test neu – ihre schon gefestigten Aufgaben bleiben gefestigt.
+
+### 11.5a Meine Wörter (persönliche Lektion)
+
+- Kernanforderung: Ein im Lesen (später auch Hören/Sprechen) angetipptes Wort lässt sich per Klick übernehmen („In Meine Wörter übernehmen“). Eigennamen und Wörter ohne Vokabeleintrag nicht.
+- „Meine Wörter“ ist eine persönliche Vokabel-Lektion: **immer frei**, nicht Teil der Freischaltkette, oben in Vokabeln (und auf der Startseite, solange etwas offen ist).
+- Übernommene Wörter kommen **sofort als offene Aufgaben** (alle aktiven Richtungen) hinein; schon begonnene Aufgaben behalten ihren Stand. Es gibt **einen Lernstand je Wort und Richtung**: Das Wort zählt gleichzeitig in seiner regulären Lektion, ohne doppelt abgefragt zu werden.
+- Richtig/Falsch, Kontrolle am nächsten Tag und Auffrischen wie überall. Abschlusstest **optional, ab 10 Wörtern**, wenn alles sitzt (bestanden: Aufgaben gefestigt; schaltet nichts frei).
+- „Entfernen“ nimmt ein Wort aus der Liste; der Lernstand bleibt. „Kenne ich schon“ und der Link „Zur Lektion“ bleiben im Wort-Tipp.
+- Speicher: Store `userVocab` (ID = Vokabel-ID); ist schon Teil des Exports (keine neue Sicherungsversion).
 
 ### 11.6 Startseite und Navigation
 
@@ -862,6 +873,6 @@ Startseite: je Modul die **aktuelle Lektion** mit Fortschritt und Knopf *Lektion
 
 - Offene Tageskontrollen (*recheckAt*) blockieren den Test nicht; sie bleiben als kurzer Abstand beim Auffrischen erhalten (gefestigt mit Stufe −1).
 - Ein richtig beantworteter Testeintrag löscht eine offene Kontrolle.
-- Wörter aus dem Lesen werden nicht mehr „zu Vokabeln hinzugefügt“ (Tageslimit entfällt); stattdessen Sprung zur Vokabellektion bzw. „Kenne ich schon“.
+- Wörter aus dem Lesen kommen über „Meine Wörter“ in die Vokabeln (11.5a), ohne Tageslimit.
 - Aussprache-Hinweise (`pronunciationDe`) der Buchstaben werden in der Lösung angezeigt und als „noch nicht fachlich geprüft“ gekennzeichnet (wie die Strichfolge).
-- Grenzen: Die Schwellen und Intervalle sind Konzeptannahmen, nicht an echten Lernern erprobt. Der Test wählt zufällig; bei sehr kleinen Lektionen (< 10 Inhalte) kann er weniger als 10 Aufgaben haben.
+- Grenzen: Die Schwellen und Intervalle sind Konzeptannahmen, nicht an echten Lernern erprobt. Der Test wählt zufällig; bei Vokabel-Lektionen mit 8 Wörtern hat er 10 Aufgaben (alle Wörter, zwei davon in einer zweiten Richtung); bei sehr kleinen Lektionen (< 10 Aufgaben) alle.

@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { CARRIER_ID, CHAR_GROUPS, displayText, promptTranslit } from '../chars/chars';
-import { currentLesson, MODULE_LABEL, nextRefreshAt } from '../lesson/lessons';
+import { currentLesson, MODULE_LABEL, nextRefreshAt, refreshCards } from '../lesson/lessons';
 import { freeHref, lessonHref, refreshHref } from '../lesson/links';
 import { plural, shortDate } from '../lib/text';
 import { isSitting } from '../lesson/engine';
@@ -32,7 +32,7 @@ export function ModuleHome({ module }: { module: ModuleId }) {
   const now = Date.now();
   const sts = statuses[module];
   const cur = currentLesson(sts);
-  const refresh = sts.reduce((n, s) => n + s.refresh, 0);
+  const refresh = refreshCards(module === 'vocab' && app.mine ? [...sts, app.mine] : sts, progress, now).length;
   const passedCount = sts.filter((s) => s.passed).length;
   const nextAt = nextRefreshAt(sts, progress, now);
   const active = enabledFacets(settings);
@@ -58,6 +58,22 @@ export function ModuleHome({ module }: { module: ModuleId }) {
             {cur.recheck > 0 && <small class="muted">{plural(cur.recheck, 'Aufgabe', 'Aufgaben')} von gestern zur Kontrolle.</small>}
             <LessonCta st={cur} />
             <a class="btn ghost" href={lessonHref(cur.lesson)}>Zur Lektion</a>
+          </section>
+        )}
+
+        {module === 'vocab' && app.mine && (
+          <section class="card mine">
+            <div class="row">
+              <div>
+                <small class="lbl">Persönliche Lektion</small>
+                <div class="big sm">Meine Wörter</div>
+              </div>
+              {app.mine.total > 0 && <PhaseBadge st={app.mine} />}
+            </div>
+            <small class="muted">{app.mine.lesson.sub}{app.mine.total > 0 ? ` · ${app.mine.sitting} von ${app.mine.total} sitzen` : ''}</small>
+            {app.mine.total > 0 && <SitBar st={app.mine} />}
+            <LessonCta st={app.mine} />
+            {app.mine.total > 0 && <a class="btn ghost" href={lessonHref(app.mine.lesson)}>Wörter ansehen</a>}
           </section>
         )}
 

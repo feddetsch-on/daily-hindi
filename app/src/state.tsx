@@ -3,9 +3,10 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'p
 import { loadContent } from './content/load';
 import type { ContentPackage, Vocab } from './content/schema';
 import * as store from './db/db';
-import { buildLessons, moduleStatuses, type Lesson, type LessonStatus } from './lesson/lessons';
+import { buildLessons, enabledVocabFacets, lessonStatus, moduleStatuses, myLesson, MY_LESSON_ID, remapVocabRecords, type Lesson, type LessonStatus } from './lesson/lessons';
+import { adoptWord } from './lesson/engine';
 import { dayIndex, dayStartTs } from './lesson/time';
-import type { LessonRecord, ModuleId, Progress, ReviewLogEntry } from './lesson/types';
+import type { LessonRecord, ModuleId, Progress, ReviewLogEntry, UserVocab } from './lesson/types';
 import { DEFAULT_SETTINGS, type Settings } from './lib/settings';
 
 export interface AppState {
@@ -21,6 +22,14 @@ export interface AppState {
   lessons: Record<ModuleId, Lesson[]>;
   /** Stand der Lektionen je Modul inkl. Freischaltung */
   statuses: Record<ModuleId, LessonStatus[]>;
+  /** „Meine Wörter“: übernommene Wörter (Store userVocab) */
+  myWords: UserVocab[];
+  /** Stand der persönlichen Lektion „Meine Wörter“ (null ohne Inhalte) */
+  mine: LessonStatus | null;
+  /** Lektion nach ID (inkl. „Meine Wörter“) */
+  findStatus: (module: ModuleId, lessonId: string | null | undefined) => LessonStatus | undefined;
+  addMyWord: (v: Vocab) => Promise<void>;
+  removeMyWord: (id: string) => Promise<void>;
   /** Lektion, in der ein Vokabelwort vorkommt */
   vocabLessonOf: (vocabId: string) => Lesson | undefined;
   /** Review-Log der letzten 2 Tage (für Tageszahlen) */
@@ -58,18 +67,23 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
   const [progress, setProgress] = useState<Map<string, Progress>>(new Map());
   const [records, setRecords] = useState<Map<string, LessonRecord>>(new Map());
   const [recentLog, setRecentLog] = useState<ReviewLogEntry[]>([]);
+  const [myWords, setMyWords] = useState<UserVocab[]>([]);
   const [ready, setReady] = useState(false);
   const [tick, setTick] = useState(0);
   const settingsRef = useRef<Settings>(DEFAULT_SETTINGS);
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
 
   const reload = useCallback(async () => {
     await store.migrateLegacyIfNeeded();
-    const [s, c, l, log] = await Promise.all([
+    const [s, c, l, log, uv] = await Promise.all([
       store.loadSettings(),
       store.allProgress(),
       store.allLessons(),
       store.reviewLogSince(dayStartTs(dayIndex(Date.now()) - 1)),
+      store.allUserVocab(),
     ]);
+    setMyWords(uv.sort((a, b) => a.createdAt - b.createdAt));
     settingsRef.current = s;
     setSettings(s);
     applyTheme(s.theme);
@@ -149,6 +163,26 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
     });
   }, []);
 
+  const addMyWord = useCallback(async (v: Vocab) => {
+    const now = Date.now();
+    const facets = enabledVocabFacets(settingsRef.current);
+    const prev = progressRef.current;
+    const changed = adoptWord(facets.map((f) => prev.get(`vocab:${v.id}:${f}`)), v.id, facets, 'vocab', now);
+    const u: UserVocab = { id: v.id, hi: v.hi, translit: v.translit, de: v.de.join(', '), createdAt: now };
+    await store.addUserVocab(u, changed);
+    setMyWords((prev) => (prev.some((x) => x.id === v.id) ? prev : [...prev, u]));
+    setProgress((prev) => {
+      const m = new Map(prev);
+      for (const p of changed) m.set(p.id, p);
+      return m;
+    });
+  }, []);
+
+  const removeMyWord = useCallback(async (id: string) => {
+    await store.deleteUserVocab(id);
+    setMyWords((prev) => prev.filter((x) => x.id !== id));
+  }, []);
+
   const vocabById = useMemo(() => new Map((content?.vocab ?? []).map((v) => [v.id, v])), [content]);
 
   const lessons = useMemo<Record<ModuleId, Lesson[]>>(
@@ -162,6 +196,34 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
     return { vocab: f('vocab'), read: f('read'), char: f('char') };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessons, progress, records, settings.unlockAll, tick]);
+
+  // Bestandene Lektionen des alten Vokabel-Zuschnitts übertragen (idempotent, auch nach Import alter Sicherungen)
+  useEffect(() => {
+    if (!content || !ready) return;
+    const add = remapVocabRecords(content, settings, records, Date.now());
+    if (!add.length) return;
+    store.putLessons(add).then(() => setRecords((prev) => {
+      const m = new Map(prev);
+      for (const r of add) m.set(r.id, r);
+      return m;
+    }));
+  }, [content, ready, records, settings]);
+
+  const mine = useMemo<LessonStatus | null>(() => {
+    if (!content) return null;
+    const l = myLesson(content, settings, myWords.map((w) => w.id));
+    return lessonStatus(l, progress, records, true, Date.now());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [content, settings.vocabFacets, myWords, progress, records, tick]);
+
+  const findStatus = useCallback(
+    (module: ModuleId, lessonId: string | null | undefined) => {
+      if (!lessonId) return undefined;
+      if (lessonId === MY_LESSON_ID) return module === 'vocab' && mine ? mine : undefined;
+      return statuses[module].find((s) => s.lesson.id === lessonId);
+    },
+    [statuses, mine],
+  );
 
   const vocabLessonOf = useCallback(
     (vocabId: string) => lessons.vocab.find((l) => l.items.includes(vocabId)),
@@ -177,6 +239,11 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
     records,
     lessons,
     statuses,
+    myWords,
+    mine,
+    findStatus,
+    addMyWord,
+    removeMyWord,
     vocabLessonOf,
     recentLog,
     ready,

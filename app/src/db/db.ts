@@ -108,6 +108,25 @@ export async function deleteProgress(ids: string[]): Promise<void> {
   await Promise.all([...ids.map((id) => tx.store.delete(id)), tx.done]);
 }
 
+export async function allUserVocab(): Promise<UserVocab[]> {
+  return (await db()).getAll('userVocab');
+}
+
+/** Wort in „Meine Wörter“ (Store userVocab) plus geänderte Aufgaben in einer Transaktion */
+export async function addUserVocab(u: UserVocab, progress: Progress[]): Promise<void> {
+  const tx = (await db()).transaction(['userVocab', 'progress'], 'readwrite');
+  await Promise.all([tx.objectStore('userVocab').put(u), ...progress.map((p) => tx.objectStore('progress').put(p)), tx.done]);
+}
+
+export async function deleteUserVocab(id: string): Promise<void> {
+  await (await db()).delete('userVocab', id);
+}
+
+export async function putLessons(list: LessonRecord[]): Promise<void> {
+  const tx = (await db()).transaction('lessons', 'readwrite');
+  await Promise.all([...list.map((l) => tx.store.put(l)), tx.done]);
+}
+
 export async function allLessons(): Promise<LessonRecord[]> {
   return (await db()).getAll('lessons');
 }

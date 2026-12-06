@@ -119,7 +119,7 @@ export function useSession(cfg: SessionConfig): SessionApi {
 
   function mainQueue(now: number): Progress[] {
     if (mode === 'lesson' && cfg.lesson) return lessonQueue(cfg.lesson, progRef.current, now);
-    if (mode === 'refresh') return refreshQueue(app.statuses[module], progRef.current, now);
+    if (mode === 'refresh') return refreshQueue(module === 'vocab' && app.mine ? [...app.statuses[module], app.mine] : app.statuses[module], progRef.current, now);
     return freeRef.current.map((p) => progRef.current.get(p.id) ?? p);
   }
 

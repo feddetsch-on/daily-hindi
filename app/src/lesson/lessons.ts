@@ -12,10 +12,17 @@ import { endOfLearningDay } from './time';
 import { isSitting, PASS_RATIO, recheckDue, refreshDue } from './engine';
 import type { LessonRecord, ModuleId, Progress } from './types';
 
-export const MAX_VOCAB_PER_LESSON = 15;
+/** höchstens 8 Wörter je Vokabel-Lektion (bei 4 Richtungen ≤ 32 Aufgaben) */
+export const MAX_VOCAB_PER_LESSON = 8;
+/** Zuschnitt bis Etappe 3 (für die Überführung bestandener Lektionen) */
+export const OLD_MAX_VOCAB_PER_LESSON = 15;
+/** Persönliche Lektion „Meine Wörter“ */
+export const MY_LESSON_ID = 'vocab:mine';
+/** Abschlusstest „Meine Wörter“ ab so vielen Wörtern */
+export const MY_TEST_MIN = 10;
 export const MAX_READ_PER_LESSON = 20;
 /** Wörter, die innerhalb einer Lektion gemeinsam in allen Richtungen eingeführt werden */
-export const VOCAB_BLOCK = 5;
+export const VOCAB_BLOCK = 4;
 
 export const makeCardId = (module: string, itemId: string, facet: string) => `${module}:${itemId}:${facet}`;
 
@@ -38,6 +45,8 @@ export interface Lesson {
   index: number;
   /** nur Lesen: Art je Item (für die Testauswahl) */
   kinds?: Record<string, ReadKind>;
+  /** persönliche Lektion („Meine Wörter“): immer frei, nicht Teil der Kette */
+  personal?: boolean;
 }
 
 /** Aufteilung in möglichst gleich große Teile mit höchstens `max` Einträgen */
@@ -58,8 +67,19 @@ function partTitle(level: string, stufe: number, part: number, parts: number): s
   return `${level} · Stufe ${stufe}${parts > 1 ? ` · Teil ${part}` : ''}`;
 }
 
-/** Vokabel-Lektionen: Stufe = Schwierigkeit, Reihenfolge der Daten (IDs), Eigennamen ausgenommen. */
-export function vocabLessons(pkg: ContentPackage, s: Settings): Omit<Lesson, 'index'>[] {
+function vocabCardIds(items: string[], facets: string[]): string[] {
+  // je VOCAB_BLOCK Wörter in allen Richtungen, dann die nächsten
+  const cardIds: string[] = [];
+  for (let b = 0; b < items.length; b += VOCAB_BLOCK)
+    for (const f of facets) for (const id of items.slice(b, b + VOCAB_BLOCK)) cardIds.push(makeCardId(VOCAB_MODULE, id, f));
+  return cardIds;
+}
+
+/**
+ * Vokabel-Lektionen: Stufe = Schwierigkeit, Reihenfolge der Daten (IDs), Eigennamen ausgenommen.
+ * IDs `vocab:<Niveau>:s<Stufe>:t<Teil>` (bis Etappe 3: `…:p<Teil>` bei 15 Wörtern, siehe remapVocabRecords).
+ */
+export function vocabLessons(pkg: ContentPackage, s: Settings, max = MAX_VOCAB_PER_LESSON, tag = 't'): Omit<Lesson, 'index'>[] {
   const facets = FACET_ORDER.filter((f) => enabledVocabFacets(s).includes(f));
   const learnable = pkg.vocab.filter(isLearnable);
   const out: Omit<Lesson, 'index'>[] = [];
@@ -67,16 +87,13 @@ export function vocabLessons(pkg: ContentPackage, s: Settings): Omit<Lesson, 'in
   for (const key of keys) {
     const [level, d] = key.split('|');
     const words = learnable.filter((v) => v.level === level && v.difficulty === Number(d)).sort((a, b) => a.id.localeCompare(b.id));
-    const chunks = splitEven(words, MAX_VOCAB_PER_LESSON);
+    const chunks = splitEven(words, max);
     let from = 1;
     chunks.forEach((chunk, i) => {
       const items = chunk.map((v) => v.id);
-      // je 5 Wörter in allen Richtungen, dann die nächsten 5
-      const cardIds: string[] = [];
-      for (let b = 0; b < items.length; b += VOCAB_BLOCK)
-        for (const f of facets) for (const id of items.slice(b, b + VOCAB_BLOCK)) cardIds.push(makeCardId(VOCAB_MODULE, id, f));
+      const cardIds = vocabCardIds(items, facets);
       out.push({
-        id: `vocab:${level}:s${d}:p${i + 1}`,
+        id: `vocab:${level}:s${d}:${tag}${i + 1}`,
         module: 'vocab',
         level,
         stufe: Number(d),
@@ -90,6 +107,50 @@ export function vocabLessons(pkg: ContentPackage, s: Settings): Omit<Lesson, 'in
       });
       from += items.length;
     });
+  }
+  return out;
+}
+
+/** Persönliche Lektion „Meine Wörter“ (aus Lesen/Hören übernommene Wörter, gleicher Lernstand wie die reguläre Lektion) */
+export function myLesson(pkg: ContentPackage, s: Settings, wordIds: string[]): Lesson {
+  const facets = FACET_ORDER.filter((f) => enabledVocabFacets(s).includes(f));
+  const known = new Map(pkg.vocab.map((v) => [v.id, v]));
+  const items = wordIds.filter((id, i) => wordIds.indexOf(id) === i && known.has(id) && isLearnable(known.get(id)!));
+  return {
+    id: MY_LESSON_ID,
+    module: 'vocab',
+    level: 'A1',
+    stufe: 0,
+    part: 1,
+    parts: 1,
+    title: 'Meine Wörter',
+    sub: items.length ? `${items.length} übernommene ${items.length === 1 ? 'Wort' : 'Wörter'}` : 'Noch keine Wörter übernommen',
+    items,
+    facets,
+    cardIds: vocabCardIds(items, facets),
+    index: -1,
+    personal: true,
+  };
+}
+
+/**
+ * Bestandene Vokabel-Lektionen des alten Zuschnitts (15 Wörter, IDs …:p<n>) auf den neuen übertragen:
+ * Eine neue Lektion gilt als bestanden, wenn alle ihre Wörter in bestandenen alten Lektionen lagen.
+ * Liefert nur fehlende neue Einträge (idempotent); alte Einträge bleiben unverändert liegen.
+ */
+export function remapVocabRecords(pkg: ContentPackage, s: Settings, records: Map<string, LessonRecord>, now: number): LessonRecord[] {
+  const old = vocabLessons(pkg, s, OLD_MAX_VOCAB_PER_LESSON, 'p');
+  const passedAt = new Map<string, number>();
+  for (const l of old) {
+    const r = records.get(l.id);
+    if (r?.passedAt) for (const it of l.items) passedAt.set(it, Math.max(passedAt.get(it) ?? 0, r.passedAt));
+  }
+  if (!passedAt.size) return [];
+  const out: LessonRecord[] = [];
+  for (const l of vocabLessons(pkg, s)) {
+    if (records.has(l.id) || !l.items.length || !l.items.every((it) => passedAt.has(it))) continue;
+    const at = Math.max(...l.items.map((it) => passedAt.get(it)!));
+    out.push({ id: l.id, passedAt: at, attempts: 0, lastScore: null, bestScore: null, lastTestAt: null, updatedAt: now });
   }
   return out;
 }
@@ -221,6 +282,8 @@ export interface LessonStatus {
   phase: LessonPhase;
   bestScore: number | null;
   attempts: number;
+  /** Abschlusstest möglich (alles sitzt oder schon bestanden; „Meine Wörter“ erst ab MY_TEST_MIN Wörtern) */
+  canTest: boolean;
 }
 
 export function lessonStatus(
@@ -243,9 +306,11 @@ export function lessonStatus(
   const passed = !!rec?.passedAt;
   const total = lesson.cardIds.length;
   const allSit = total > 0 && sitting === total;
-  const phase: LessonPhase = !unlocked ? 'locked' : passed ? 'passed' : allSit ? 'test-ready' : sitting + open > 0 ? 'learning' : 'new';
+  const bigEnough = !lesson.personal || lesson.items.length >= MY_TEST_MIN;
+  const canTest = unlocked && bigEnough && total > 0 && (allSit || passed);
+  const phase: LessonPhase = !unlocked ? 'locked' : passed ? 'passed' : allSit && bigEnough ? 'test-ready' : sitting + open > 0 ? 'learning' : 'new';
   return {
-    lesson, total, sitting, fresh, open, recheck, refresh, passed, unlocked, allSit, phase,
+    lesson, total, sitting, fresh, open, recheck, refresh, passed, unlocked, allSit, phase, canTest,
     bestScore: rec?.bestScore ?? null,
     attempts: rec?.attempts ?? 0,
   };
@@ -276,11 +341,12 @@ export function currentLesson(statuses: LessonStatus[]): LessonStatus | null {
 /** Auffrischungen (nur Karten bestandener Lektionen, die heute fällig sind) */
 export function refreshCards(statuses: LessonStatus[], progress: Map<string, Progress>, now: number): Progress[] {
   const out: Progress[] = [];
+  const seen = new Set<string>();
   for (const st of statuses) {
     if (!st.passed) continue;
     for (const id of st.lesson.cardIds) {
       const p = progress.get(id);
-      if (p && refreshDue(p, now)) out.push(p);
+      if (p && !seen.has(id) && refreshDue(p, now)) (seen.add(id), out.push(p));
     }
   }
   return out.sort((a, b) => (a.dueAt ?? 0) - (b.dueAt ?? 0));

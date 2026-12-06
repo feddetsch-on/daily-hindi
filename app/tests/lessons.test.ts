@@ -49,14 +49,14 @@ describe('Lektionsableitung aus den Daten', () => {
     expect(stufen).toEqual([...stufen].sort());
     expect(L.vocab[0].title).toBe('A1 · Stufe 1 · Teil 1');
   });
-  it('Vokabeln: abgeschaltete Richtungen fehlen in den Aufgaben, je 5 Wörter in allen Richtungen', () => {
+  it('Vokabeln: abgeschaltete Richtungen fehlen in den Aufgaben, je 4 Wörter in allen Richtungen', () => {
     const l2 = buildLessons(pkg, { ...s, vocabFacets: { ...s.vocabFacets, de2hi_deva: false, hi_latn2de: false } });
     expect(l2.vocab[0].facets).toEqual(['hi_deva2de', 'de2hi_latn']);
     expect(l2.vocab[0].cardIds.length).toBe(l2.vocab[0].items.length * 2);
     const first = L.vocab[0];
-    // erste 5 Aufgaben = 5 Wörter in der ersten Richtung
-    expect(new Set(first.cardIds.slice(0, 5).map((c) => c.split(':')[2]))).toEqual(new Set(['hi_deva2de']));
-    expect(new Set(first.cardIds.slice(0, 5).map((c) => c.split(':')[1])).size).toBe(5);
+    // erste 4 Aufgaben = 4 Wörter in der ersten Richtung
+    expect(new Set(first.cardIds.slice(0, 4).map((c) => c.split(':')[2]))).toEqual(new Set(['hi_deva2de']));
+    expect(new Set(first.cardIds.slice(0, 4).map((c) => c.split(':')[1])).size).toBe(4);
   });
   it('Lesen: alle Texte genau einmal, Stufe = Schwierigkeit, Teile ≤ 20', () => {
     const all = [...pkg.sentences, ...pkg.dialogues, ...pkg.stories].map((x) => x.id).sort();
@@ -169,11 +169,13 @@ describe('Abschlusstest: Auswahl', () => {
     expect(Math.min(...q)).toBeGreaterThanOrEqual(1);
     expect(quotas([3, 2], 12)).toEqual([3, 2]);
   });
-  it('Vokabeln: 12 Aufgaben, verschiedene Wörter, gemischte Richtungen', () => {
+  it('Vokabeln (8 Wörter): 10 Aufgaben, alle Wörter, gemischte Richtungen, keine Aufgabe doppelt', () => {
     const l = L.vocab[0];
+    expect(l.items.length).toBeLessThanOrEqual(8);
     const t = buildTest(l, r());
-    expect(t).toHaveLength(TEST_MAX);
-    expect(new Set(t.map((x) => x.itemId)).size).toBe(TEST_MAX);
+    expect(t).toHaveLength(10);
+    expect(new Set(t.map((x) => x.itemId)).size).toBe(l.items.length);
+    expect(new Set(t.map((x) => x.cardId)).size).toBe(10);
     expect(new Set(t.map((x) => x.facet)).size).toBeGreaterThan(1);
     for (const x of t) expect(l.cardIds).toContain(x.cardId);
   });

@@ -21,6 +21,8 @@ export function WordSheet({ word, onClose }: { word: Word; onClose: () => void }
   const mine = vocab ? facets.map((f) => progress.get(cardId(vocab.id, f))) : [];
   const sitting = mine.length > 0 && mine.every((c) => c && (c.status === 'sits' || c.status === 'mastered'));
 
+  const inMine = !!vocab && app.myWords.some((w) => w.id === vocab.id);
+
   async function known() {
     if (!vocab) return;
     const now = Date.now();
@@ -60,6 +62,13 @@ export function WordSheet({ word, onClose }: { word: Word; onClose: () => void }
               {sitting ? ' – sitzt schon.' : ` – ${st.sitting} von ${st.total} Aufgaben sitzen.`}
             </span>
           </div>
+        )}
+        {lesson && vocab && (
+          inMine ? (
+            <small class="muted center">In „Meine Wörter“ ✓ – <a href={lessonHref(app.mine!.lesson)} onClick={onClose}>ansehen</a></small>
+          ) : (
+            <button type="button" class="btn primary" onClick={() => app.addMyWord(vocab)}>In Meine Wörter übernehmen</button>
+          )
         )}
         {lesson && !sitting && (
           <button type="button" class="btn ghost" onClick={known}>Kenne ich schon</button>
