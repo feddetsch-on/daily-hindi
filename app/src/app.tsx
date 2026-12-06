@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
-import { CharHome } from './screens/CharHome';
-import { CharSession } from './screens/CharSession';
 import { Home } from './screens/Home';
-import { ReadHome, ReadSession, ReadText } from './screens/Read';
 import { KnownList } from './screens/KnownList';
+import { LessonScreen } from './screens/LessonScreen';
+import { ModuleHome } from './screens/ModuleHome';
+import { Session } from './screens/Session';
 import { Settings } from './screens/Settings';
-import { VocabHome } from './screens/VocabHome';
-import { VocabSession } from './screens/VocabSession';
 import { AppProvider, useApp } from './state';
 
 function useHashRoute(): string {
@@ -18,6 +16,8 @@ function useHashRoute(): string {
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', on);
+    // Wechsel zwischen erstem Render und Registrierung nicht verlieren
+    setHash(location.hash);
     return () => window.removeEventListener('hashchange', on);
   }, []);
   return hash.replace(/^#/, '').split('?')[0] || '/';
@@ -34,19 +34,20 @@ function Routes() {
   if (!ready) return <div class="screen splash"><span class="hi namaste" lang="hi">नमस्ते</span></div>;
   switch (route) {
     case '/vokabeln':
-      return <VocabHome />;
+      return <ModuleHome module="vocab" />;
     case '/vokabeln/ueben':
-      return <VocabSession key={location.hash} />;
+      return <Session key={location.hash} module="vocab" />;
     case '/buchstaben':
-      return <CharHome />;
+      return <ModuleHome module="char" />;
     case '/buchstaben/ueben':
-      return <CharSession key={location.hash} />;
+      return <Session key={location.hash} module="char" />;
     case '/lesen':
-      return <ReadHome />;
+      return <ModuleHome module="read" />;
     case '/lesen/ueben':
-      return <ReadSession key={location.hash} />;
     case '/lesen/text':
-      return <ReadText key={location.hash} />;
+      return <Session key={location.hash} module="read" />;
+    case '/lektion':
+      return <LessonScreen key={location.hash} />;
     case '/kann-ich-schon':
       return <KnownList />;
     case '/einstellungen':

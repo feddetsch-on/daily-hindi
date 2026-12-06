@@ -42,7 +42,8 @@ schema = {
         "properties": {"type": {"enum": ["characters", "vocab", "sentences", "dialogues", "stories"]}, "path": STR}}}}},
   "character": common({
       "type": {"enum": ["vowel", "consonant", "matra", "conjunct", "mark"]}, "glyph": STR, "translit": TR, "stage": {"type": "integer", "minimum": 1},
-      "strokes": {"type": "array", "minItems": 1, "items": STROKE}, "confusableWith": {"type": "array", "items": STR}},
+      "strokes": {"type": "array", "minItems": 1, "items": STROKE}, "confusableWith": {"type": "array", "items": STR},
+      "pronunciationDe": {"type": "string", "minLength": 1, "maxLength": 200, "description": "optional (seit 1.1.0, additiv 2026-12-06): kurzer deutscher Aussprachehinweis"}},
       ["type", "glyph", "translit", "strokes"], "^char\\.[a-z]+(\\.[a-z]+)?$"),
   "vocab": common({
       "hi": STR, "translit": TR, "de": {"type": "array", "minItems": 1, "items": STR}, "pos": {"enum": ["noun", "verb", "adj", "adv", "pron", "postp", "num", "other"]},

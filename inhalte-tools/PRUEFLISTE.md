@@ -1,6 +1,6 @@
-# Prüfliste Inhaltspaket v1 (contentVersion 2026-12-05.1)
+# Prüfliste Inhaltspaket v1 (contentVersion 2026-12-06.1)
 
-Stand 05.12.2026 (`contentVersion` 2026-12-05.2). **Alle Items sind `draft: true`**. Für v1 gibt es keinen externen Reviewer; Drafts dürfen im Paket stehen, CI-Regel 6.10 gilt als Warnung. Eine leere Freigabeliste liegt in `freigabe.json`.
+Stand 06.12.2026 (`contentVersion` 2026-12-06.1, Nachlieferung Stufe 1/2). **Alle Items sind `draft: true`**. Für v1 gibt es keinen externen Reviewer; Drafts dürfen im Paket stehen, CI-Regel 6.10 gilt als Warnung. Eine leere Freigabeliste liegt in `freigabe.json`.
 Ein späteres optionales Review trägt `reviewed.by`/`date` in `freigabe.json` ein; `build_daten.py` kann das später auf die Items anwenden.
 
 ## A. Allgemeine Prüfpunkte (gelten für das ganze Paket)
@@ -14,8 +14,14 @@ Ein späteres optionales Review trägt `reviewed.by`/`date` in `freigabe.json` e
 
 Lehnwort-Genus (बाथरूम, टीवी, फ़ोन) ist für v1 als maskulin festgelegt (mit `notes`), daher nicht mehr auf dieser Prüfliste.
 
-- `sent.a1.045`: PRÜFEN (Muttersprachler): „एक“ vor „छोटा भाई“; alternativ ohne एक.
-- `sent.a1.057`: PRÜFEN (Muttersprachler): Natürlichkeit/Wortwahl (छत als Dach vs. Dachterrasse).
+Erledigt am 06.12.2026:
+- `sent.a1.045` „मेरा एक छोटा भाई है।“ bestätigt: übliche Form für „Ich habe einen jüngeren Bruder“ (Besitz mit मेरा + एक). Hinweis entfernt.
+- `sent.a1.057` umgeschrieben zu „बच्चे ऊपर छत पर हैं।“ (Die Kinder sind oben auf der Dachterrasse.), Stufe 2. Hinweis entfernt.
+
+Neu zu prüfen (Nachlieferung, alle `draft: true`):
+- Neue Texte Stufe 1/2 (Sätze `sent.a1.060`–`092`, Dialoge `dlg.a1.012`–`021`, Geschichten `story.a1.005`–`008`): Natürlichkeit durch Muttersprachler.
+- `dlg.a1.021`: Großmutter sagt तुम, Enkel sagt आप (bewusst, in `situationDe` erklärt).
+- `pronunciationDe` an allen 54 Zeichen: konstruiert, Stichprobe durch Kenner empfohlen.
 
 ## C. Zeichen mit besonderer Unsicherheit
 
@@ -24,6 +30,9 @@ Lehnwort-Genus (बाथरूम, टीवी, फ़ोन) ist für v1 als 
 - `char.nya`: ञ ist selten; Schreibreihenfolge unsicher (PRÜFEN).
 - `char.ba`: ब: Diagonale im Inneren der Schleife, Reihenfolge unsicher (PRÜFEN).
 - `char.ssa`: ष: Schreibreihenfolge der Diagonale unsicher (PRÜFEN).
+- `char.la`: ल: neu geordnet (Haken → Schleife → Verbindung zum Stamm), PRÜFEN.
+- `char.matra.uu`: ू: Startpunkt unsicher (PRÜFEN).
+- Korrekturliste der Nachlieferung: `STRICHKORREKTUREN.md`.
 
 ## D. Alle Zeichen
 

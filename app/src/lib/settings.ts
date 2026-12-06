@@ -19,9 +19,8 @@ export const settingsSchema = z.object({
   translitMode: z.enum(['de', 'iast', 'off']).default('de'),
   drawAccuracy: z.enum(['low', 'medium', 'high']).default('medium'),
   dailyGoalMin: z.number().int().min(5).max(30).default(15),
-  newPerDay: z.number().int().min(0).max(30).default(6),
-  /** Buchstaben zählen nicht zu den neuen Inhalts-Items (Spez. 3.4: sonst max. 1–2 neue Zeichen/Tag) */
-  newCharsPerDay: z.number().int().min(0).max(10).default(2),
+  /** Alle Stufen/Lektionen ohne bestandenen Test freischalten (Standard: aus) */
+  unlockAll: z.boolean().default(false),
   vocabFacets: z
     .object({
       hi_deva2de: z.boolean().default(true),
@@ -33,12 +32,12 @@ export const settingsSchema = z.object({
   maxLevel: z.enum(['A1', 'A2', 'B1']).default('A1'),
   maxDifficulty: z.number().int().min(1).max(5).default(2),
   ttsRate: z.number().min(0.7).max(1).default(0.9),
-  /** 2 = Hilfe-Standard „Nach Antwort“ (Migration aus Etappe 1/2, dort war der Standard „An“) */
+  /** 2 = Hilfe-Standard „Nach Antwort“ (Migration aus Etappe 1/2, dort war der Standard „An“); 3 = Lektionsmodell (unlockAll) */
   settingsRev: z.number().int().optional(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
-export const CURRENT_SETTINGS_REV = 2;
+export const CURRENT_SETTINGS_REV = 3;
 export const DEFAULT_SETTINGS: Settings = settingsSchema.parse({ settingsRev: CURRENT_SETTINGS_REV });
 
 /**
@@ -57,8 +56,12 @@ export function migrateSettings(raw: unknown): { settings: Settings; changed: bo
   return {
     settings: {
       ...s,
-      helpTranslit: s.helpTranslit === 'on' ? 'after' : s.helpTranslit,
-      helpTranslation: s.helpTranslation === 'on' ? 'after' : s.helpTranslation,
+      ...(rev < 2
+        ? {
+            helpTranslit: s.helpTranslit === 'on' ? ('after' as const) : s.helpTranslit,
+            helpTranslation: s.helpTranslation === 'on' ? ('after' as const) : s.helpTranslation,
+          }
+        : {}),
       settingsRev: CURRENT_SETTINGS_REV,
     },
     changed: true,

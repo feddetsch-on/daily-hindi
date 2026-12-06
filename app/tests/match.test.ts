@@ -5,7 +5,7 @@ import {
   bbox,
   bestShift,
   compareStrokes,
-  gradeFromScore,
+  passesThreshold,
   inkBBox,
   normalizeToBox,
   resampleStroke,
@@ -197,13 +197,12 @@ describe('realistische Fingerzeichnungen (Form zählt, Lage/Größe egal)', () =
   });
 });
 
-describe('Notenvorschlag', () => {
-  it('unter Schwelle Nochmal, knapp darüber Schwer, klar darüber Gut/Leicht', () => {
-    expect(gradeFromScore(60, 70)).toBe(0);
-    expect(gradeFromScore(72, 70)).toBe(1);
-    expect(gradeFromScore(82, 70)).toBe(2);
-    expect(gradeFromScore(95, 70)).toBe(3);
-    expect(gradeFromScore(90, 85)).toBe(1);
+describe('Richtig/Falsch-Vorschlag', () => {
+  it('Schwelle erreicht → Richtig, sonst Falsch', () => {
+    expect(passesThreshold(60, 70)).toBe(false);
+    expect(passesThreshold(70, 70)).toBe(true);
+    expect(passesThreshold(95, 85)).toBe(true);
+    expect(passesThreshold(84, 85)).toBe(false);
   });
 });
 

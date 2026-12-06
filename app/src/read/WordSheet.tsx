@@ -1,31 +1,31 @@
 import { isLearnable } from '../content/load';
+import { markKnown } from '../lesson/engine';
+import { enabledVocabFacets, lessonStatus } from '../lesson/lessons';
+import { lessonHref } from '../lesson/links';
 import { POS_LABEL, translitForced } from '../lib/text';
-import { knownCard, newCard, type Card } from '../srs/srs';
 import { useApp } from '../state';
 import { Hi, ListenButton } from '../ui/common';
-import { cardId, enabledFacets, FACET_ORDER, VOCAB_MODULE } from '../vocab/vocab';
+import { cardId, VOCAB_MODULE } from '../vocab/vocab';
 import type { Word } from './read';
 
-/** Bottom-Sheet nach Wort-Tipp: Bedeutung, Umschrift, TTS, „Zu Vokabeln hinzufügen“ / „Kenne ich schon“. */
+/** Bottom-Sheet nach Wort-Tipp: Bedeutung, Umschrift, TTS, Hinweis auf die Vokabel-Lektion, „Kenne ich schon“. */
 export function WordSheet({ word, onClose }: { word: Word; onClose: () => void }) {
   const app = useApp();
-  const { settings, cards } = app;
+  const { settings, progress, records } = app;
   const vocab = word.vocabId ? app.vocabById.get(word.vocabId) : undefined;
   const isName = !!vocab && !isLearnable(vocab);
   const tl = word.translit ?? (vocab && vocab.hi === word.hi ? vocab.translit : undefined);
-  const facets = FACET_ORDER.filter((f) => enabledFacets(settings).includes(f));
-  const existing = vocab ? facets.map((f) => cards.get(cardId(vocab.id, f))).filter((c): c is Card => !!c) : [];
-  const missing = vocab ? facets.filter((f) => !cards.has(cardId(vocab.id, f))) : [];
-  const tapped = existing.length > 0 && existing.every((c) => c.state === 'new');
-  const known = existing.some((c) => c.knownMarkedAt);
+  const facets = enabledVocabFacets(settings);
+  const lesson = vocab && !isName ? app.vocabLessonOf(vocab.id) : undefined;
+  const st = lesson ? lessonStatus(lesson, progress, records, true, Date.now()) : undefined;
+  const mine = vocab ? facets.map((f) => progress.get(cardId(vocab.id, f))) : [];
+  const sitting = mine.length > 0 && mine.every((c) => c && (c.status === 'sits' || c.status === 'mastered'));
 
-  async function add(kind: 'learn' | 'known') {
-    if (!vocab || !missing.length) return;
+  async function known() {
+    if (!vocab) return;
     const now = Date.now();
-    const list = missing.map((f) =>
-      kind === 'learn' ? { ...newCard(vocab.id, f, VOCAB_MODULE, now), origin: 'word-tap' as const } : knownCard(vocab.id, f, VOCAB_MODULE, now),
-    );
-    await app.putCards(list);
+    const passed = !!lesson && !!records.get(lesson.id)?.passedAt;
+    await app.putProgress(facets.map((f) => markKnown(progress.get(cardId(vocab.id, f)), vocab.id, f, VOCAB_MODULE, now, passed)));
   }
 
   return (
@@ -53,25 +53,16 @@ export function WordSheet({ word, onClose }: { word: Word; onClose: () => void }
         )}
         {!vocab && <small class="muted">Für dieses Wort gibt es keinen Vokabeleintrag (Lücke in den Daten).</small>}
         {isName && <small class="muted">Eigenname – wird nicht als Vokabel geübt.</small>}
-        {vocab && !isName && missing.length > 0 && existing.length === 0 && (
-          <>
-            <button type="button" class="btn primary" onClick={() => add('learn')}>+ Zu Vokabeln hinzufügen</button>
-            <button type="button" class="btn ghost" onClick={() => add('known')}>Kenne ich schon</button>
-          </>
-        )}
-        {vocab && !isName && existing.length > 0 && (
+        {lesson && st && (
           <div class="feedback ok" role="status">
-            {tapped
-              ? 'Übernommen – kommt in der nächsten Vokabel-Abfrage (zusätzlich zum Tageslimit).'
-              : known
-                ? '„Kann ich schon“ – kommt in 14 Tagen zur Auffrischung.'
-                : 'Schon in deinen Vokabeln.'}
+            <span>
+              Vokabel-Lektion: <a href={lessonHref(lesson)} onClick={onClose}>{lesson.title}</a>
+              {sitting ? ' – sitzt schon.' : ` – ${st.sitting} von ${st.total} Aufgaben sitzen.`}
+            </span>
           </div>
         )}
-        {vocab && !isName && existing.length > 0 && missing.length > 0 && (
-          <button type="button" class="btn ghost" onClick={() => add(tapped || !known ? 'learn' : 'known')}>
-            Fehlende Richtungen ergänzen ({missing.length})
-          </button>
+        {lesson && !sitting && (
+          <button type="button" class="btn ghost" onClick={known}>Kenne ich schon</button>
         )}
         <button type="button" class="link" onClick={onClose}>Schließen</button>
       </div>

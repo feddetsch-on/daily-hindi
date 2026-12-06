@@ -24,7 +24,7 @@ export function FilterChip() {
             <div class="grab" />
             <h3>Schwierigkeit</h3>
             <small class="muted">
-              Neue Inhalte kommen nur bis zu dieser Obergrenze. Bereits fällige Wiederholungen bleiben fällig.
+              Gilt nur für das freie Üben bei Vokabeln und Lesen. Die Lektionen sind davon unabhängig.
             </small>
             <span class="set-label">Stufe</span>
             <Seg

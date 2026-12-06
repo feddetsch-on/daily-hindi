@@ -3,7 +3,7 @@
 Paket: `/workspace/hindi-lern-app/daten/` (manifest, characters, vocab, sentences, dialogues, stories).
 Werkzeuge liegen hier (`inhalte-tools/`), **nicht** in `daten/`. Es wurde nichts committet oder gepusht.
 
-Paketstand: **schemaVersion 1.1.0**, **contentVersion 2026-12-05.2**. Die zwölf Rückfragen an den Manager sind entschieden (`RUECKFRAGEN.md`). Für v1 gilt CI-Regel 6.10 als Warnung; `draft: true` darf im Paket stehen.
+Paketstand: **schemaVersion 1.1.0**, **contentVersion 2026-12-06.1** (Nachlieferung Stufe 1/2, `pronunciationDe`, Strichkorrekturen). Die zwölf Rückfragen an den Manager sind entschieden (`RUECKFRAGEN.md`). Für v1 gilt CI-Regel 6.10 als Warnung; `draft: true` darf im Paket stehen.
 
 ## Neu bauen und prüfen
 ```
@@ -19,7 +19,10 @@ Abhängigkeiten: Python 3, `jsonschema`; für die Strichkonstruktion zusätzlich
 | Datei | Zweck |
 |---|---|
 | `quelle_vokabeln.py` | 175 Vokabeln (Quelltext, Reihenfolge = ID) + kuratierte Beispielsätze `EX` |
-| `quelle_texte.py` | 59 Sätze, 11 Dialoge, 4 Geschichten, Formentabelle `FORMS` |
+| `quelle_texte.py` | 92 Sätze, 21 Dialoge, 8 Geschichten, Formentabelle `FORMS` |
+| `aussprache.py` | deutsche Aussprachehinweise je Zeichen (`pronunciationDe`) |
+| `render_strokes_svg.py` | Kontrollbilder der Strichdaten aus `daten/characters.json` (SVG→PNG via cairosvg, `work/svg/`) |
+| `STRICHKORREKTUREN.md` | Schreibkonvention und Korrekturliste der Strichdaten |
 | `texte.py`, `umschrift.py` | Tokenisierung/Auflösung, Devanagari→IAST, IAST→de |
 | `glyphs.py`, `render.py`, `edges.py`, `strokes_def.py`, `make_strokes.py`, `check_sheets.py`, `sheets.py`, `stroke_tools.py` | Strichkonstruktion (siehe unten) |
 | `build_daten.py` | baut die JSON-Dateien |
@@ -40,6 +43,8 @@ Abhängigkeiten: Python 3, `jsonschema`; für die Strichkonstruktion zusätzlich
 **Wort-Tokenisierung** (`words`): ein Eintrag je Leerzeichen-getrenntem Wort, Satzzeichen (`।`, `?`, `!`, `,`) werden nicht tokenisiert. `hi` ist die **Oberflächenform** im Text, `vocabId` verweist auf das **Lemma** (Infinitiv, Maskulin Singular Nominativ …). Jedes Wort des Pakets hat eine `vocabId`. Bei flektierten Formen steht in `de` eine kurze Formglosse. `requires` listet die Lemma-IDs.
 Dialoge: `words` ist die Konkatenation aller Züge in Reihenfolge. `expectedVariants` sind Hindi-Strings (nur Wörter aus dem Paket).
 
+**Stufe** = `difficulty` (App: Lektionen je Stufe, Filter `difficulty ≤ maxDifficulty`). Ein Text hat mindestens die höchste Stufe seiner Vokabeln (`pruefe_inhalte.py` prüft das). Jeder Dialog hat 2–3 Fragen.
+
 **Sprechen v1**: Jeder Dialog hat `situationDe`, jeder Zug `de` (der deutsche Satz, den der Lernende sieht) und `hi` als Soll-Text; `learnerRole` ist A oder B (gemischt).
 
 ## Abweichungen/Erweiterungen gegenüber Kapitel 6 (alle optional bzw. additiv)
@@ -55,7 +60,7 @@ Es gab keinen geprüften Open-Source-Strichdatensatz mit passender Lizenz. Die S
 1. Glyphe mit Noto Sans Devanagari rendern (**Formvorlage**, Lizenz SIL OFL 1.1, laut Fontmetadaten „Copyright 2022 The Noto Project Authors“; die Schrift ist nicht Teil des Pakets, es werden keine Outlines übernommen).
 2. Skelettieren, Skelettgraph aufbauen, Kanten kurz bereinigen.
 3. Je Zeichen die Kanten von Hand zu Strichen gruppiert und in üblicher Reihenfolge angeordnet (`strokes_def.py`; Kopfstrich zuletzt, Hauptkörper zuerst), vereinfacht (RDP), im Einheitsquadrat normiert (gleichmäßige Skalierung, zentriert, y nach unten).
-4. Sichtprüfung per Overlay (`check_sheets.py`) gegen die Glyphe.
+4. Sichtprüfung per Overlay (`check_sheets.py`, seit 2026-12-06 auch `render_strokes_svg.py` aus den fertigen Paketdaten) gegen die Glyphe.
 Die Strichreihenfolge ist Konvention und **nicht fachlich verifiziert** → `draft: true`, Hinweis in `notes`.
 Lizenz des Pakets: CC BY 4.0 (eigene Konstruktion); Formvorlage Noto Sans Devanagari unter OFL 1.1 (die OFL erlaubt abgeleitete Arbeiten; hier ist keine Schriftdatei enthalten).
 Keine fremden Lehrbuch-/Webtexte verwendet; alle Sätze/Dialoge/Geschichten/Vokabeln selbst verfasst. Die früheren Dateien in `/workspace/hindi-app-inhalte/` dienten nur als Hintergrund (Transliterationslogik), nicht als Textquelle.

@@ -45,3 +45,9 @@ export const IconBackspace = () => (
 export const IconList = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" {...s} /></svg>
 );
+export const IconLock = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="5" y="11" width="14" height="9" rx="2" {...s} />
+    <path d="M8 11V8a4 4 0 018 0v3" {...s} />
+  </svg>
+);

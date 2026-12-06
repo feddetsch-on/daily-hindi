@@ -60,12 +60,12 @@
       "register-vertraut"
     ],
     "example": {
-      "hi": "तुम कहाँ हो?",
+      "hi": "मैं ठीक हूँ, बेटा। तुम कैसे हो?",
       "translit": {
-        "de": "tum kahan ho?",
-        "iast": "tum kahāṃ ho?"
+        "de": "main thik hun, beta. tum kaise ho?",
+        "iast": "maiṃ ṭhīk hūṃ, beṭā. tum kaise ho?"
       },
-      "de": "Wo bist du?"
+      "de": "Mir geht es gut, mein Junge. Wie geht es dir?"
     },
     "acceptedVariants": {
       "hi": [],
@@ -146,7 +146,7 @@
     "pos": "pron",
     "gender": null,
     "level": "A1",
-    "difficulty": 2,
+    "difficulty": 1,
     "tags": [
       "grammatik",
       "core"
@@ -241,12 +241,12 @@
       "core"
     ],
     "example": {
-      "hi": "शाम को हम बगीचे में बैठते हैं।",
+      "hi": "आज रात हम घर पर हैं।",
       "translit": {
-        "de": "scham ko ham bagitsche men baithte hain.",
-        "iast": "śām ko ham bagīce meṃ baiṭhte haiṃ."
+        "de": "adsch rat ham ghar par hain.",
+        "iast": "āj rāt ham ghar par haiṃ."
       },
-      "de": "Abends sitzen wir im Garten."
+      "de": "Heute Abend sind wir zu Hause."
     },
     "acceptedVariants": {
       "hi": [],
@@ -318,7 +318,7 @@
     "pos": "pron",
     "gender": null,
     "level": "A1",
-    "difficulty": 2,
+    "difficulty": 1,
     "tags": [
       "grammatik"
     ],
@@ -454,12 +454,12 @@
       "grammatik"
     ],
     "example": {
-      "hi": "हमारे घर में पाँच लोग हैं।",
+      "hi": "नाना और नानी हमारे साथ रहते हैं।",
       "translit": {
-        "de": "hamare ghar men pantsch log hain.",
-        "iast": "hamāre ghar meṃ pāñc log haiṃ."
+        "de": "nana aur nani hamare sath rahte hain.",
+        "iast": "nānā aur nānī hamāre sāth rahte haiṃ."
       },
-      "de": "In unserem Haus sind fünf Leute."
+      "de": "Großvater und Großmutter (mütterlicherseits) wohnen bei uns."
     },
     "acceptedVariants": {
       "hi": [],
@@ -545,12 +545,12 @@
       "core"
     ],
     "example": {
-      "hi": "यह कौन है?",
+      "hi": "आप कौन हैं?",
       "translit": {
-        "de": "jah kaun hai?",
-        "iast": "yah kaun hai?"
+        "de": "ap kaun hain?",
+        "iast": "āp kaun haiṃ?"
       },
-      "de": "Wer ist das?"
+      "de": "Wer sind Sie?"
     },
     "acceptedVariants": {
       "hi": [],
@@ -635,12 +635,12 @@
       "core"
     ],
     "example": {
-      "hi": "आप कहाँ रहते हैं?",
+      "hi": "पानी कहाँ है?",
       "translit": {
-        "de": "ap kahan rahte hain?",
-        "iast": "āp kahāṃ rahte haiṃ?"
+        "de": "pani kahan hai?",
+        "iast": "pānī kahāṃ hai?"
       },
-      "de": "Wo wohnen Sie?"
+      "de": "Wo ist das Wasser?"
     },
     "acceptedVariants": {
       "hi": [],
@@ -716,7 +716,7 @@
     "pos": "adj",
     "gender": null,
     "level": "A1",
-    "difficulty": 2,
+    "difficulty": 1,
     "tags": [
       "grammatik",
       "frage"
@@ -1119,12 +1119,12 @@
       "grammatik"
     ],
     "example": {
-      "hi": "रात को हम सब साथ खाना खाते हैं।",
+      "hi": "नाना और नानी हमारे साथ रहते हैं।",
       "translit": {
-        "de": "rat ko ham sab sath khana khate hain.",
-        "iast": "rāt ko ham sab sāth khānā khāte haiṃ."
+        "de": "nana aur nani hamare sath rahte hain.",
+        "iast": "nānā aur nānī hamāre sāth rahte haiṃ."
       },
-      "de": "Abends essen wir alle zusammen."
+      "de": "Großvater und Großmutter (mütterlicherseits) wohnen bei uns."
     },
     "acceptedVariants": {
       "hi": [],
@@ -1253,12 +1253,12 @@
       "core"
     ],
     "example": {
-      "hi": "बाथरूम में साबुन और तौलिया है।",
+      "hi": "मैं रोटी और दाल खाता हूँ।",
       "translit": {
-        "de": "bathrum men sabun aur taulija hai.",
-        "iast": "bāthrūm meṃ sābun aur tauliyā hai."
+        "de": "main roti aur dal khata hun.",
+        "iast": "maiṃ roṭī aur dāl khātā hūṃ."
       },
-      "de": "Im Badezimmer sind Seife und ein Handtuch."
+      "de": "Ich esse Fladenbrot und Linsen."
     },
     "acceptedVariants": {
       "hi": [],
@@ -1379,12 +1379,12 @@
       "core"
     ],
     "example": {
-      "hi": "मेरी बहन भी पढ़ती है।",
+      "hi": "दूध भी?",
       "translit": {
-        "de": "meri bahan bhi parhti hai.",
-        "iast": "merī bahan bhī paṛhtī hai."
+        "de": "dudh bhi?",
+        "iast": "dūdh bhī?"
       },
-      "de": "Meine Schwester lernt auch."
+      "de": "Auch Milch?"
     },
     "acceptedVariants": {
       "hi": [],
@@ -1424,12 +1424,12 @@
       "core"
     ],
     "example": {
-      "hi": "पिताजी घर पर नहीं हैं।",
+      "hi": "दरवाज़ा बंद नहीं है।",
       "translit": {
-        "de": "pitadschi ghar par nahin hain.",
-        "iast": "pitājī ghar par nahīṃ haiṃ."
+        "de": "darwasa band nahin hai.",
+        "iast": "darvāzā band nahīṃ hai."
       },
-      "de": "Vater ist nicht zu Hause."
+      "de": "Die Tür ist nicht geschlossen."
     },
     "acceptedVariants": {
       "hi": [],
@@ -1512,12 +1512,12 @@
       "register-hoeflich"
     ],
     "example": {
-      "hi": "जी हाँ, कृपया।",
+      "hi": "दादा जी धीरे बोलते हैं।",
       "translit": {
-        "de": "dschi han, kripaja.",
-        "iast": "jī hāṃ, kr̥payā."
+        "de": "dada dschi dhire bolte hain.",
+        "iast": "dādā jī dhīre bolte haiṃ."
       },
-      "de": "Ja, bitte."
+      "de": "Großvater spricht langsam."
     },
     "acceptedVariants": {
       "hi": [],
@@ -1821,12 +1821,12 @@
       "grammatik"
     ],
     "example": {
-      "hi": "मेज़ पर कुछ किताबें हैं।",
+      "hi": "आज कुछ मेहमान आ रहे हैं।",
       "translit": {
-        "de": "mes par kutschh kitaben hain.",
-        "iast": "mez par kuch kitābeṃ haiṃ."
+        "de": "adsch kutschh mehman a rahe hain.",
+        "iast": "āj kuch mehmān ā rahe haiṃ."
       },
-      "de": "Auf dem Tisch sind einige Bücher."
+      "de": "Heute kommen ein paar Gäste."
     },
     "acceptedVariants": {
       "hi": [],
@@ -1906,12 +1906,12 @@
       "grammatik"
     ],
     "example": {
-      "hi": "मुझे थोड़ा पानी चाहिए।",
+      "hi": "मुझे थोड़ी चाय दीजिए।",
       "translit": {
-        "de": "mudschhe thora pani tschahije.",
-        "iast": "mujhe thoṛā pānī cāhiye."
+        "de": "mudschhe thori tschaj didschije.",
+        "iast": "mujhe thoṛī cāy dījiye."
       },
-      "de": "Ich brauche ein wenig Wasser."
+      "de": "Geben Sie mir bitte ein wenig Tee."
     },
     "acceptedVariants": {
       "hi": [],
@@ -1992,12 +1992,12 @@
       "zeit"
     ],
     "example": {
-      "hi": "माँ अभी रसोई में हैं।",
+      "hi": "ठीक है, अभी खोलता हूँ।",
       "translit": {
-        "de": "man abhi rasoi men hain.",
-        "iast": "māṃ abhī rasoī meṃ haiṃ."
+        "de": "thik hai, abhi kholta hun.",
+        "iast": "ṭhīk hai, abhī kholtā hūṃ."
       },
-      "de": "Mutter ist gerade in der Küche."
+      "de": "In Ordnung, ich mache es gleich auf."
     },
     "acceptedVariants": {
       "hi": [],
@@ -2078,12 +2078,12 @@
       "core"
     ],
     "example": {
-      "hi": "आज मेरे चाचा आ रहे हैं।",
+      "hi": "पिताजी आज घर पर हैं।",
       "translit": {
-        "de": "adsch mere tschatscha a rahe hain.",
-        "iast": "āj mere cācā ā rahe haiṃ."
+        "de": "pitadschi adsch ghar par hain.",
+        "iast": "pitājī āj ghar par haiṃ."
       },
-      "de": "Heute kommt mein Onkel."
+      "de": "Vater ist heute zu Hause."
     },
     "acceptedVariants": {
       "hi": [],
@@ -2164,12 +2164,12 @@
       "zeit"
     ],
     "example": {
-      "hi": "दादी हमेशा रसोई में हैं।",
+      "hi": "मौसी हमेशा खुश रहती हैं।",
       "translit": {
-        "de": "dadi hamescha rasoi men hain.",
-        "iast": "dādī hameśā rasoī meṃ haiṃ."
+        "de": "mausi hamescha khusch rahti hain.",
+        "iast": "mausī hameśā khuś rahtī haiṃ."
       },
-      "de": "Großmutter ist immer in der Küche."
+      "de": "Die Tante ist immer fröhlich."
     },
     "acceptedVariants": {
       "hi": [],
@@ -2251,12 +2251,12 @@
       "alltag"
     ],
     "example": {
-      "hi": "धीरे बोलिए।",
+      "hi": "दादा जी धीरे बोलते हैं।",
       "translit": {
-        "de": "dhire bolije.",
-        "iast": "dhīre boliye."
+        "de": "dada dschi dhire bolte hain.",
+        "iast": "dādā jī dhīre bolte haiṃ."
       },
-      "de": "Sprechen Sie bitte langsam."
+      "de": "Großvater spricht langsam."
     },
     "acceptedVariants": {
       "hi": [],
@@ -2296,12 +2296,12 @@
       "zuhause"
     ],
     "example": {
-      "hi": "ऊपर छत है और नीचे आँगन है।",
+      "hi": "बच्चे ऊपर छत पर हैं।",
       "translit": {
-        "de": "upar tschhat hai aur nitsche angan hai.",
-        "iast": "ūpar chat hai aur nīce āṅgan hai."
+        "de": "batschtsche upar tschhat par hain.",
+        "iast": "bacce ūpar chat par haiṃ."
       },
-      "de": "Oben ist das Dach, unten ist der Hof."
+      "de": "Die Kinder sind oben auf der Dachterrasse."
     },
     "acceptedVariants": {
       "hi": [],
@@ -2340,14 +2340,6 @@
       "ort",
       "zuhause"
     ],
-    "example": {
-      "hi": "ऊपर छत है और नीचे आँगन है।",
-      "translit": {
-        "de": "upar tschhat hai aur nitsche angan hai.",
-        "iast": "ūpar chat hai aur nīce āṅgan hai."
-      },
-      "de": "Oben ist das Dach, unten ist der Hof."
-    },
     "acceptedVariants": {
       "hi": [],
       "translitDe": [
@@ -3138,7 +3130,7 @@
     "pos": "noun",
     "gender": "f",
     "level": "A1",
-    "difficulty": 2,
+    "difficulty": 1,
     "tags": [
       "familie"
     ],
@@ -3189,12 +3181,12 @@
       "familie"
     ],
     "example": {
-      "hi": "नाना बगीचे में हैं।",
+      "hi": "नाना और नानी हमारे साथ रहते हैं।",
       "translit": {
-        "de": "nana bagitsche men hain.",
-        "iast": "nānā bagīce meṃ haiṃ."
+        "de": "nana aur nani hamare sath rahte hain.",
+        "iast": "nānā aur nānī hamāre sāth rahte haiṃ."
       },
-      "de": "Der Großvater (mütterlicherseits) ist im Garten."
+      "de": "Großvater und Großmutter (mütterlicherseits) wohnen bei uns."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3234,12 +3226,12 @@
       "familie"
     ],
     "example": {
-      "hi": "नानी रसोई में खाना बनाती हैं।",
+      "hi": "नाना और नानी हमारे साथ रहते हैं।",
       "translit": {
-        "de": "nani rasoi men khana banati hain.",
-        "iast": "nānī rasoī meṃ khānā banātī haiṃ."
+        "de": "nana aur nani hamare sath rahte hain.",
+        "iast": "nānā aur nānī hamāre sāth rahte haiṃ."
       },
-      "de": "Die Großmutter (mütterlicherseits) kocht in der Küche."
+      "de": "Großvater und Großmutter (mütterlicherseits) wohnen bei uns."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3280,12 +3272,12 @@
       "familie"
     ],
     "example": {
-      "hi": "मेरा बेटा कमरे में है।",
+      "hi": "मेरा बेटा बड़ा है।",
       "translit": {
-        "de": "mera beta kamre men hai.",
-        "iast": "merā beṭā kamre meṃ hai."
+        "de": "mera beta bara hai.",
+        "iast": "merā beṭā baṛā hai."
       },
-      "de": "Mein Sohn ist im Zimmer."
+      "de": "Mein Sohn ist groß."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3326,12 +3318,12 @@
       "familie"
     ],
     "example": {
-      "hi": "बेटी कमरे में पढ़ती है।",
+      "hi": "मेरी बेटी छोटी है।",
       "translit": {
-        "de": "beti kamre men parhti hai.",
-        "iast": "beṭī kamre meṃ paṛhtī hai."
+        "de": "meri beti tschhoti hai.",
+        "iast": "merī beṭī choṭī hai."
       },
-      "de": "Die Tochter lernt im Zimmer."
+      "de": "Meine Tochter ist klein."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3371,12 +3363,12 @@
       "familie"
     ],
     "example": {
-      "hi": "मेरे पति घर पर हैं।",
+      "hi": "मेरे पति टीवी पर खेल देखते हैं।",
       "translit": {
-        "de": "mere pati ghar par hain.",
-        "iast": "mere pati ghar par haiṃ."
+        "de": "mere pati tiwi par khel dekhte hain.",
+        "iast": "mere pati ṭīvī par khel dekhte haiṃ."
       },
-      "de": "Mein Mann ist zu Hause."
+      "de": "Mein Mann sieht im Fernsehen Sport."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3414,12 +3406,12 @@
       "familie"
     ],
     "example": {
-      "hi": "मेरी पत्नी रसोई में है।",
+      "hi": "मेरी पत्नी फ़ोन पर बात कर रही है।",
       "translit": {
-        "de": "meri patni rasoi men hai.",
-        "iast": "merī patnī rasoī meṃ hai."
+        "de": "meri patni fon par bat kar rahi hai.",
+        "iast": "merī patnī fon par bāt kar rahī hai."
       },
-      "de": "Meine Frau ist in der Küche."
+      "de": "Meine Frau telefoniert gerade."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3460,12 +3452,12 @@
       "core"
     ],
     "example": {
-      "hi": "बच्चा सो रहा है।",
+      "hi": "बच्चा कमरे में है।",
       "translit": {
-        "de": "batschtscha so raha hai.",
-        "iast": "baccā so rahā hai."
+        "de": "batschtscha kamre men hai.",
+        "iast": "baccā kamre meṃ hai."
       },
-      "de": "Das Kind schläft gerade."
+      "de": "Das Kind ist im Zimmer."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3551,12 +3543,12 @@
       "familie"
     ],
     "example": {
-      "hi": "चाची आँगन में बैठी हैं।",
+      "hi": "मेरी चाची बहुत अच्छा खाना बनाती हैं।",
       "translit": {
-        "de": "tschatschi angan men baithi hain.",
-        "iast": "cācī āṅgan meṃ baiṭhī haiṃ."
+        "de": "meri tschatschi bahut atschtschha khana banati hain.",
+        "iast": "merī cācī bahut acchā khānā banātī haiṃ."
       },
-      "de": "Die Tante sitzt im Hof."
+      "de": "Meine Tante kocht sehr gut."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3642,12 +3634,12 @@
       "familie"
     ],
     "example": {
-      "hi": "मेरी मौसी बहुत अच्छी हैं।",
+      "hi": "मौसी हमेशा खुश रहती हैं।",
       "translit": {
-        "de": "meri mausi bahut atschtschhi hain.",
-        "iast": "merī mausī bahut acchī haiṃ."
+        "de": "mausi hamescha khusch rahti hain.",
+        "iast": "mausī hameśā khuś rahtī haiṃ."
       },
-      "de": "Meine Tante ist sehr nett."
+      "de": "Die Tante ist immer fröhlich."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3688,12 +3680,12 @@
       "zuhause"
     ],
     "example": {
-      "hi": "घर में मेहमान हैं।",
+      "hi": "मेहमान आँगन में बैठे हैं।",
       "translit": {
-        "de": "ghar men mehman hain.",
-        "iast": "ghar meṃ mehmān haiṃ."
+        "de": "mehman angan men baithe hain.",
+        "iast": "mehmān āṅgan meṃ baiṭhe haiṃ."
       },
-      "de": "Im Haus sind Gäste."
+      "de": "Die Gäste sitzen im Hof."
     },
     "acceptedVariants": {
       "hi": [],
@@ -3733,12 +3725,12 @@
       "familie"
     ],
     "example": {
-      "hi": "लड़का आँगन में खेलता है।",
+      "hi": "यह लड़का कौन है?",
       "translit": {
-        "de": "larka angan men khelta hai.",
-        "iast": "laṛkā āṅgan meṃ kheltā hai."
+        "de": "jah larka kaun hai?",
+        "iast": "yah laṛkā kaun hai?"
       },
-      "de": "Der Junge spielt im Hof."
+      "de": "Wer ist dieser Junge?"
     },
     "acceptedVariants": {
       "hi": [],
@@ -3778,12 +3770,12 @@
       "familie"
     ],
     "example": {
-      "hi": "लड़की कमरे में पढ़ती है।",
+      "hi": "और यह लड़की?",
       "translit": {
-        "de": "larki kamre men parhti hai.",
-        "iast": "laṛkī kamre meṃ paṛhtī hai."
+        "de": "aur jah larki?",
+        "iast": "aur yah laṛkī?"
       },
-      "de": "Das Mädchen lernt im Zimmer."
+      "de": "Und dieses Mädchen?"
     },
     "acceptedVariants": {
       "hi": [],
@@ -4005,12 +3997,12 @@
       "familie"
     ],
     "example": {
-      "hi": "राहुल मेरा भाई है।",
+      "hi": "राहुल कहाँ है?",
       "translit": {
-        "de": "rahul mera bhai hai.",
-        "iast": "rāhul merā bhāī hai."
+        "de": "rahul kahan hai?",
+        "iast": "rāhul kahāṃ hai?"
       },
-      "de": "Rahul ist mein Bruder."
+      "de": "Wo ist Rahul?"
     },
     "acceptedVariants": {
       "hi": [],
@@ -4327,12 +4319,12 @@
       "zuhause"
     ],
     "example": {
-      "hi": "ऊपर छत है और नीचे आँगन है।",
+      "hi": "छत पर कपड़े हैं।",
       "translit": {
-        "de": "upar tschhat hai aur nitsche angan hai.",
-        "iast": "ūpar chat hai aur nīce āṅgan hai."
+        "de": "tschhat par kapre hain.",
+        "iast": "chat par kapṛe haiṃ."
       },
-      "de": "Oben ist das Dach, unten ist der Hof."
+      "de": "Auf der Dachterrasse ist Wäsche."
     },
     "acceptedVariants": {
       "hi": [],
@@ -4691,12 +4683,12 @@
       "gegenstand"
     ],
     "example": {
-      "hi": "कमरे में पंखा है।",
+      "hi": "पंखा बंद कीजिए।",
       "translit": {
-        "de": "kamre men pankha hai.",
-        "iast": "kamre meṃ paṅkhā hai."
+        "de": "pankha band kidschije.",
+        "iast": "paṅkhā band kījiye."
       },
-      "de": "Im Zimmer ist ein Ventilator."
+      "de": "Machen Sie bitte den Ventilator aus."
     },
     "acceptedVariants": {
       "hi": [],
@@ -4738,12 +4730,12 @@
       "gegenstand"
     ],
     "example": {
-      "hi": "कपड़े अलमारी में हैं।",
+      "hi": "अलमारी में कपड़े हैं।",
       "translit": {
-        "de": "kapre almari men hain.",
-        "iast": "kapṛe almārī meṃ haiṃ."
+        "de": "almari men kapre hain.",
+        "iast": "almārī meṃ kapṛe haiṃ."
       },
-      "de": "Die Kleider sind im Schrank."
+      "de": "Im Schrank sind Kleider."
     },
     "acceptedVariants": {
       "hi": [],
@@ -4880,12 +4872,12 @@
       "gegenstand"
     ],
     "example": {
-      "hi": "माँ कपड़े धो रही हैं।",
+      "hi": "अलमारी में कपड़े हैं।",
       "translit": {
-        "de": "man kapre dho rahi hain.",
-        "iast": "māṃ kapṛe dho rahī haiṃ."
+        "de": "almari men kapre hain.",
+        "iast": "almārī meṃ kapṛe haiṃ."
       },
-      "de": "Mutter wäscht gerade die Kleider."
+      "de": "Im Schrank sind Kleider."
     },
     "acceptedVariants": {
       "hi": [],
@@ -4928,12 +4920,12 @@
       "gegenstand"
     ],
     "example": {
-      "hi": "रसोई में बहुत बर्तन हैं।",
+      "hi": "माँ बर्तन धो रही हैं।",
       "translit": {
-        "de": "rasoi men bahut bartan hain.",
-        "iast": "rasoī meṃ bahut bartan haiṃ."
+        "de": "man bartan dho rahi hain.",
+        "iast": "māṃ bartan dho rahī haiṃ."
       },
-      "de": "In der Küche ist viel Geschirr."
+      "de": "Mutter spült gerade das Geschirr."
     },
     "acceptedVariants": {
       "hi": [],
@@ -5067,12 +5059,12 @@
       "gegenstand"
     ],
     "example": {
-      "hi": "भाई टीवी देखता है।",
+      "hi": "बहन टीवी देखती है।",
       "translit": {
-        "de": "bhai tiwi dekhta hai.",
-        "iast": "bhāī ṭīvī dekhtā hai."
+        "de": "bahan tiwi dekhti hai.",
+        "iast": "bahan ṭīvī dekhtī hai."
       },
-      "de": "Der Bruder sieht fern."
+      "de": "Die Schwester sieht fern."
     },
     "acceptedVariants": {
       "hi": [],
@@ -5390,12 +5382,12 @@
       "essen-trinken"
     ],
     "example": {
-      "hi": "माँ बच्चे को दूध देती हैं।",
+      "hi": "रसोई में दूध है।",
       "translit": {
-        "de": "man batschtsche ko dudh deti hain.",
-        "iast": "māṃ bacce ko dūdh detī haiṃ."
+        "de": "rasoi men dudh hai.",
+        "iast": "rasoī meṃ dūdh hai."
       },
-      "de": "Mutter gibt dem Kind Milch."
+      "de": "In der Küche ist Milch."
     },
     "acceptedVariants": {
       "hi": [],
@@ -5531,12 +5523,12 @@
       "essen-trinken"
     ],
     "example": {
-      "hi": "मैं रोटी खाता हूँ।",
+      "hi": "मैं रोटी और दाल खाता हूँ।",
       "translit": {
-        "de": "main roti khata hun.",
-        "iast": "maiṃ roṭī khātā hūṃ."
+        "de": "main roti aur dal khata hun.",
+        "iast": "maiṃ roṭī aur dāl khātā hūṃ."
       },
-      "de": "Ich esse Fladenbrot."
+      "de": "Ich esse Fladenbrot und Linsen."
     },
     "acceptedVariants": {
       "hi": [],
@@ -5622,12 +5614,12 @@
       "essen-trinken"
     ],
     "example": {
-      "hi": "दाल गर्म है।",
+      "hi": "मैं रोटी और दाल खाता हूँ।",
       "translit": {
-        "de": "dal garm hai.",
-        "iast": "dāl garm hai."
+        "de": "main roti aur dal khata hun.",
+        "iast": "maiṃ roṭī aur dāl khātā hūṃ."
       },
-      "de": "Die Linsen sind heiß."
+      "de": "Ich esse Fladenbrot und Linsen."
     },
     "acceptedVariants": {
       "hi": [],
@@ -5756,12 +5748,12 @@
       "essen-trinken"
     ],
     "example": {
-      "hi": "हम सुबह नाश्ता करते हैं।",
+      "hi": "नाश्ते में हम रोटी खाते हैं और दूध पीते हैं।",
       "translit": {
-        "de": "ham subah naschta karte hain.",
-        "iast": "ham subah nāśtā karte haiṃ."
+        "de": "naschte men ham roti khate hain aur dudh pite hain.",
+        "iast": "nāśte meṃ ham roṭī khāte haiṃ aur dūdh pīte haiṃ."
       },
-      "de": "Wir frühstücken morgens."
+      "de": "Zum Frühstück essen wir Fladenbrot und trinken Milch."
     },
     "acceptedVariants": {
       "hi": [],
@@ -5981,12 +5973,12 @@
       "core"
     ],
     "example": {
-      "hi": "रात को हम सब साथ खाना खाते हैं।",
+      "hi": "आज रात हम घर पर हैं।",
       "translit": {
-        "de": "rat ko ham sab sath khana khate hain.",
-        "iast": "rāt ko ham sab sāth khānā khāte haiṃ."
+        "de": "adsch rat ham ghar par hain.",
+        "iast": "āj rāt ham ghar par haiṃ."
       },
-      "de": "Abends essen wir alle zusammen."
+      "de": "Heute Abend sind wir zu Hause."
     },
     "acceptedVariants": {
       "hi": [],
@@ -6165,12 +6157,12 @@
       "alltag"
     ],
     "example": {
-      "hi": "बच्चे खेल खेलते हैं।",
+      "hi": "मेरे पति टीवी पर खेल देखते हैं।",
       "translit": {
-        "de": "batschtsche khel khelte hain.",
-        "iast": "bacce khel khelte haiṃ."
+        "de": "mere pati tiwi par khel dekhte hain.",
+        "iast": "mere pati ṭīvī par khel dekhte haiṃ."
       },
-      "de": "Die Kinder spielen ein Spiel."
+      "de": "Mein Mann sieht im Fernsehen Sport."
     },
     "acceptedVariants": {
       "hi": [],
@@ -6256,12 +6248,12 @@
       "core"
     ],
     "example": {
-      "hi": "मेरा एक छोटा भाई है।",
+      "hi": "मेरा घर छोटा है।",
       "translit": {
-        "de": "mera ek tschhota bhai hai.",
-        "iast": "merā ek choṭā bhāī hai."
+        "de": "mera ghar tschhota hai.",
+        "iast": "merā ghar choṭā hai."
       },
-      "de": "Ich habe einen jüngeren Bruder."
+      "de": "Mein Haus ist klein."
     },
     "acceptedVariants": {
       "hi": [],
@@ -6346,12 +6338,12 @@
       "adjektiv"
     ],
     "example": {
-      "hi": "यह नया घर है।",
+      "hi": "यह नई किताब है।",
       "translit": {
-        "de": "jah naja ghar hai.",
-        "iast": "yah nayā ghar hai."
+        "de": "jah nai kitab hai.",
+        "iast": "yah naī kitāb hai."
       },
-      "de": "Das ist ein neues Haus."
+      "de": "Das ist ein neues Buch."
     },
     "acceptedVariants": {
       "hi": [],
@@ -6390,12 +6382,12 @@
       "adjektiv"
     ],
     "example": {
-      "hi": "यह पुराना घर है।",
+      "hi": "दीवार पर एक पुरानी घड़ी है।",
       "translit": {
-        "de": "jah purana ghar hai.",
-        "iast": "yah purānā ghar hai."
+        "de": "diwar par ek purani ghari hai.",
+        "iast": "dīvār par ek purānī ghaṛī hai."
       },
-      "de": "Das ist ein altes Haus."
+      "de": "An der Wand hängt eine alte Uhr."
     },
     "acceptedVariants": {
       "hi": [],
@@ -6569,12 +6561,12 @@
       "adjektiv"
     ],
     "example": {
-      "hi": "बच्चे बहुत खुश हैं।",
+      "hi": "मौसी हमेशा खुश रहती हैं।",
       "translit": {
-        "de": "batschtsche bahut khusch hain.",
-        "iast": "bacce bahut khuś haiṃ."
+        "de": "mausi hamescha khusch rahti hain.",
+        "iast": "mausī hameśā khuś rahtī haiṃ."
       },
-      "de": "Die Kinder sind sehr froh."
+      "de": "Die Tante ist immer fröhlich."
     },
     "acceptedVariants": {
       "hi": [],
@@ -6606,7 +6598,7 @@
     "pos": "adj",
     "gender": null,
     "level": "A1",
-    "difficulty": 2,
+    "difficulty": 1,
     "tags": [
       "adjektiv"
     ],
@@ -6738,7 +6730,7 @@
     "pos": "adj",
     "gender": null,
     "level": "A1",
-    "difficulty": 2,
+    "difficulty": 1,
     "tags": [
       "adjektiv",
       "zuhause"
@@ -6838,12 +6830,12 @@
       "core"
     ],
     "example": {
-      "hi": "आप क्या कर रहे हैं?",
+      "hi": "पंखा बंद कीजिए।",
       "translit": {
-        "de": "ap kja kar rahe hain?",
-        "iast": "āp kyā kar rahe haiṃ?"
+        "de": "pankha band kidschije.",
+        "iast": "paṅkhā band kījiye."
       },
-      "de": "Was machen Sie gerade?"
+      "de": "Machen Sie bitte den Ventilator aus."
     },
     "acceptedVariants": {
       "hi": [],
@@ -7025,12 +7017,12 @@
       "core"
     ],
     "example": {
-      "hi": "पिताजी सुबह चाय पीते हैं।",
+      "hi": "बच्चा दूध पीता है।",
       "translit": {
-        "de": "pitadschi subah tschaj pite hain.",
-        "iast": "pitājī subah cāy pīte haiṃ."
+        "de": "batschtscha dudh pita hai.",
+        "iast": "baccā dūdh pītā hai."
       },
-      "de": "Vater trinkt morgens Tee."
+      "de": "Das Kind trinkt Milch."
     },
     "acceptedVariants": {
       "hi": [],
@@ -7214,12 +7206,12 @@
       "core"
     ],
     "example": {
-      "hi": "भाई टीवी देखता है।",
+      "hi": "बहन टीवी देखती है।",
       "translit": {
-        "de": "bhai tiwi dekhta hai.",
-        "iast": "bhāī ṭīvī dekhtā hai."
+        "de": "bahan tiwi dekhti hai.",
+        "iast": "bahan ṭīvī dekhtī hai."
       },
-      "de": "Der Bruder sieht fern."
+      "de": "Die Schwester sieht fern."
     },
     "acceptedVariants": {
       "hi": [],
@@ -7259,12 +7251,12 @@
       "verb"
     ],
     "example": {
-      "hi": "मेरी बहन धीरे बोलती है।",
+      "hi": "दादा जी धीरे बोलते हैं।",
       "translit": {
-        "de": "meri bahan dhire bolti hai.",
-        "iast": "merī bahan dhīre boltī hai."
+        "de": "dada dschi dhire bolte hain.",
+        "iast": "dādā jī dhīre bolte haiṃ."
       },
-      "de": "Meine Schwester spricht leise (langsam)."
+      "de": "Großvater spricht langsam."
     },
     "acceptedVariants": {
       "hi": [],

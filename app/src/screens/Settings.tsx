@@ -108,7 +108,7 @@ export function Settings() {
           <Seg cls="three" label="Umschrift anzeigen" value={s.helpTranslit} onChange={(v) => set({ helpTranslit: v })} options={HELP} />
           <span class="set-label">Übersetzung</span>
           <Seg cls="three" label="Übersetzung anzeigen" value={s.helpTranslation} onChange={(v) => set({ helpTranslation: v })} options={HELP} />
-          <small class="muted">Standard ist „Nach Antwort“: Umschrift und Übersetzung bleiben verborgen, bis du geantwortet oder sie eingeblendet hast. In der Übung gilt das Umschalten nur für den aktuellen Text; der nächste startet wieder mit dieser Einstellung. Bei Vokabeln betrifft das vor allem die Umschrift (Hindi → Deutsch · Devanagari). Die Übersetzungseinstellung blendet dort nicht die Aufgabe selbst aus.</small>
+          <small class="muted">Standard ist „Nach Antwort“: Umschrift und Übersetzung bleiben verborgen, bis du geantwortet oder sie eingeblendet hast. In der Übung gilt das Umschalten nur für den aktuellen Text; der nächste startet wieder mit dieser Einstellung. Bei Vokabeln betrifft das vor allem die Umschrift (Hindi → Deutsch · Devanagari). Die Übersetzungseinstellung blendet dort nicht die Aufgabe selbst aus. Im Abschlusstest sind Umschrift und Übersetzung immer aus.</small>
         </section>
 
         <section class="grp">
@@ -129,13 +129,14 @@ export function Settings() {
         </section>
 
         <section class="grp">
-          <h3>Tagesziel</h3>
+          <h3>Tagesziel &amp; Lektionen</h3>
           <Stepper label="Tagesziel" value={s.dailyGoalMin} min={5} max={30} step={5} unit="Min pro Tag" onChange={(v) => set({ dailyGoalMin: v })} />
-          <span class="set-label">Neue Inhalte pro Tag</span>
-          <Stepper label="Neue Inhalte pro Tag" value={s.newPerDay} min={0} max={30} unit="neue" onChange={(v) => set({ newPerDay: v })} />
-          <small class="muted">Gemeinsam für Lesetexte (bis zu ⅔) und Vokabel-Wörter. Per Wort-Tipp übernommene Wörter kommen zusätzlich.</small>
-          <span class="set-label">Neue Zeichen pro Tag</span>
-          <Stepper label="Neue Zeichen pro Tag" value={s.newCharsPerDay} min={0} max={10} unit="neue" onChange={(v) => set({ newCharsPerDay: v })} />
+          <label class={`opt check ${s.unlockAll ? 'on' : ''}`}>
+            <input type="checkbox" checked={s.unlockAll} onChange={() => set({ unlockAll: !s.unlockAll })} />
+            <span class="box" aria-hidden="true" />
+            <span>Alle Stufen freischalten</span>
+          </label>
+          <small class="muted">Standard: Die nächste Lektion wird erst nach bestandenem Abschlusstest frei (die erste ist immer frei). Mit diesem Schalter sind alle Lektionen offen; die Tests bleiben trotzdem möglich.</small>
         </section>
 
         <section class="grp">
@@ -213,11 +214,12 @@ export function Settings() {
             <h3>Sicherung importieren?</h3>
             <small>Exportiert am {new Date(sum.exportedAt).toLocaleString('de-DE')}</small>
             <ul class="summary">
-              <li>{sum.cards} Karten, davon {sum.reviewed} geübt und {sum.known} „kann ich schon“</li>
-              <li>{sum.reviews} Bewertungen im Verlauf</li>
+              <li>{sum.progress} Aufgaben im Lernstand, davon {sum.sitting} „sitzt“</li>
+              <li>{sum.lessonsPassed} bestandene Lektionen</li>
+              <li>{sum.reviews} Antworten im Verlauf</li>
               <li>{sum.userVocab} eigene Vokabeln</li>
             </ul>
-            <small class="muted">Ersetzen: übernimmt alles aus der Datei. Zusammenführen: je Karte gewinnt die zuletzt geübte; deine Einstellungen bleiben.</small>
+            <small class="muted">Ersetzen: übernimmt alles aus der Datei. Zusammenführen: je Aufgabe gewinnt der neuere Stand; deine Einstellungen bleiben.</small>
             <button type="button" class="btn primary" onClick={() => doImport('merge')}>Zusammenführen</button>
             <button type="button" class="btn ghost" onClick={() => doImport('replace')}>Ersetzen</button>
             <button type="button" class="link" onClick={() => setPending(null)}>Abbrechen</button>

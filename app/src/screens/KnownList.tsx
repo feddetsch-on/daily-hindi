@@ -1,24 +1,26 @@
 import { useMemo, useState } from 'preact/hooks';
-import { VOCAB_FACETS } from '../lib/settings';
+import { markKnown } from '../lesson/engine';
+import { enabledVocabFacets } from '../lesson/lessons';
+import type { Progress } from '../lesson/types';
 import { translitFor } from '../lib/text';
-import { knownCard, type Card } from '../srs/srs';
 import { useApp } from '../state';
 import { AppBar, Hi } from '../ui/common';
 import { cardId, introductionOrder, learnableVocab, VOCAB_MODULE } from '../vocab/vocab';
 
 type Status = 'known' | 'learning' | 'open';
 
-/** Liste „kann ich schon“ (Kap. 2.2 / US-VOK-03): abgehakte Wörter → Review in 14 Tagen. */
+/** Liste „kann ich schon“ (US-VOK-03): abgehakte Wörter sitzen sofort und zählen für die Lektion. */
 export function KnownList() {
-  const { content, cards, settings, putCards, deleteCards } = useApp();
+  const { content, progress, settings, records, vocabLessonOf, putProgress, deleteProgress } = useApp();
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
   const words = useMemo(() => (content ? introductionOrder(learnableVocab(content.vocab)) : []), [content]);
+  const facets = enabledVocabFacets(settings);
 
   const status = (id: string): Status => {
-    const mine = VOCAB_FACETS.map((f) => cards.get(cardId(id, f))).filter(Boolean) as Card[];
+    const mine = facets.map((f) => progress.get(cardId(id, f))).filter(Boolean) as Progress[];
     if (mine.some((c) => c.knownMarkedAt)) return 'known';
-    if (mine.length) return 'learning';
+    if (mine.some((c) => c.reps > 0)) return 'learning';
     return 'open';
   };
 
@@ -28,17 +30,15 @@ export function KnownList() {
     const st = status(id);
     const now = Date.now();
     if (st === 'open') {
-      await putCards(VOCAB_FACETS.map((f) => knownCard(id, f, VOCAB_MODULE, now)));
+      const lesson = vocabLessonOf(id);
+      const passed = !!lesson && !!records.get(lesson.id)?.passedAt;
+      await putProgress(facets.map((f) => markKnown(progress.get(cardId(id, f)), id, f, VOCAB_MODULE, now, passed)));
     } else if (st === 'known') {
-      // Nur Karten entfernen, die seit dem Abhaken noch nicht geübt wurden
-      const ids = VOCAB_FACETS.map((f) => cards.get(cardId(id, f)))
-        .filter((c): c is Card => !!c && !!c.knownMarkedAt && c.reps === 0)
-        .map((c) => c.id);
-      await deleteCards(ids);
-      const rest = VOCAB_FACETS.map((f) => cards.get(cardId(id, f))).filter(
-        (c): c is Card => !!c && !!c.knownMarkedAt && c.reps > 0,
-      );
-      if (rest.length) await putCards(rest.map((c) => ({ ...c, knownMarkedAt: null })));
+      // Nur Aufgaben zurücknehmen, die seit dem Abhaken noch nicht geübt wurden
+      const mine = facets.map((f) => progress.get(cardId(id, f))).filter((c): c is Progress => !!c && !!c.knownMarkedAt);
+      await deleteProgress(mine.filter((c) => c.reps === 0).map((c) => c.id));
+      const rest = mine.filter((c) => c.reps > 0);
+      if (rest.length) await putProgress(rest.map((c) => ({ ...c, knownMarkedAt: null })));
     }
     setBusy(false);
   }
@@ -59,8 +59,8 @@ export function KnownList() {
       <AppBar title="Kann ich schon" sub={`${knownCount} von ${words.length} abgehakt`} back="#/vokabeln" />
       <div class="scr-body">
         <small class="muted">
-          Hake Wörter ab, die du schon sicher kannst. Sie kommen nicht als neue Wörter, sondern erst in 14 Tagen zur
-          Auffrischung. Neue Wörter aus Inhalts-Updates erscheinen hier automatisch.
+          Hake Wörter ab, die du schon sicher kannst. Sie gelten in der Lektion sofort als „sitzt“ und kommen dort nicht mehr vor. Den
+          Abschlusstest der Lektion legst du trotzdem ab.
         </small>
         <input
           class="field"

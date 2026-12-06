@@ -75,6 +75,8 @@ export const characterSchema = z.strictObject({
     )
     .min(1),
   confusableWith: z.array(nonEmpty).optional(),
+  // optional, additiv (Spec 6.4, Änderung 2026-12-06): kurzer deutscher Aussprachehinweis
+  pronunciationDe: z.string().min(1).max(200).optional(),
 });
 
 const variants = z.array(nonEmpty);

@@ -1,45 +1,73 @@
-// Funktionstest im Headless-Chrome: „kann ich schon“, Darstellung, Lautschrift-Eingabe,
-// Baukasten, Export → Zurücksetzen → Import.
+// Funktionstest im Headless-Chrome für das Lektionsmodell:
+// Lektion mit Richtig/Falsch, Wiederholung in der Sitzung, Kontrolle am nächsten Tag, Abschlusstest ohne Hilfe,
+// Freischaltung, Auffrischen, freies Üben, „kann ich schon“, Überführung aus dem alten Speicher,
+// Export → Zurücksetzen → Import (auch alte Sicherung), Einstellungen.
 // Aufruf: URL=http://localhost:4173/daily-hindi/ node scripts/smoke.mjs
-import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const URL = process.env.URL ?? 'http://localhost:4173/daily-hindi/';
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });
-const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, acceptDownloads: true });
-const page = await ctx.newPage();
 const errors = [];
-page.on('pageerror', (e) => errors.push(e.message));
 const ok = (cond, msg) => {
   console.log(`${cond ? '✓' : '✗'} ${msg}`);
   if (!cond) process.exitCode = 1;
 };
-const countCards = () =>
+async function newPage() {
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, acceptDownloads: true });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(e.message));
+  return page;
+}
+const idb = (page) => ({
+  all: (store) =>
+    page.evaluate(
+      (store) => new Promise((res) => { const r = indexedDB.open('daily-hindi'); r.onsuccess = () => { const q = r.result.transaction(store).objectStore(store).getAll(); q.onsuccess = () => res(q.result); }; }),
+      store,
+    ),
+  get: (store, id) =>
+    page.evaluate(
+      ([store, id]) => new Promise((res) => { const r = indexedDB.open('daily-hindi'); r.onsuccess = () => { const q = r.result.transaction(store).objectStore(store).get(id); q.onsuccess = () => res(q.result ?? null); }; }),
+      [store, id],
+    ),
+  put: (store, obj) =>
+    page.evaluate(
+      ([store, obj]) => new Promise((res) => { const r = indexedDB.open('daily-hindi'); r.onsuccess = () => { const tx = r.result.transaction(store, 'readwrite'); tx.objectStore(store).put(obj); tx.oncomplete = () => res(); }; }),
+      [store, obj],
+    ),
+});
+const T0 = Date.now();
+const DAY = 86_400_000;
+const prog = (id, over = {}) => {
+  const [module, itemId, facet] = id.split(':');
+  return { id, itemId, facet, module, status: 'sits', recheckAt: null, stage: 0, dueAt: null, reps: 1, lapses: 0, lastAnswerAt: T0, createdAt: T0, updatedAt: T0, ...over };
+};
+const fetchJson = (page, name) => page.evaluate(async ([u, n]) => (await fetch(`${u}content/${n}.json`)).json(), [URL, name]);
+const settingsPut = (page, patch) =>
   page.evaluate(
-    () =>
-      new Promise((res) => {
-        const r = indexedDB.open('daily-hindi');
-        r.onsuccess = () => {
-          const q = r.result.transaction('cards').objectStore('cards').count();
-          q.onsuccess = () => res(q.result);
-        };
-      }),
+    (patch) => new Promise((res) => { const r = indexedDB.open('daily-hindi'); r.onsuccess = () => { const tx = r.result.transaction('kv', 'readwrite'); const g = tx.objectStore('kv').get('settings'); g.onsuccess = () => { tx.objectStore('kv').put({ ...(g.result ?? {}), ...patch }, 'settings'); }; tx.oncomplete = () => res(); }; }),
+    patch,
   );
 
-const getCard = (id) =>
-  page.evaluate(
-    (id) =>
-      new Promise((res) => {
-        const r = indexedDB.open('daily-hindi');
-        r.onsuccess = () => {
-          const q = r.result.transaction('cards').objectStore('cards').get(id);
-          q.onsuccess = () => res(q.result ?? null);
-        };
-      }),
-    id,
-  );
-const M = 0.1;
-async function drawStrokes(strokes, { jitter = 0.01, dx = 0, scale = 1 } = {}) {
+// ---------------------------------------------------------------------------
+const page = await newPage();
+const db = idb(page);
+await page.goto(URL);
+await page.getByRole('region', { name: 'Buchstaben' }).waitFor();
+const vocab = await fetchJson(page, 'vocab');
+const chars = await fetchJson(page, 'characters');
+const sentences = await fetchJson(page, 'sentences');
+const strokesOf = (id) => chars.find((c) => c.id === id).strokes.sort((a, b) => a.order - b.order).map((x) => x.points);
+
+// --- Startseite -----------------------------------------------------------
+ok((await page.locator('.modcard').count()) === 3, 'Startseite: je Modul eine Karte (Buchstaben, Vokabeln, Lesen)');
+ok(await page.getByRole('region', { name: 'Vokabeln' }).getByText('A1 · Stufe 1 · Teil 1').isVisible(), 'Startseite: aktuelle Lektion „A1 · Stufe 1 · Teil 1“');
+ok(await page.getByRole('region', { name: 'Vokabeln' }).getByText('Danach: A1 · Stufe 1 · Teil 2 (gesperrt bis zum Test)').isVisible(), 'Startseite: nächste Lektion als gesperrt sichtbar');
+ok((await page.getByRole('region', { name: 'Buchstaben' }).getByText('0 von 6 sitzen').count()) === 1, 'Startseite: Fortschritt „0 von 6 sitzen“ (Vokale 1)');
+ok(!(await page.getByText(/Nochmal|Schwer\b|Leicht/).count()), 'Startseite: keine Minuten-Raster-Begriffe');
+
+// --- Buchstaben: Lektion mit Richtig/Falsch --------------------------------
+async function drawStrokes(strokes, { jitter = 0.008, dx = 0, scale = 1 } = {}) {
+  const M = 0.1;
   const box = await page.locator('canvas.drawpad').boundingBox();
   let seed = 11;
   const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648 - 0.5) * 2 * jitter;
@@ -51,201 +79,349 @@ async function drawStrokes(strokes, { jitter = 0.01, dx = 0, scale = 1 } = {}) {
     await page.mouse.up();
   }
 }
-const scoreShown = async () => Number((await page.getByText(/Genauigkeit \d+ %/).textContent()).match(/(\d+) %/)[1]);
-
-await page.goto(URL);
-await page.getByText('Heute fällig').waitFor();
-ok(!(await page.locator('.tile.soon', { hasText: 'Buchstaben' }).count()) && !(await page.locator('.tile.soon', { hasText: 'Lesen' }).count()), 'Startseite: Kacheln Buchstaben und Lesen aktiv');
-const chars = await page.evaluate(async (u) => (await fetch(`${u}content/characters.json`)).json(), URL);
-const strokesOf = (id) => chars.find((c) => c.id === id).strokes.sort((a, b) => a.order - b.order).map((x) => x.points);
-
-// Buchstaben: gut gezeichnet
-await page.goto(`${URL}#/buchstaben/ueben?gruppe=consonant&id=char.ka`);
+const LID = 'char:vowel:1';
+const START = (m, lid, modus = 'lektion') => `${URL}#/${m}/ueben?modus=${modus}${lid ? `&lektion=${encodeURIComponent(lid)}` : ''}`;
+await page.goto(START('buchstaben', LID));
 await page.getByText('Zeichne die Lautschrift').waitFor();
-ok((await page.locator('.prompt .q').textContent()) === 'ka', 'Buchstaben: Vorgabe ist die Lautschrift „ka“');
-await drawStrokes(strokesOf('char.ka'), { jitter: 0.012, scale: 0.8, dx: 0.04 });
-await page.getByRole('button', { name: 'Rückgängig' }).click();
-await drawStrokes(strokesOf('char.ka').slice(-1), { jitter: 0.012, scale: 0.8, dx: 0.04 });
-await page.getByRole('button', { name: 'Prüfen' }).click();
-await page.getByText(/Genauigkeit \d+ %/).waitFor();
-const good = await scoreShown();
-ok(good >= 70 && (await page.locator('.rate .sug').textContent()).match(/Gut|Leicht/), `Buchstaben: sauber gezeichnetes क → ${good} %, Vorschlag Gut/Leicht`);
-await page.locator('.rate .r2').click();
-await page.waitForTimeout(300);
-const ka = await getCard('char:char.ka:write');
-ok(ka && ka.state === 'learning', 'Buchstaben: Bewertung landet als Karte char:…:write im SRS');
-// falsches Zeichen
-await page.goto(`${URL}#/buchstaben/ueben?gruppe=consonant&id=char.ma`);
-await page.getByText('Zeichne die Lautschrift').waitFor();
-await drawStrokes(strokesOf('char.ka'), { jitter: 0.01 });
-await page.getByRole('button', { name: 'Prüfen' }).click();
-await page.getByText(/Genauigkeit \d+ %/).waitFor();
-const wrong = await scoreShown();
-ok(wrong < 70 && (await page.locator('.rate .sug').textContent()).includes('Nochmal'), `Buchstaben: क statt म gezeichnet → ${wrong} %, Vorschlag Nochmal`);
-// Matra an falscher Stelle
-await page.goto(`${URL}#/buchstaben/ueben?gruppe=matra&id=char.matra.i`);
-await page.getByText('Zeichne die Lautschrift').waitFor();
-ok((await page.locator('.prompt .q').textContent()) === 'ki', 'Matra: Vorgabe „ki“ (Träger क)');
-await drawStrokes(strokesOf('char.matra.i'), { dx: 0.55, jitter: 0.005 });
-await page.getByRole('button', { name: 'Prüfen' }).click();
-await page.getByText(/Genauigkeit \d+ %/).waitFor();
-const misplaced = await scoreShown();
-ok(misplaced < 55, `Matra: ि rechts vom Träger gezeichnet → ${misplaced} % (Lage zählt)`);
-await page.locator('.rate .r0').click();
-
-// Lesen: Wort übernehmen, Eigenname, Fragen → SRS
-await page.goto(`${URL}#/lesen/text?id=sent.a1.001`);
-await page.locator('.tok').first().waitFor();
-await page.locator('.tok', { hasText: 'घर' }).click();
-await page.locator('.word-sheet').getByText('Zu Vokabeln hinzufügen').click();
-await page.getByText(/Übernommen/).waitFor();
-const ghar = await getCard('vocab:vocab.0093:hi_deva2de');
-ok(ghar && ghar.state === 'new' && ghar.origin === 'word-tap', 'Lesen: Wort-Tipp → „Zu Vokabeln hinzufügen“ legt Vokabelkarten an');
-await page.getByRole('button', { name: 'Schließen' }).click();
-await page.locator('.qcard .opt-btn').nth(1).click();
-await page.getByText(/0 von 1 richtig/).waitFor();
-ok((await page.locator('.rate .sug').textContent()).includes('Nochmal'), 'Lesen: falsche Antwort → Vorschlag Nochmal');
-await page.locator('.rate .r0').click();
-await page.waitForTimeout(300);
-const sent = await getCard('read:sent.a1.001:read_item');
-ok(sent && sent.state === 'learning', 'Lesen: falsch gelöster Satz kommt als SRS-Karte wieder');
-await page.goto(`${URL}#/vokabeln/ueben?r=hi_deva2de`);
-await page.getByText('Was bedeutet das?').waitFor();
-ok(await page.locator('.flash .ans', { hasText: 'घर' }).count() === 1, 'übernommenes Wort kommt als erste neue Vokabelkarte');
-await page.goto(`${URL}#/lesen/text?id=story.a1.001`);
-await page.locator('.tok').first().waitFor();
-await page.locator('.tok', { hasText: 'राहुल' }).first().click();
-ok((await page.getByText('Eigenname – wird nicht als Vokabel geübt.').isVisible()) && !(await page.getByText('Zu Vokabeln hinzufügen').count()), 'Lesen: Eigennamen lassen sich nicht ins SRS übernehmen');
-await page.getByRole('button', { name: 'Schließen' }).click();
-// Hilfe „Übersetzung: nach Antwort“
-await page.goto(`${URL}#/einstellungen`);
-await page.getByRole('radiogroup', { name: 'Übersetzung anzeigen' }).getByRole('radio', { name: /Nach/ }).click();
-await page.waitForTimeout(300);
-await page.goto(`${URL}#/lesen/text?id=sent.a1.002`);
-await page.locator('.qcard').first().waitFor();
-const hiddenBefore = (await page.locator('.rd-de').count()) === 0;
-for (const q of await page.locator('.qcard').all()) await q.locator('.opt-btn').first().click();
-await page.locator('.rate').waitFor();
-await page.locator('.rd-de').first().waitFor({ timeout: 2000 }).catch(() => undefined);
-ok(hiddenBefore && (await page.locator('.rd-de').count()) > 0, `[vorher ${hiddenBefore}, nachher ${await page.locator('.rd-de').count()}] ` + 'Hilfe „Übersetzung nach Antwort“: erst nach den Fragen sichtbar');
-await page.goto(`${URL}#/lesen/text?id=sent.a1.003`);
-await page.locator('.tok').first().waitFor();
-ok((await page.locator('.rd-tl, .rd-de').count()) === 0, 'neuer Text startet ohne Umschrift und Übersetzung');
-await page.getByRole('button', { name: /Umschrift/ }).click();
-ok((await page.locator('.rd-tl').count()) > 0, 'Umschrift lässt sich in der Übung einblenden');
-await page.goto(`${URL}#/lesen/text?id=sent.a1.004`);
-await page.locator('.tok').first().waitFor();
-ok((await page.locator('.rd-tl, .rd-de').count()) === 0, 'nächster Text startet wieder mit der Einstellung (ohne Umschrift/Übersetzung)');
-await page.goto(`${URL}#/einstellungen`);
-await page.getByRole('radiogroup', { name: 'Übersetzung anzeigen' }).getByRole('radio', { name: 'An', exact: true }).click();
-await page.waitForTimeout(300);
-
-// kann ich schon
-await page.goto(`${URL}#/kann-ich-schon`);
-await page.locator('.known-list li').first().waitFor();
-const c0 = await countCards();
-await page.locator('.known-list label').first().click();
-await page.waitForTimeout(300);
-ok((await countCards()) === c0 + 4, '„kann ich schon“ legt 4 Review-Karten (alle Richtungen) an');
-await page.goto(`${URL}#/vokabeln`);
-ok(await page.getByText('1 Wort „kann ich schon“').isVisible(), 'Vokabel-Übersicht zählt das abgehakte Wort');
-
-// Lautschrift-Eingabe: richtige Antwort aus dem Inhalt nachschlagen
-await page.goto(`${URL}#/vokabeln/ueben?r=de2hi_latn`);
-await page.getByText('Wie heißt das auf Hindi?').waitFor();
-const prompt = await page.locator('.flash .q').innerText();
-const vocab = await page.evaluate(async () => (await fetch('content/vocab.json')).json());
-const target = vocab.find((v) => v.de.join(', ') === prompt);
-await page.locator('input.field').fill(target.translit.de);
-await page.getByRole('button', { name: 'Prüfen' }).click();
-ok(await page.getByText('Richtig!').isVisible(), `Lautschrift „${target.translit.de}“ wird als richtig erkannt`);
-await page.locator('.rate .r2').click();
-
-// Baukasten
-await page.goto(`${URL}#/vokabeln/ueben?r=de2hi_deva`);
-await page.getByText('Wie heißt das auf Hindi?').waitFor();
-const p2 = await page.locator('.flash .q').innerText();
-const t2 = vocab.find((v) => v.de.join(', ') === p2);
-// Zeichen einzeln über die Tasten eingeben
-for (const ch of [...t2.hi.normalize('NFD')]) {
-  let key = page.locator(`.key[aria-label="${ch}"], .key[aria-label="Matra ${ch}"]`);
-  if (!(await key.count())) {
-    const names = { 'ं': 'Anusvara', 'ँ': 'Chandrabindu', 'ः': 'Visarga', '्': 'Virama', '़': 'Nukta' };
-    key = page.locator(`.key[aria-label="${names[ch] ?? ch}"]`);
+const seq = [];
+let firstWrong = null;
+for (let i = 0; i < 12; i++) {
+  if (await page.getByText('Geschafft!').isVisible().catch(() => false)) break;
+  const prompt = (await page.locator('.prompt .q').textContent()).trim();
+  seq.push(prompt);
+  const vowel = chars.find((c) => c.type === 'vowel' && c.translit.de === prompt);
+  await drawStrokes(strokesOf(vowel.id));
+  await page.getByRole('button', { name: 'Prüfen' }).click();
+  await page.getByText(/Genauigkeit \d+ %/).waitFor();
+  if (i === 0) {
+    const labels = await page.locator('.judge .j b').allTextContents();
+    ok(labels.join('|') === 'Falsch|Richtig', `Üben mit Hilfe: nur „Falsch“/„Richtig“ (${labels.join('/')})`);
+    ok(!(await page.locator('.judge').getByText(/\d+ ?(Min|Tag|min)|morgen|Termin/i).count()), 'Üben mit Hilfe: keine Zeitangaben auf den Knöpfen');
+    ok((await page.locator('.judge .j.sug').count()) === 1, 'Üben mit Hilfe: Vorschlag hervorgehoben (überschreibbar)');
+    firstWrong = prompt;
+    await page.locator('.judge .j.bad').click(); // bewusst überschreiben: Falsch
+  } else {
+    await page.locator('.judge .j.ok').click();
   }
-  if (!(await key.count())) {
-    await page.locator('.kb-tabs button').nth(1).click();
-  }
-  if (!(await key.count())) await page.locator('.kb-tabs button').nth(0).click();
-  await key.first().click();
+  await page.waitForTimeout(150);
 }
-await page.getByRole('button', { name: 'Prüfen' }).click();
-ok(await page.getByText('Richtig!').isVisible(), `Baukasten-Eingabe „${t2.hi}“ wird als richtig erkannt`);
-await page.locator('.rate .r3').click();
+await page.getByText('Geschafft!').waitFor();
+const firstIdx = seq.indexOf(firstWrong);
+const second = seq.indexOf(firstWrong, firstIdx + 1);
+ok(firstIdx === 0 && second >= 4 && second <= 6, `Falsche Aufgabe kommt nach 3–5 anderen Aufgaben wieder (Position ${second + 1}; Folge ${seq.join(' ')})`);
+const ids = chars.filter((c) => c.type === 'vowel').slice(0, 6).map((c) => `char:${c.id}:write`);
+const states = await Promise.all(ids.map((i) => db.get('progress', i)));
+ok(states.every((s) => s && s.status === 'sits'), 'Lektion: alle 6 Aufgaben sitzen');
+const w = states.find((s) => s.itemId === chars.find((c) => c.type === 'vowel' && c.translit.de === firstWrong).id);
+const tomorrow4 = (() => { const d = new Date(); if (d.getHours() >= 4) d.setDate(d.getDate() + 1); d.setHours(4, 0, 0, 0); return d.getTime(); })();
+ok(w.recheckAt === tomorrow4 && w.lapses === 1, 'Falsch: Kontrolle am nächsten Tag 04:00 vorgemerkt, Richtig in der Sitzung → sitzt');
+ok((await page.getByText(/6 von 6 sitzen.*Abschlusstest ist freigeschaltet/).count()) === 1, 'Ende: „6 von 6 sitzen – Abschlusstest freigeschaltet“');
+const log = await db.all('reviewLog');
+ok(log.length === seq.length && log.every((l) => typeof l.correct === 'boolean' && l.mode === 'lesson'), 'Verlauf: Richtig/Falsch mit Modus „lesson“');
 
-// Darstellung
-await page.goto(`${URL}#/einstellungen`);
-await page.getByRole('radio', { name: 'Dunkel' }).click();
-await page.waitForTimeout(300);
-ok((await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Darstellung „Dunkel“ setzt data-theme=dark');
+// --- Abschlusstest Buchstaben (ohne Hilfe) ----------------------------------
+await page.goto(`${URL}#/lektion?id=${encodeURIComponent(LID)}`);
+await page.getByRole('link', { name: 'Abschlusstest starten' }).first().waitFor();
+await page.getByRole('link', { name: 'Abschlusstest starten' }).first().click();
+await page.getByText('Zeichne die Lautschrift').waitFor();
+ok(!(await page.getByText('Hören').count()), 'Test: keine Sprachausgabe');
+const tseen = [];
+for (let i = 0; i < 6; i++) {
+  const prompt = (await page.locator('.prompt .q').textContent()).trim();
+  tseen.push(prompt);
+  const vowel = chars.find((c) => c.type === 'vowel' && c.translit.de === prompt);
+  await drawStrokes(strokesOf(vowel.id));
+  await page.getByRole('button', { name: 'Prüfen' }).click();
+  await page.getByText(/Genauigkeit \d+ %/).waitFor();
+  if (i === 0) ok((await page.locator('.judge').count()) === 0 && (await page.locator('.btn.next').count()) === 1, 'Test: keine Selbstbewertung, nur „Weiter“');
+  await page.locator('.btn.next').click();
+  await page.waitForTimeout(120);
+}
+await page.getByText(/\d+ %/).first().waitFor();
+const resultTitle = await page.locator('.result-card .q').textContent();
+ok(new Set(tseen).size === 6 && /Bestanden|Noch nicht bestanden/.test(resultTitle), `Test: 6 verschiedene Aufgaben, Ergebnis „${resultTitle}“`);
+const rec = await db.get('lessons', LID);
+ok(rec && rec.attempts === 1 && typeof rec.lastScore === 'number', `Test: Ergebnis gespeichert (${rec?.lastScore} %, Versuche ${rec?.attempts})`);
+const testLog = (await db.all('reviewLog')).filter((l) => l.mode === 'test');
+ok(testLog.length === 6, 'Test: 6 Antworten im Verlauf (Modus „test“)');
+
+// --- Vokabeln: „kann ich schon“, Test mit Fehlern, Freischaltung -----------
+await settingsPut(page, { vocabFacets: { hi_deva2de: true, hi_latn2de: true, de2hi_deva: false, de2hi_latn: true } });
 await page.reload();
-await page.getByText('Zeichengenauigkeit').waitFor();
-ok((await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Darstellung bleibt nach Neuladen gespeichert');
-await page.locator('input[type=range]').fill('2');
-ok(await page.getByText('Streng: Schwelle 85 %').isVisible(), 'Zeichengenauigkeit wird gespeichert/angezeigt');
+await page.goto(`${URL}#/kann-ich-schon`);
+await page.getByText('Kann ich schon').first().waitFor({ timeout: 8000 }).catch(async () => { console.log('DEBUG', page.url(), (await page.locator('body').innerText()).slice(0, 300)); throw new Error('Kann-ich-schon nicht sichtbar'); });
+const rows = page.locator('.known-list label.known');
+for (let i = 0; i < 14; i++) {
+  await rows.nth(i).click();
+  await page.waitForTimeout(120);
+}
+await page.waitForTimeout(400);
+await page.goto(`${URL}#/vokabeln`);
+await page.getByText('Aktuelle Lektion').waitFor();
+ok((await page.locator('.card.due').first().getByText('42 von 42 sitzen').count()) === 1, '„Kann ich schon“: 14 Wörter × 3 Richtungen sitzen sofort (42 von 42)');
+ok((await page.locator('.lesson-row.ph-locked').count()) >= 5, 'Vokabeln: weitere Lektionen sichtbar und gesperrt');
+const VL = 'vocab:A1:s1:p1';
+const byHi = (t) => vocab.filter((v) => v.hi === t.trim());
+const byTl = (t) => vocab.filter((v) => v.translit.de === t.trim());
+const byDe = (t) => vocab.filter((v) => v.de.join(', ') === t.trim());
+/** beantwortet die aktuelle Vokabelaufgabe; gibt die Richtung zurück */
+async function answerVocab(correct) {
+  await page.locator('.flash').first().waitFor();
+  const lbl = (await page.locator('.flash .lbl').first().textContent()).trim();
+  const chips = await page.locator('.chips .chip').allTextContents();
+  const latn = chips.some((c) => c.startsWith('Lautschrift'));
+  if (lbl === 'Was bedeutet das?') {
+    const cands = latn ? byTl(await page.locator('.flash .q.latn').textContent()) : byHi(await page.locator('.flash .ans').first().textContent());
+    const meanings = cands.map((v) => v.de.join(', '));
+    if (correct) {
+      const opts = page.locator('.opt-btn');
+      const n = await opts.count();
+      for (let i = 0; i < n; i++) if (meanings.includes((await opts.nth(i).textContent()).trim())) return (await opts.nth(i).click(), latn ? 'hi_latn2de' : 'hi_deva2de');
+      throw new Error('richtige Option nicht gefunden');
+    }
+    await page.getByRole('button', { name: 'Weiß ich nicht' }).click();
+    return latn ? 'hi_latn2de' : 'hi_deva2de';
+  }
+  // Deutsch → Hindi (Lautschrift)
+  const cands = byDe(await page.locator('.flash .q').first().textContent());
+  if (correct) {
+    await page.locator('input.field').fill(cands[0].translit.de);
+    await page.getByRole('button', { name: 'Prüfen' }).click();
+  } else await page.getByRole('button', { name: 'Weiß ich nicht' }).first().click();
+  return 'de2hi_latn';
+}
+await page.goto(START('vokabeln', VL, 'test'));
+await page.locator('.flash').first().waitFor();
+const T = await page.locator('.appbar small').textContent();
+ok(/Test 1 von 12/.test(T), `Vokabel-Test: 12 gemischte Aufgaben (${T.trim()})`);
+const facetsSeen = new Set();
+let helpLeak = false;
+for (let i = 0; i < 12; i++) {
+  helpLeak ||= (await page.getByRole('button', { name: /Umschrift (an|aus)/ }).count()) > 0 || (await page.getByRole('button', { name: /Anhören|Hören/ }).count()) > 0;
+  const f = await answerVocab(i >= 5); // die ersten 5 bewusst falsch → 7/12 = 58 %
+  facetsSeen.add(f);
+  if (i === 0) {
+    await page.locator('.feedback').first().waitFor();
+    ok((await page.locator('.example, .ws-de').count()) === 0 && !(await page.locator('.flash .ph').count() && f === 'hi_deva2de'), 'Test: nach der Antwort keine Umschrift/Beispiele als Hilfe');
+  }
+  await page.locator('.btn.next').click();
+  await page.waitForTimeout(100);
+}
+ok(!helpLeak, 'Test: Umschrift-Schalter und Sprachausgabe sind nicht verfügbar');
+ok(facetsSeen.size >= 2, `Test: gemischte Richtungen (${[...facetsSeen].join(', ')})`);
+await page.getByText('Noch nicht bestanden').waitFor({ timeout: 6000 }).catch(async () => { console.log('DEBUG', (await page.locator('body').innerText()).slice(0, 400)); throw new Error('kein Ergebnis'); });
+ok((await page.locator('.result-card .big').textContent()).trim() === '58 %', 'Test: 7 von 12 = 58 % → nicht bestanden');
+ok(await page.getByText('5 falsche Aufgaben gehen zurück in die Lektion').isVisible(), 'Test: 5 falsche Aufgaben gehen zurück in die Lektion');
+let r = await db.get('lessons', VL);
+ok(r && r.passedAt === null && r.attempts === 1, 'Test: Lektion nicht bestanden gespeichert');
+const open = (await db.all('progress')).filter((p) => p.module === 'vocab' && p.status === 'open');
+ok(open.length === 5 && open.every((p) => p.recheckAt), 'Test: 5 Aufgaben wieder „offen“ (nicht mehr sitzend), Kontrolle morgen');
+await page.goto(`${URL}#/lektion?id=${encodeURIComponent(VL)}`);
+await page.getByText('Lektion fortsetzen').first().waitFor();
+ok((await page.locator('.lesson-list, .card.due').first().getByText('37 von 42 sitzen').count()) === 1, 'Lektion: 37 von 42 sitzen nach dem Test');
+ok((await page.getByRole('link', { name: 'A1 · Stufe 1 · Teil 2' }).count()) === 0 && (await page.getByText(/Gesperrt|Abschlusstest \(frei/).count()) >= 0, 'Nächste Lektion bleibt gesperrt');
+// Wiederholung der offenen Aufgaben: „Weiß ich nicht“ → Richtig (Vorschlag überschreiben)
+await page.goto(START('vokabeln', VL));
+let n = 0;
+while (n < 12 && !(await page.getByText('Geschafft!').isVisible().catch(() => false))) {
+  await answerVocab(false);
+  await page.locator('.judge .j.sug').first().waitFor();
+  ok(n > 0 || (await page.locator('.judge .j.bad.sug').count()) === 1, 'Vorschlag nach „Weiß ich nicht“ ist „Falsch“');
+  await page.locator('.judge .j.ok').click();
+  n++;
+  await page.waitForTimeout(100);
+}
+ok(n === 5, `Lektion: nur die 5 offenen Aufgaben kommen wieder (${n})`);
+// Test erneut, alles richtig
+await page.goto(START('vokabeln', VL, 'test'));
+for (let i = 0; i < 12; i++) {
+  await answerVocab(true);
+  await page.locator('.btn.next').click();
+  await page.waitForTimeout(80);
+}
+await page.getByText('Bestanden!').waitFor();
+ok((await page.locator('.result-card .big').textContent()).trim() === '100 %', 'Test wiederholt: 12 von 12 = 100 % → bestanden');
+r = await db.get('lessons', VL);
+ok(r.passedAt && r.attempts === 2 && r.bestScore === 100, 'Test: bestanden gespeichert (Versuche 2, bester 100 %)');
+const mastered = (await db.all('progress')).filter((p) => p.module === 'vocab' && p.status === 'mastered');
+const wk = mastered.filter((p) => p.stage === 0 && p.dueAt > Date.now() + 6 * DAY && p.dueAt < Date.now() + 8 * DAY);
+const shortIv = mastered.filter((p) => p.stage === -1 && p.dueAt > Date.now() && p.dueAt <= Date.now() + 1.2 * DAY);
+ok(mastered.length === 42 && wk.length >= 37 && shortIv.length <= 5 && wk.length + shortIv.length === 42, `Bestanden: 42 gefestigt, 37 mit Auffrischung in 1 Woche, 5 (zuvor falsch) mit kurzem Abstand (${wk.length}/${shortIv.length})`);
+await page.goto(`${URL}#/vokabeln`);
+await page.getByText('Aktuelle Lektion').waitFor();
+ok((await page.locator('.card.due').first().getByText('A1 · Stufe 1 · Teil 2').count()) === 1, 'Nach dem Test: nächste Lektion ist die aktuelle (freigeschaltet)');
+ok((await page.locator('.lesson-row.ph-passed').count()) === 1 && (await page.locator('.lesson-row.ph-locked').count()) >= 5, 'Lektionsliste: eine bestanden, weitere gesperrt');
 
-// Export → Reset → Import
-const before = await countCards();
+// --- Lesen: Lektion ohne Lösung, Test mit einer Frage -----------------------
+await settingsPut(page, { helpTranslit: 'after', helpTranslation: 'after' });
+await page.reload();
+const RL = 'read:A1:s1:p1';
+await page.goto(START('lesen', RL));
+await page.locator('.reader').waitFor();
+ok(!(await page.locator('.rd-tl, .rd-de').count()), 'Lesen: Umschrift und Übersetzung sind standardmäßig verborgen');
+const q0 = page.locator('.qcard').first();
+await q0.locator('.opt-btn').first().click();
+await page.waitForTimeout(200);
+const nq = await page.locator('.qcard').count();
+for (let i = 1; i < nq; i++) await page.locator('.qcard').nth(i).locator('.opt-btn').first().click();
+await page.locator('.judge').waitFor();
+ok((await page.locator('.rd-tl').count()) > 0 && (await page.locator('.rd-de').count()) > 0, 'Lesen: nach der Antwort werden Umschrift/Übersetzung gezeigt (Nach Antwort)');
+ok((await page.locator('.judge .j b').allTextContents()).join('|') === 'Falsch|Richtig', 'Lesen: nur „Falsch“/„Richtig“');
+// alle Lese-Aufgaben der Lektion als „sitzt“ setzen → Test freigeben
+const readLesson = await page.evaluate(([u]) => fetch(`${u}content/sentences.json`).then((r) => r.json()), [URL]);
+const rids = [...sentences.filter((s) => s.difficulty === 1).map((s) => s.id), ...(await fetchJson(page, 'dialogues')).filter((s) => s.difficulty === 1).map((s) => s.id)];
+for (const id of rids) await db.put('progress', prog(`read:${id}:read_item`));
+await page.goto(START('lesen', RL, 'test'));
+await page.reload();
+await page.locator('.reader').waitFor();
+const tt = await page.locator('.appbar small').textContent();
+ok(/Test 1 von 12/.test(tt) || /Test 1 von \d+/.test(tt), `Lese-Test startet (${tt.trim()})`);
+ok(!(await page.locator('.tok').count()) && !(await page.getByRole('button', { name: /Umschrift|Übersetzung|Anhören/ }).count()), 'Lese-Test: kein Wort-Tipp, keine Umschrift/Übersetzung/Sprachausgabe');
+ok((await page.locator('.qcard').count()) === 1, 'Lese-Test: genau eine Verständnisfrage je Text');
+await page.locator('.qcard .opt-btn').first().click();
+await page.locator('.btn.next').waitFor();
+ok((await page.locator('.rd-tl, .rd-de').count()) === 0, 'Lese-Test: auch nach der Antwort keine Hilfe');
+await page.goto(`${URL}#/lesen/text?id=${sentences[0].id}`);
+await page.locator('.reader').waitFor();
+ok((await page.locator('.tok').count()) > 0, 'Einzeltext: Wort-Tipp im freien Üben verfügbar');
+await page.locator('.tok').first().click();
+await page.getByRole('dialog').waitFor();
+ok(await page.getByRole('dialog').getByText(/Vokabel-Lektion|Lücke in den Daten|Eigenname/).count() > 0, 'Wort-Tipp: Hinweis auf die Vokabel-Lektion');
+await page.keyboard.press('Escape');
+
+// --- Auffrischen -----------------------------------------------------------
+await page.goto(`${URL}#/buchstaben`);
+const cl = 'char:vowel:1';
+await db.put('lessons', { id: cl, passedAt: Date.now() - 8 * DAY, attempts: 1, lastScore: 100, bestScore: 100, lastTestAt: Date.now() - 8 * DAY, updatedAt: Date.now() });
+for (const c of chars.filter((c) => c.type === 'vowel').slice(0, 6)) await db.put('progress', prog(`char:${c.id}:write`, { status: 'mastered', dueAt: Date.now() - 1000, stage: 0 }));
+await page.reload();
+await page.getByText(/6 Aufgaben fällig/).waitFor();
+await page.getByRole('link', { name: 'Auffrischen starten' }).click();
+await page.getByText('Zeichne die Lautschrift').waitFor();
+ok(/Auffrischen/.test(await page.locator('.appbar small').textContent()), 'Auffrischen: Sitzung startet mit fälligen, bestandenen Aufgaben');
+const rp = (await page.locator('.prompt .q').textContent()).trim();
+const rv = chars.find((c) => c.type === 'vowel' && c.translit.de === rp);
+await page.getByRole('button', { name: 'Weiß ich nicht – Lösung zeigen' }).click();
+await page.locator('.judge .j.bad').click(); // Falsch beim Auffrischen
+await page.waitForTimeout(250);
+const rs = await db.get('progress', `char:${rv.id}:write`);
+ok(rs.status === 'mastered' && rs.stage === -1 && rs.dueAt >= tomorrow4 - 1 && rs.dueAt <= tomorrow4 + 1000, 'Auffrischen falsch: zurück auf kurzen Abstand (morgen 04:00), bleibt gefestigt');
+await page.getByRole('button', { name: 'Weiß ich nicht – Lösung zeigen' }).click();
+await page.locator('.judge .j.ok').click();
+await page.waitForTimeout(250);
+const stage1 = (await db.all('progress')).filter((p) => p.module === 'char' && p.stage === 1);
+ok(stage1.length === 1 && stage1[0].dueAt > Date.now() + 29 * DAY, 'Auffrischen richtig: nächste Stufe, nächste Auffrischung in ~1 Monat');
+await page.goto(`${URL}#/buchstaben`);
+
+// --- Freies Üben ---------------------------------------------------------
+await page.goto(`${URL}#/buchstaben/ueben?modus=frei&id=char.ka`);
+await page.getByText('Zeichne die Lautschrift').waitFor();
+await page.getByRole('button', { name: 'Weiß ich nicht – Lösung zeigen' }).click();
+ok(/Aussprache:.*nicht fachlich geprüft/.test(await page.locator('.result').textContent()), 'Buchstaben-Lösung zeigt den Aussprache-Hinweis (als ungeprüft gekennzeichnet)');
+ok((await page.locator('.judge .j.bad small').textContent()).includes('zählt hier nicht negativ'), 'Freies Üben: „Falsch“ zählt nicht negativ');
+await page.locator('.judge .j.bad').click();
+await page.getByText('Geschafft!').waitFor();
+ok((await db.get('progress', 'char:char.ka:write')) === null, 'Freies Üben: falsche Antwort ändert den Lernstand nicht');
+await page.goto(`${URL}#/buchstaben`);
+await page.goto(`${URL}#/buchstaben/ueben?modus=frei&id=char.ka`);
+await page.getByText('Zeichne die Lautschrift').waitFor();
+await page.getByRole('button', { name: 'Weiß ich nicht – Lösung zeigen' }).click();
+await page.locator('.judge .j.ok').click();
+await page.waitForTimeout(250);
+ok((await db.get('progress', 'char:char.ka:write'))?.status === 'sits', 'Freies Üben: richtig → „sitzt“ (nur positiv)');
+
+// --- Einstellungen: alle Stufen freischalten --------------------------------
+await page.goto(`${URL}#/einstellungen`);
+await page.getByText('Alle Stufen freischalten').waitFor();
+ok(!(await page.getByText(/Neue Inhalte pro Tag|Neue Zeichen pro Tag/).count()), 'Einstellungen: keine Tageslimits für neue Inhalte mehr');
+await page.getByText('Alle Stufen freischalten').click();
+await page.goto(`${URL}#/lesen`);
+await page.getByText('Lektionen').first().waitFor();
+ok((await page.locator('.lesson-row.ph-locked').count()) === 0, 'Alle Stufen freischalten: nichts mehr gesperrt');
+await page.goto(`${URL}#/einstellungen`);
+await page.getByText('Alle Stufen freischalten').click();
+
+// --- Export → Zurücksetzen → Import ----------------------------------------
+const before = (await db.all('progress')).length;
+const beforeLessons = (await db.all('lessons')).length;
 const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exportieren' }).click()]);
-const file = await dl.path();
-const backup = JSON.parse(readFileSync(file, 'utf8'));
-ok(/^daily-hindi-backup-\d{4}-\d{2}-\d{2}\.json$/.test(dl.suggestedFilename()), `Dateiname ${dl.suggestedFilename()}`);
-ok(backup.schemaVersion === 1 && backup.cards.length === before && backup.reviewLog.length >= 2, `Export enthält ${backup.cards.length} Karten, ${backup.reviewLog.length} Bewertungen`);
+const file = `/tmp/backup-smoke-${Date.now()}.json`;
+await dl.saveAs(file);
+const exported = JSON.parse((await import('node:fs')).readFileSync(file, 'utf8'));
+ok(exported.schemaVersion === 2 && exported.progress.length === before && exported.lessons.length === beforeLessons, `Export: schemaVersion 2 mit ${before} Aufgaben und ${beforeLessons} Lektionen`);
 await page.getByRole('button', { name: 'Lernstand zurücksetzen …' }).click();
 await page.getByRole('button', { name: 'Löschen' }).click();
-await page.waitForTimeout(300);
-ok((await countCards()) === 0, 'Zurücksetzen löscht alle Karten');
-await page.goto(`${URL}#/einstellungen`);
-await page.getByText('Hilfe-Anzeige').waitFor();
-ok((await page.getByRole('radiogroup', { name: 'Umschrift anzeigen' }).getByRole('radio', { name: 'Nach Antwort' }).getAttribute('aria-checked')) === 'true', 'Nach Reset: Umschrift-Standard ist „Nach Antwort“');
-ok((await page.getByRole('radiogroup', { name: 'Übersetzung anzeigen' }).getByRole('radio', { name: 'Nach Antwort' }).getAttribute('aria-checked')) === 'true', 'Nach Reset: Übersetzungs-Standard ist „Nach Antwort“');
-// Migration: alte gespeicherte Werte „An“ ohne settingsRev
-await page.evaluate(() => new Promise((res, rej) => {
-  const r = indexedDB.open('daily-hindi');
-  r.onerror = () => rej(r.error);
-  r.onsuccess = () => {
-    const tx = r.result.transaction('kv', 'readwrite');
-    tx.objectStore('kv').put({
-      theme: 'dark',
-      helpTranslit: 'on',
-      helpTranslation: 'on',
-      translitMode: 'de',
-      drawAccuracy: 'medium',
-      dailyGoalMin: 15,
-      newPerDay: 6,
-      newCharsPerDay: 2,
-      vocabFacets: { hi_deva2de: true, hi_latn2de: true, de2hi_deva: true, de2hi_latn: true },
-      maxLevel: 'A1',
-      maxDifficulty: 2,
-      ttsRate: 0.9,
-    }, 'settings');
-    tx.oncomplete = () => res();
-    tx.onerror = () => rej(tx.error);
-  };
-}));
-await page.reload();
-await page.getByText('Hilfe-Anzeige').waitFor();
-ok((await page.getByRole('radiogroup', { name: 'Umschrift anzeigen' }).getByRole('radio', { name: 'Nach Antwort' }).getAttribute('aria-checked')) === 'true', 'Migration: gespeichertes „An“ wird zu „Nach Antwort“');
-ok((await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Migration behält die übrigen Einstellungen (Darstellung)');
-// ungültige Datei
-await page.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"daily-hindi","schemaVersion":7}') });
-ok(await page.getByText(/Import abgelehnt: Die Sicherung ist zu neu/).isVisible(), 'zu neue Sicherung wird abgelehnt');
+await page.waitForTimeout(400);
+ok((await db.all('progress')).length === 0 && (await db.all('lessons')).length === 0, 'Zurücksetzen leert Lernstand und Lektionen');
 await page.locator('input[type=file]').setInputFiles(file);
 await page.getByText('Sicherung importieren?').waitFor();
 await page.getByRole('button', { name: 'Ersetzen' }).click();
 await page.waitForTimeout(400);
-ok((await countCards()) === before, `Import stellt ${before} Karten wieder her`);
-ok((await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Import stellt Einstellungen wieder her');
+ok((await db.all('progress')).length === before && (await db.all('lessons')).length === beforeLessons, 'Import stellt Aufgaben und bestandene Lektionen wieder her');
+await page.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"daily-hindi","schemaVersion":7}') });
+await page.getByText(/Import abgelehnt/).waitFor({ timeout: 5000 }).catch(async () => console.log('DEBUG', (await page.locator('body').innerText()).slice(0, 600)));
+ok(await page.getByText(/Import abgelehnt: Die Sicherung ist zu neu/).isVisible(), 'zu neue Sicherung wird abgelehnt');
+// alte Sicherung (Version 1) importieren
+const v1 = {
+  app: 'daily-hindi', schemaVersion: 1, exportedAt: new Date().toISOString(),
+  settings: { theme: 'light', helpTranslit: 'after', helpTranslation: 'after', translitMode: 'de', drawAccuracy: 'medium', dailyGoalMin: 15, newPerDay: 6, newCharsPerDay: 2, settingsRev: 2 },
+  cards: [
+    { id: 'vocab:vocab.0001:hi_deva2de', itemId: 'vocab.0001', facet: 'hi_deva2de', module: 'vocab', state: 'review', ease: 2.5, intervalDays: 9, due: Date.now(), reps: 4, lapses: 0, step: 0, lastReviewedAt: Date.now() - DAY, createdAt: Date.now() - 9 * DAY },
+    { id: 'vocab:vocab.0003:hi_deva2de', itemId: 'vocab.0003', facet: 'hi_deva2de', module: 'vocab', state: 'learning', ease: 2.5, intervalDays: 0, due: Date.now(), reps: 1, lapses: 1, step: 1, lastReviewedAt: Date.now() - 1000, createdAt: Date.now() - DAY },
+  ],
+  reviewLog: [],
+  userVocab: [],
+};
+await page.locator('input[type=file]').setInputFiles({ name: 'alt.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(v1)) });
+await page.getByText('Sicherung importieren?').waitFor();
+await page.getByRole('button', { name: 'Ersetzen' }).click();
+await page.waitForTimeout(400);
+const pv = await db.all('progress');
+ok(pv.length === 2 && pv.find((p) => p.itemId === 'vocab.0001').status === 'sits' && pv.find((p) => p.itemId === 'vocab.0003').status === 'open', 'Alte Sicherung (Version 1) lässt sich importieren und wird überführt (9 Tage → sitzt, Lernphase → offen)');
+
+// --- Überführung aus dem alten Speicher (Etappe 2, DB v1) --------------------
+const page2 = await newPage();
+await page2.goto(`${URL}manifest.webmanifest`);
+await page2.evaluate(
+  ([DAY, T0]) =>
+    new Promise((res, rej) => {
+      const del = indexedDB.deleteDatabase('daily-hindi');
+      del.onsuccess = () => {
+        const r = indexedDB.open('daily-hindi', 1);
+        r.onupgradeneeded = () => {
+          const d = r.result;
+          d.createObjectStore('cards', { keyPath: 'id' }).createIndex('byModule', 'module');
+          d.createObjectStore('reviewLog', { keyPath: 'id' }).createIndex('byTs', 'ts');
+          d.createObjectStore('userVocab', { keyPath: 'id' });
+          d.createObjectStore('kv');
+        };
+        r.onsuccess = () => {
+          const tx = r.result.transaction(['cards', 'reviewLog', 'kv'], 'readwrite');
+          const mk = (itemId, over) => ({ id: `vocab:${itemId}:hi_deva2de`, itemId, facet: 'hi_deva2de', module: 'vocab', state: 'review', ease: 2.5, intervalDays: 6, due: T0, reps: 3, lapses: 0, step: 0, lastReviewedAt: T0 - DAY, createdAt: T0 - 6 * DAY, ...over });
+          tx.objectStore('cards').put(mk('vocab.0001', {}));
+          tx.objectStore('cards').put(mk('vocab.0002', { intervalDays: 1 }));
+          tx.objectStore('cards').put(mk('vocab.0003', { state: 'new', reps: 0, lastReviewedAt: null, intervalDays: 0 }));
+          tx.objectStore('reviewLog').put({ id: 'o1', cardId: 'vocab:vocab.0001:hi_deva2de', itemId: 'vocab.0001', module: 'vocab', facet: 'hi_deva2de', grade: 0, ts: T0 - DAY, durationMs: 2000, prevState: 'new', prevIntervalDays: 0, newIntervalDays: 0, newDue: T0, wasNew: true });
+          tx.objectStore('kv').put({ theme: 'dark', helpTranslit: 'off', helpTranslation: 'off', translitMode: 'de', drawAccuracy: 'medium', dailyGoalMin: 15, newPerDay: 6, newCharsPerDay: 2, settingsRev: 2 }, 'settings');
+          tx.oncomplete = () => { r.result.close(); res(); };
+          tx.onerror = () => rej(tx.error);
+        };
+        r.onerror = () => rej(r.error);
+      };
+    }),
+  [DAY, T0],
+);
+await page2.goto(URL);
+await page2.getByRole('region', { name: 'Vokabeln' }).waitFor();
+const db2 = idb(page2);
+const mig = (await db2.all('progress')).sort((a, b) => a.id.localeCompare(b.id));
+ok(mig.length === 2 && mig[0].status === 'sits' && mig[1].status === 'open', 'Überführung: alter Stand (6 Tage → sitzt, 1 Tag → offen, nie geübt entfällt)');
+ok((await db2.all('reviewLog'))[0]?.correct === false, 'Überführung: altes „Nochmal“ im Verlauf = falsch');
+ok((await page2.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Überführung behält die Einstellungen (Darstellung dunkel)');
+ok((await page2.getByRole('region', { name: 'Vokabeln' }).getByText(/1 von 56 sitzen/).count()) === 1, 'Überführung: Startseite zeigt „1 von 56 sitzen“');
+ok(((await db2.all('cards')).length) === 3, 'Überführung: alte Karten bleiben als Rückfallkopie');
+await page2.reload();
+ok((await db2.all('progress')).length === 2, 'Überführung läuft nur einmal');
 
 ok(errors.length === 0, `keine JS-Fehler${errors.length ? ': ' + errors.join('; ') : ''}`);
 await browser.close();

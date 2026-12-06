@@ -8,39 +8,30 @@ Ohne Konto, ohne Backend, ohne Tracking: Dein Lernstand bleibt auf deinem Gerät
 Zielplattform ist **Android mit Chrome**. Dort kannst du die App über das Menü „Zum Startbildschirm hinzufügen“ bzw.
 „App installieren“ installieren; danach funktioniert sie auch offline.
 
-## Stand: Etappe 2
+## Stand: Etappe 3 – Lektionen
 
 Fertig:
 
-- **Start/Heute:** fällige Wiederholungen je Modul (Texte, Vokabeln, Zeichen), neue Karten, Start-Knopf in der
-  Reihenfolge Lesen → Vokabeln → Buchstaben, Tagesziel-Balken, Fortschrittsbalken „gefestigt“ je Modul,
-  Modul-Kacheln (Hören, Sprechen: „kommt bald“), Schwierigkeitsfilter (Stufe + Schwierigkeit).
-- **Buchstaben (neu):** Lautschrift wird vorgegeben, du zeichnest per Finger/Stift (Pointer Events, HiDPI-Canvas,
-  Rückgängig/Löschen). Gruppen Vokale (11), Konsonanten (33), Matras (10, am Träger क – der Träger ist vorgezeichnet).
-  Abgleich ohne KI: Striche werden geglättet und auf Lage und Größe normiert (Bounding-Box und Schwerpunkt,
-  Seitenverhältnis bleibt, leichte Drehung bis ±8° wird ausgeglichen) – verschobene oder etwas zu große/kleine
-  Zeichnungen zählen, solange die Form stimmt. Matras: die Lage zum Träger क wird grob geprüft, leichte Abweichung
-  ist erlaubt. Schwelle nach Zeichengenauigkeit (Locker 55 / Mittel 70 / Streng 85 %).
-  Danach immer die Lösung: Glyphe, deine Zeichnung darübergelegt und die Strichfolge animiert (Hinweis, nicht
-  geprüft). Bewertungsvorschlag, Karte `write` ins SRS, „Neue Zeichen pro Tag“ (Standard 2).
-- **Lesen (neu):** Sätze, Dialoge und Geschichten, filterbar nach Art und Schwierigkeit. Umschrift und Übersetzung
-  standardmäßig „Nach Antwort“ (verborgen, bis die Fragen beantwortet sind); in der Übung für den aktuellen Text
-  umschaltbar, der nächste Text startet wieder mit der Einstellung. Wort antippen → Bedeutung,
-  Grundform, Umschrift, Anhören, „Zu Vokabeln hinzufügen“ oder „Kenne ich schon“ (Eigennamen ausgenommen).
-  Verständnisfragen (Auswahl, Richtig/Falsch); falsch gelöste Texte kommen über das SRS wieder (Karte `read_item`).
-  Anhören satz-, zug- bzw. absatzweise über `hi-IN`.
-- **Vokabeln:** Abfrage in alle Richtungen – Hindi → Deutsch (Devanagari oder Lautschrift, Auswahl aus vier
-  Antworten) und Deutsch → Hindi (Devanagari über den Zeichen-Baukasten inkl. Matras, oder Lautschrift tippen,
-  tolerant bei Diakritika und Doppelvokalen). Bewertung *Nochmal / Schwer / Gut / Leicht* mit Anzeige des nächsten
-  Termins, gemeinsame SRS-Warteschlange (SM-2-light, Tagesbeginn 04:00), Geschwisterkarten mit Abstand,
-  Liste „kann ich schon“ (Anfangsintervall 14 Tage). Im Lesen übernommene Wörter kommen zusätzlich zum Tageslimit.
-- **Einstellungen:** Darstellung System/Hell/Dunkel, Umschrift und Übersetzung je An/Aus/Nach Antwort
-  (Standard seit einer Migration: Nach Antwort; in Etappe 1 war der gemeinsame Default „An“ – das betraf
-  bei Vokabeln vor allem die optionale Umschrift, nicht die Aufgabe selbst),
-  Umschrift-Modus Deutschfreundlich/IAST/Aus, Zeichengenauigkeit, Tagesziel, neue Inhalte pro Tag (gemeinsam für
-  Lesetexte – bis zu ⅔ – und Vokabel-Wörter), neue Zeichen pro Tag, Vokabel-Richtungen, Sprachausgabe-Test,
-  Export/Import (Ersetzen oder Zusammenführen), Zurücksetzen.
-- **PWA:** Manifest, Icons, Service Worker (Offline-Cache für App, Schriften und Inhalte), Update-Hinweis.
+- **Lektionen statt Tageslimits:** Jede Stufe ist eine Lektion mit festem Inhalt, Fortschritt je Lektion
+  („14 von 20 sitzen“). Buchstaben: 7 Lektionen (Vokale 1/2, Konsonanten 1–3, Matras 1/2). Vokabeln und Lesen:
+  je Stufe, große Stufen gleichmäßig geteilt.
+- **Üben mit Hilfe:** nach jeder Aufgabe nur *Richtig* / *Falsch* (die App schlägt vor, du kannst ändern).
+  Falsch → nach 3–5 anderen Aufgaben wieder, und am nächsten Tag (Tagesgrenze 04:00). Richtig → „sitzt“.
+- **Abschlusstest** (ohne jede Hilfe, 10–12 gemischte Aufgaben, bestanden ab 80 %) schaltet die nächste Lektion
+  frei; falsche Aufgaben gehen zurück in die Lektion; beliebig wiederholbar.
+- **Auffrischen:** nach 1 Woche, 1 Monat, 3 Monaten, dann 6 Monaten; falsch → wieder kurze Abstände.
+- **Freies Üben** mit Filter (nur positiv: ein Falsch ändert den Lernstand nicht).
+- **Startseite:** aktuelle Lektion je Modul mit Fortschritt und Weiter/Test/Auffrischen; gesperrte Lektionen
+  sichtbar; Einstellung „Alle Stufen freischalten“.
+- **Überführung:** der alte SM-2-Stand wird einmalig übernommen; Sicherungen der Version 1 bleiben importierbar
+  (Export jetzt Version 2). Details: `konzept/spezifikation.md`, Kap. 11.
+- **Buchstaben:** Zeichnen nach Lautschrift, Abgleich ohne KI, Lösung mit Strichfolge (ungeprüft) und
+  Aussprache-Hinweis (`pronunciationDe`, noch nicht fachlich geprüft).
+- **Lesen:** Sätze, Dialoge, Geschichten; Umschrift/Übersetzung standardmäßig „Nach Antwort“; Wort antippen →
+  Bedeutung, Link zur Vokabellektion, „Kenne ich schon“. Im Test: eine Frage je Text, keine Hilfe.
+- **Einstellungen:** Darstellung, Umschrift/Übersetzung, Umschrift-Modus, Zeichengenauigkeit, Tagesziel,
+  Vokabel-Richtungen, „Alle Stufen freischalten“, Sprachausgabe-Test, Export/Import, Zurücksetzen.
+- **PWA:** Manifest, Icons, Service Worker (Offline-Cache), Update-Hinweis.
 
 Als Nächstes: Hören, Sprechen (siehe `konzept/spezifikation.md`, Kap. 10.1).
 
@@ -66,7 +57,7 @@ ihrem Text bewertet (eine Karte je Text, keine eigenen `read_q`-Karten).
 cd app
 npm ci
 npm run dev        # Dev-Server: http://localhost:5173/daily-hindi/
-npm test           # Unit-Tests (SRS, Daten, Export/Import, Vokabeln, Zeichenvergleich, Lesen/Buchstaben-Logik)
+npm test           # Unit-Tests (Lektionslogik, Daten, Export/Import, Vokabeln, Zeichenvergleich, Lesen/Buchstaben-Logik)
 npm run typecheck
 npm run build      # validiert ../daten mit Zod und baut nach app/dist
 npm run preview    # gebaute App unter http://localhost:4173/daily-hindi/

@@ -1,20 +1,58 @@
 import { useEffect, useState } from 'preact/hooks';
 import { getMeta } from '../db/db';
+import { currentLesson, MODULE_LABEL, MODULES, type LessonStatus } from '../lesson/lessons';
+import { freeHref, lessonHref, MODULE_HOME, refreshHref } from '../lesson/links';
+import type { ModuleId } from '../lesson/types';
 import { longToday, plural } from '../lib/text';
 import { useApp } from '../state';
 import { BottomNav, Hi } from '../ui/common';
-import { FilterChip } from '../ui/FilterChip';
 import { IconEar, IconMic } from '../ui/icons';
+import { LessonCta, PhaseBadge, SitBar } from '../ui/LessonParts';
 import { minutesToday } from '../vocab/vocab';
-import { MODULE_NAME, todayOverview } from '../lib/today';
 import { exportNow } from './Settings';
+
+const GLYPH: Record<ModuleId, string> = { char: 'क', vocab: 'पानी', read: 'माँ' };
+
+function ModuleCard({ module, sts }: { module: ModuleId; sts: LessonStatus[] }) {
+  const cur = currentLesson(sts);
+  const refresh = sts.reduce((n, s) => n + s.refresh, 0);
+  const passed = sts.filter((s) => s.passed).length;
+  const allDone = sts.length > 0 && passed === sts.length;
+  const next = cur ? sts.find((s) => s.lesson.index === cur.lesson.index + 1) : undefined;
+  return (
+    <section class="card modcard" aria-label={MODULE_LABEL[module]}>
+      <div class="row">
+        <span class="g"><Hi>{GLYPH[module]}</Hi></span>
+        <div class="mc-head">
+          <b>{MODULE_LABEL[module]}</b>
+          <small class="muted">{passed} von {sts.length} Lektionen bestanden</small>
+        </div>
+        <a class="mini" href={MODULE_HOME[module]}>Alle</a>
+      </div>
+      {cur && (
+        <>
+          <div class="row">
+            <a class="mc-title" href={lessonHref(cur.lesson)}>{cur.lesson.title}</a>
+            <PhaseBadge st={cur} />
+          </div>
+          <SitBar st={cur} />
+          {cur.recheck > 0 && <small class="muted">{plural(cur.recheck, 'Aufgabe', 'Aufgaben')} von gestern zur Kontrolle</small>}
+          {allDone ? <small class="muted">Alle Lektionen bestanden – frei üben oder auffrischen.</small> : <LessonCta st={cur} />}
+        </>
+      )}
+      {refresh > 0 && <a class="btn ghost" href={refreshHref(module)}>Auffrischen fällig · {refresh}</a>}
+      {allDone && refresh === 0 && <a class="btn ghost" href={freeHref(module)}>Freies Üben</a>}
+      {!allDone && next && !next.unlocked && (
+        <small class="muted lock-hint">Danach: {next.lesson.title} (gesperrt bis zum Test)</small>
+      )}
+    </section>
+  );
+}
 
 export function Home() {
   const app = useApp();
-  const { content, settings, cards, recentLog } = app;
+  const { settings, statuses, recentLog } = app;
   const now = Date.now();
-  const ov = content ? todayOverview(content, cards, settings, recentLog, now) : null;
-  const st = ov?.vocab ?? null;
   const minutes = minutesToday(recentLog, now);
   const goalPct = Math.min(100, (minutes / settings.dailyGoalMin) * 100);
   const [backupDue, setBackupDue] = useState(false);
@@ -29,9 +67,8 @@ export function Home() {
     })();
   }, [recentLog.length]);
 
-  const due = ov ? ov.vocab.due + ov.read.due + ov.char.due : 0;
-  const fresh = ov ? ov.vocab.newCards + ov.read.fresh + ov.char.fresh : 0;
-  const startLabel = ov?.next ? (ov.next.kind === 'due' ? 'Wiederholen starten' : 'Neues lernen') : 'Für heute erledigt';
+  const refreshAll = MODULES.reduce((n, m) => n + statuses[m].reduce((k, s) => k + s.refresh, 0), 0);
+  const recheckAll = MODULES.reduce((n, m) => n + statuses[m].reduce((k, s) => k + s.recheck, 0), 0);
 
   return (
     <div class="screen">
@@ -51,24 +88,9 @@ export function Home() {
           </section>
         )}
 
-        <section class="card due">
-          <small class="lbl">Heute fällig</small>
-          <div class="big">{plural(due, 'Wiederholung', 'Wiederholungen')}</div>
-          <div class="chips">
-            {ov && ov.read.due > 0 && <span class="chip">{plural(ov.read.due, 'Text', 'Texte')}</span>}
-            {ov && ov.vocab.due > 0 && <span class="chip">{plural(ov.vocab.due, 'Vokabel', 'Vokabeln')}</span>}
-            {ov && ov.char.due > 0 && <span class="chip">{plural(ov.char.due, 'Zeichen', 'Zeichen')}</span>}
-            <span class="chip">{plural(fresh, 'neue Karte', 'neue Karten')}</span>
-          </div>
-          <a class={`btn primary${!ov?.next ? ' disabled' : ''}`} href={ov?.next?.href} aria-disabled={!ov?.next}>
-            {startLabel}
-          </a>
-          {ov?.next && <small class="muted center start-hint">Beginnt mit {MODULE_NAME[ov.next.module]}; danach geht es mit dem nächsten Modul weiter.</small>}
-        </section>
-
         <section class="card prog">
           <div class="row">
-            <b>Tagesziel</b>
+            <b>Heute</b>
             <span>
               {Math.floor(minutes)} von {settings.dailyGoalMin} Min
             </span>
@@ -76,24 +98,14 @@ export function Home() {
           <div class="bar" role="progressbar" aria-label="Tagesziel" aria-valuenow={Math.round(goalPct)} aria-valuemin={0} aria-valuemax={100}>
             <i style={{ width: `${goalPct}%` }} />
           </div>
-          {ov &&
-            ([
-              ['Lesen gefestigt', ov.read.consolidatedShare],
-              ['Vokabeln gefestigt', ov.vocab.consolidatedShare],
-              ['Buchstaben gefestigt', ov.char.consolidatedShare],
-            ] as const).map(([label, v]) => (
-              <>
-                <div class="row sub">
-                  <span class="muted">{label}</span>
-                  <span class="muted">{Math.round(v * 100)} %</span>
-                </div>
-                <div class="bar thin" role="progressbar" aria-label={label} aria-valuenow={Math.round(v * 100)} aria-valuemin={0} aria-valuemax={100}>
-                  <i style={{ width: `${v * 100}%` }} />
-                </div>
-              </>
-            ))}
-          <small class="muted">Falsche Antworten kommen nach kurzem Abstand wieder.</small>
+          <small class="muted">
+            {recheckAll + refreshAll === 0
+              ? 'Keine Kontrollen oder Auffrischungen fällig.'
+              : `${recheckAll > 0 ? plural(recheckAll, 'Kontrolle von gestern', 'Kontrollen von gestern') : ''}${recheckAll > 0 && refreshAll > 0 ? ' · ' : ''}${refreshAll > 0 ? `${plural(refreshAll, 'Auffrischung', 'Auffrischungen')} fällig` : ''}`}
+          </small>
         </section>
+
+        {MODULES.map((m) => <ModuleCard module={m} sts={statuses[m]} />)}
 
         {backupDue && (
           <section class="card notice">
@@ -107,35 +119,16 @@ export function Home() {
           </section>
         )}
 
-        <FilterChip />
-
         <section class="tiles">
-          <a class="tile" href="#/buchstaben">
-            <span class="g"><Hi>क</Hi></span>
-            <b>Buchstaben</b>
-            <small>{ov ? `${ov.char.due} fällig · ${ov.char.fresh} neu` : '…'}</small>
-          </a>
-          <a class="tile" href="#/vokabeln">
-            <span class="g"><Hi>पानी</Hi></span>
-            <b>Vokabeln</b>
-            <small>{st ? `${st.due} fällig · ${st.newCards} neu` : '…'}</small>
-          </a>
-          <a class="tile" href="#/lesen">
-            <span class="g"><Hi>माँ</Hi></span>
-            <b>Lesen</b>
-            <small>{ov ? `${ov.read.due} fällig · ${ov.read.fresh} neu` : '…'}</small>
-          </a>
           <div class="tile soon" aria-disabled="true">
             <span class="g"><span class="ic"><IconEar /></span></span>
             <b>Hören</b>
             <small>kommt bald</small>
           </div>
-          <div class="tile wide soon" aria-disabled="true">
+          <div class="tile soon" aria-disabled="true">
             <span class="g"><span class="ic"><IconMic /></span></span>
-            <div>
-              <b>Sprechen</b>
-              <small>kommt bald</small>
-            </div>
+            <b>Sprechen</b>
+            <small>kommt bald</small>
           </div>
         </section>
       </div>

@@ -363,6 +363,8 @@ Die Datenbasis liegt als JSON im Repo und wird von einem **separaten Inhalte-Bot
 
 **Schema 1.1.0** (05.12.2026, `contentVersion` z. B. `2026-12-05.2`). Kurze Änderungsnotiz gegenüber 1.0.0: optionale Felder `draft` und `notes` an allen Item-Typen; `title.translit`; an `words[]` zusätzlich `translit` und eine Formglosse `de` (Lemma bleibt in `vocabId`); `situationDe` am Dialog (und optional am Zug); Umschrift-Konventionen für `translit.de` und `translit.iast` (6.5, 6.4); Tag `eigenname` (kein SRS); Matra-Koordinaten im Silbenrahmen क+Matra; `tf`-Konvention (6.9); Manifest-Feld `notes` für Lizenz- und Herkunftshinweise; optionales Feld `source.derivedFrom`; CI-Regel 6.10 für v1 als Warnung; optionale Freigabeliste (6.10). Das maschinenlesbare Schema liegt z. B. unter `inhalte-tools/schema/v1.1.0.json`. Dieses Kapitel bleibt die normative Beschreibung.
 
+**Änderungsnotiz 06.12.2026 (bleibt Schema 1.1.0, additiv):** neues optionales Feld `pronunciationDe` an Zeichen (6.4); Schreibkonvention der Strichdaten präzisiert (6.4); Stufen-Regel für Texte (6.11 Nr. 8). Ein Versionssprung ist nach 6.11 Nr. 1 nur bei Breaking Changes Pflicht; das Feld ist optional, das App-Schema (`app/src/content/schema.ts`) wurde im selben Stand ergänzt. `contentVersion` z. B. `2026-12-06.1`.
+
 ### 6.1 Paketstruktur 📌
 
 ```
@@ -433,6 +435,7 @@ Weitere Dateien sind erlaubt, müssen aber im Manifest stehen. Die optionale Fre
     }
   ],
   "confusableWith": ["char.pha"],
+  "pronunciationDe": "k ohne Hauch, wie in „Skat“ (weicher als k in „Kamm“).",
   "notes": "",
   "source": { "origin": "content-bot", "license": "CC-BY-4.0", "reviewed": { "by": null, "date": null } }
 }
@@ -443,6 +446,8 @@ Weitere Dateien sind erlaubt, müssen aber im Manifest stehen. Die optionale Fre
 - Bei Matras beschreibt `strokes` die Striche der Matra selbst. Die Koordinaten liegen im Einheitsquadrat der Silbe aus Träger-Konsonant **क** + Matra (📌 Standardträger क, außer die Matra wird explizit an einem anderen geübt); der Träger selbst ist in `strokes` nicht enthalten. Die Übung kann die Striche über den Träger legen.
 - `translit.de` auf **Zeichenkarten** schreibt Langvokale **doppelt** (`aa`, `ii`, `uu`), damit अ/आ, इ/ई, उ/ऊ unterscheidbar bleiben. (Bei Wörtern gilt die einfache Schreibung, siehe 6.5.) `translit.iast` verwendet für ऋ/ृ das vokalische r mit Kombinierzeichen U+0325 (`r̥`).
 - `stage`: optionale Etappe innerhalb A1 (z. B. erst Vokale, dann Konsonanten, dann Matras).
+- `pronunciationDe` (optional, string, 1–200 Zeichen, seit 06.12.2026): kurzer deutscher Aussprachehinweis für das Zeichen, korrekt für Standard-Hindi (Behauchung, Retroflexe, Dentale, Nasale; bei Matras mit Beispiel am Träger क). Nur Hinweistext, keine Lautschrift-Pflicht. Im Inhaltspaket für alle Zeichen gesetzt.
+- 📌 **Schreibkonvention der Strichdaten** (einheitlich für alle Zeichen): übliche Schulschreibweise; Körper des Zeichens zuerst (oben/links beginnend), dann senkrechter Stamm von oben nach unten, **Kopflinie (Shirorekha) zuletzt**, von links nach rechts. Ein Punkt (z. B. bei ङ) folgt nach der Kopflinie. Kleine Ansätze und Knicke, die beim Schreiben ohne Absetzen entstehen (z. B. die Spitze in der Mitte von अ, उ, घ, ध, छ), gehören zum Hauptstrich und sind kein eigener Strich. ि: zuerst der senkrechte Strich links vom Träger (von oben nach unten), dann der Bogen vom oberen Ende mit Haken nach links über die Kopflinie nach rechts bis zum Träger. ी: Bogen vom Träger über die Kopflinie nach rechts, dann der senkrechte Strich.
 - Zeichen ohne `strokes` darf die App nur mit Glyphen-Überlagerung und Selbstbewertung anbieten; für den automatischen Abgleich im MVP sind Strichdaten **pflicht**, sobald das Zeichen ausgeliefert wird 📌.
 - Herkunft der Strichdaten in v1: selbst konstruiert (Skelett einer Formvorlage, von Hand gruppierte übliche Schreibreihenfolge). Lizenz der eigenen Striche: **CC BY 4.0**. Formvorlage: Noto Sans Devanagari, **SIL OFL 1.1** (die Schrift ist nicht Teil des Pakets). Das steht in `notes` des Zeichens, optional in `source.derivedFrom` und in `manifest.notes`.
 
@@ -608,13 +613,14 @@ Für spätere Produktions-Deploys (nach v1) kann wieder gelten: CI erlaubt ein I
 Lizenzvorgabe für selbst erzeugte Inhalte und die selbst konstruierten Strichdaten: **CC BY 4.0**. Formvorlage der Striche (nicht im Paket): Noto Sans Devanagari, SIL OFL 1.1.
 
 ### 6.11 Vertrag gegenüber dem Inhalte-Bot
-1. Ausgabe entspricht `schemaVersion` (semver). Bei Breaking Changes steigt die Hauptversion; die App kennt Migrationsregeln oder lehnt das Paket ab. 1.1.0 ist gegenüber 1.0.0 additiv (neue optionale Felder).
+1. Ausgabe entspricht `schemaVersion` (semver). Bei Breaking Changes steigt die Hauptversion; die App kennt Migrationsregeln oder lehnt das Paket ab. 1.1.0 ist gegenüber 1.0.0 additiv (neue optionale Felder). Weitere optionale Felder können innerhalb 1.1.0 mit Änderungsnotiz ergänzt werden, wenn das App-Schema im selben Stand angepasst wird (die App prüft streng und lehnt unbekannte Felder ab).
 2. Jede Hindi-Zeichenkette hat `translit.de` und `translit.iast` (Konventionen in 6.4 und 6.5).
 3. Wortlisten an Sätzen/Dialogen/Geschichten sind vollständig und in der richtigen Reihenfolge.
 4. Keine Audiodateien, keine zur Laufzeit zu erzeugenden Felder.
 5. Register: Alltags-Hindi, Höflichkeitsform आप als Standard in Dialogen, andere Stufen nur bewusst und getaggt 📌 (fachlich prüfen ⚠️).
 6. Erstes Inhaltspaket 📌: nur Thema **Familie und Alltag zu Hause**, Stufe **A1**; Buchstaben nur Standard-Vokale, -Konsonanten und Matras (mit Strichdaten), keine Konjunkte. Weitere Themen später gezielt.
 7. Der Bot erfindet keine Lizenz fremder Texte und keine unsicheren sprachlichen Fakten; Unsicheres markieren. Nur originäre oder klar lizenzierte Inhalte, Quelle in `source` nachvollziehbar.
+8. Stufe = `difficulty` innerhalb `level` (die App bildet daraus die Lektionen je Stufe). Die `difficulty` eines Satzes, Dialogs oder einer Geschichte ist **mindestens** die höchste `difficulty` der verwendeten Vokabeln, damit jedes Wort spätestens in derselben Stufe eingeführt ist. Jeder Dialog hat 2–3 Fragen (Prüfskript).
 
 Ein maschinenlesbares JSON-Schema (Draft 2020-12) wird im Repo neben dem Paket gepflegt (Datei z. B. `inhalte-tools/schema/v1.1.0.json`); dieses Kapitel ist die normative Beschreibung.
 
@@ -799,3 +805,63 @@ Die Feature- und Design-Fragen aus v0.2 sind mit der Abnahme vom **05.12.2026** 
 - **PWA:** Progressive Web App.
 - **TTS:** Sprachausgabe (`SpeechSynthesis`).
 - **Inhalte-Bot:** separates System, das die JSON-Datenbasis erzeugt; nicht Teil der Laufzeit-App.
+
+---
+
+## 11. Lektionen (Lernkonzept ab Etappe 3) 📌
+
+Dieses Kapitel **ersetzt** für Buchstaben, Vokabeln und Lesen die zeitbasierte SRS-Logik aus Kap. 3 (SM-2-light, Minutenraster, Tageslimits für neue Inhalte). Das Konzept wurde vom Nutzer abgenommen. Der Quellcode liegt in `app/src/lesson/` (reine Logik, ohne UI).
+
+### 11.1 Grundprinzip
+
+- Jede **Stufe** ist eine **Lektion** mit festem Inhalt. Fortschritt wird je Lektion gezeigt („14 von 20 sitzen“), nicht als Tagesziel für neue Karten.
+- Eine Aufgabe (Karte) ist ein Paar *Inhalt × Facette* (Vokabeln: bis zu vier Richtungen, Buchstaben: `write`, Lesen: `read_item`). Sie hat einen Status: **neu → offen → sitzt → gefestigt**.
+- **Üben mit Hilfe:** Nach jeder Aufgabe nur *Richtig* / *Falsch*, ohne Zeitangabe. Die App schlägt die Bewertung vor (z. B. „Lösung angesehen“ → Falsch, Zeichnung über der Schwelle → Richtig); der Nutzer kann sie ändern.
+- **Falsch:** Aufgabe wird *offen* und kommt in derselben Sitzung nach 3–5 anderen Aufgaben wieder (höchstens 3 Wiederholungen je Sitzung) und am nächsten Lerntag erneut (**Tagesgrenze 04:00**).
+- **Richtig:** Aufgabe *sitzt* und kommt in der Lektion nicht wieder.
+
+### 11.2 Abschlusstest und Freischaltung
+
+- Der Test ist frei, sobald in der Lektion **alles sitzt**. Er hat **keine Hilfe** (keine Umschrift-Umschaltung, keine Übersetzung, keine Sprachausgabe, kein Wort-Tipp, keine Beispiele, keine Selbstbewertung – die App bewertet selbst).
+- **10–12 gemischte Aufgaben** (`TEST_MAX = 12`; weniger Aufgaben → alle, mindestens 10 werden aufgefüllt, wenn genug unterschiedliche Inhalte da sind). Auswahl: verschiedene Inhalte, nach Art geschichtet, zufällige Facette je Inhalt; Lesen: genau eine Verständnisfrage je Text.
+- **Bestanden ab ≥ 80 %** (`PASS_RATIO`). Das schaltet die nächste Lektion frei. Falsche Testaufgaben werden *offen* und gehen zurück in die Lektion. Der Test ist beliebig oft wiederholbar. Ein abgebrochener Test zählt nicht (Ergebnis wird erst am Ende gespeichert).
+- Bestandener Test: alle sitzenden Aufgaben werden **gefestigt** und in den Auffrischplan aufgenommen.
+- **Freischaltkette** je Modul linear: Die erste Lektion ist frei, jede weitere braucht die bestandene vorherige. Gesperrte Lektionen sind sichtbar. Einstellung **„Alle Stufen freischalten“** öffnet alles.
+
+### 11.3 Auffrischen
+
+- Gefestigte Aufgaben kommen nach **7 Tagen, 30 Tagen, 90 Tagen, dann 180 Tagen** zur Auffrischung (`REFRESH_DAYS`).
+- **Falsch** beim Auffrischen: zurück auf kurze Abstände (nächster Lerntag, danach wieder 7 Tage usw.). **Richtig:** nächste Stufe (höchstens die letzte).
+
+### 11.4 Freies Üben
+
+Gefiltert nach Art/Schwierigkeit (Vokabeln, Lesen) bzw. Gruppe (Buchstaben). **Nur positiv** (dokumentierte Entscheidung): Ein richtiges Ergebnis kann eine Aufgabe auf *sitzt* setzen, ein *Falsch* ändert den Lernstand nicht (kein Zurückfallen im freien Üben).
+
+### 11.5 Lektionszuschnitt
+
+| Modul | Zuschnitt |
+|---|---|
+| Buchstaben | Feste Positionsblöcke in Datenreihenfolge: Vokale 1 (6), Vokale 2 (5), Konsonanten 1/2/3 (10/10/13), Matras 1/2 (5/5) = 7 Lektionen. Kommen mit neuen Daten weitere Zeichen dazu, entstehen Zusatzlektionen („Rest“). |
+| Vokabeln | Stufe = Schwierigkeit (je Niveau). Große Stufen werden gleichmäßig geteilt (höchstens 15 Wörter je Lektion), Wörter nach ID; Eigennamen sind ausgenommen. Reihenfolge der Aufgaben: Blöcke von 5 Wörtern × alle aktiven Richtungen. |
+| Lesen | Stufe = Schwierigkeit. Große Stufen gleichmäßig geteilt (höchstens 20 Texte); Sätze, Dialoge und Geschichten gemischt. |
+
+Mit Stand `contentVersion 2026-12-06.1`: Buchstaben 7 Lektionen; Vokabeln Stufe 1 = 8 Lektionen, Stufe 2 = 5; Lesen Stufe 1 = 3, Stufe 2 = 3, Stufe 3 = 1.
+
+### 11.6 Startseite und Navigation
+
+Startseite: je Modul die **aktuelle Lektion** mit Fortschritt und Knopf *Lektion fortsetzen* / *Abschlusstest* / *Auffrischen fällig*. Je Modul eine Lektionsübersicht mit Status (neu, läuft, Test frei, bestanden, gesperrt) und Auffrisch-Zähler.
+
+### 11.7 Datenmodell, Migration, Export
+
+- IndexedDB **Version 2**: Stores `progress` (eine Zeile je Aufgabe: `status`, `recheckAt`, `stage`, `dueAt`, Zähler), `lessons` (bestanden am, Versuche, letzte/beste Quote), `reviewLog`, `userVocab`, `kv`. Die alten `cards` bleiben als Rückfallkopie erhalten.
+- **Überführung des alten SM-2-Stands** (einmalig, idempotent über `meta:dataRev = 2`): nie geübt → entfällt; „kann ich schon“ oder Intervall ≥ 3 Tage → *sitzt*; alles andere → *offen*. Bestandene Lektionen werden nicht übernommen (Test muss neu gemacht werden). Altes Log: „Nochmal“ → falsch, sonst richtig.
+- **Export `schemaVersion` 2** (`progress`, `lessons`, Log). Sicherungen der Version 1 bleiben importierbar und werden überführt. Zusammenführen: neuerer `updatedAt` gewinnt je Aufgabe; bei Lektionen früheste Bestehens-Zeit, größte Versuchszahl/beste Quote.
+- Einstellungen: `settingsRev` 3; neu `unlockAll`; entfallen `newPerDay`, `newCharsPerDay`. Die Schwierigkeitsgrenze gilt nur noch im freien Üben (Vokabeln, Lesen).
+
+### 11.8 Entscheidungen und Grenzen
+
+- Offene Tageskontrollen (*recheckAt*) blockieren den Test nicht; sie bleiben als kurzer Abstand beim Auffrischen erhalten (gefestigt mit Stufe −1).
+- Ein richtig beantworteter Testeintrag löscht eine offene Kontrolle.
+- Wörter aus dem Lesen werden nicht mehr „zu Vokabeln hinzugefügt“ (Tageslimit entfällt); stattdessen Sprung zur Vokabellektion bzw. „Kenne ich schon“.
+- Aussprache-Hinweise (`pronunciationDe`) der Buchstaben werden in der Lösung angezeigt und als „noch nicht fachlich geprüft“ gekennzeichnet (wie die Strichfolge).
+- Grenzen: Die Schwellen und Intervalle sind Konzeptannahmen, nicht an echten Lernern erprobt. Der Test wählt zufällig; bei sehr kleinen Lektionen (< 10 Inhalte) kann er weniger als 10 Aufgaben haben.

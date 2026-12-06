@@ -1,10 +1,5 @@
-/** Lesen: Texte (Sätze, Dialoge, Geschichten), Wortsegmente, Karten, Bewertung. */
+/** Lesen: Texte (Sätze, Dialoge, Geschichten), Wortsegmente (Lektionen siehe lesson/lessons.ts). */
 import type { ContentPackage, Dialogue, Sentence, Story } from '../content/schema';
-import type { ReviewLogEntry } from '../db/types';
-import { type Settings, withinFilter } from '../lib/settings';
-import { dueToday } from '../srs/queue';
-import { type Card, type Grade, isConsolidated, newCard } from '../srs/srs';
-import { introducedToday } from '../vocab/vocab';
 
 export const READ_MODULE = 'read';
 export const READ_FACET = 'read_item';
@@ -103,55 +98,7 @@ export function segmentItem(it: ReadItem): { segments: Segment[][]; words: Word[
   };
 }
 
-// --- Karten --------------------------------------------------------------
-
-export function readCards(cards: Iterable<Card>, ids: Set<string>): Card[] {
-  return [...cards].filter((c) => c.module === READ_MODULE && ids.has(c.itemId));
-}
-
-/** Heute schon verbrauchte neue Inhalts-Items aus Lesen */
-export function readIntroducedToday(log: ReviewLogEntry[], now: number): Set<string> {
-  return introducedToday(log, now, READ_MODULE);
-}
-
-/** Neue Lese-Items im gemeinsamen Tageslimit (budget = restliche neue Items) */
-export function planNewRead(items: ReadItem[], cards: Map<string, Card>, s: Settings, budget: number, now: number, kind?: ReadKind): Card[] {
-  const out: Card[] = [];
-  for (const it of items) {
-    if (out.length >= budget) break;
-    if (kind && it.kind !== kind) continue;
-    if (!withinFilter(it.data, s) || cards.has(readCardId(it.id))) continue;
-    out.push(newCard(it.id, READ_FACET, READ_MODULE, now));
-  }
-  return out;
-}
-
-export interface ReadStats {
-  due: number;
-  fresh: number;
-  total: number;
-  inFilter: number;
-  consolidatedShare: number;
-}
-
-export function readStats(items: ReadItem[], cards: Map<string, Card>, s: Settings, budget: number, now: number): ReadStats {
-  const mine = readCards(cards.values(), new Set(items.map((i) => i.id)));
-  return {
-    due: dueToday(mine, now).length,
-    fresh: planNewRead(items, cards, s, budget, now).length,
-    total: items.length,
-    inFilter: items.filter((i) => withinFilter(i.data, s)).length,
-    consolidatedShare: items.length ? mine.filter(isConsolidated).length / items.length : 0,
-  };
-}
-
-/**
- * Bewertungsvorschlag nach den Verständnisfragen:
- * alles richtig → Gut; höchstens ein Fehler bei ≥ 3 Fragen → Schwer; sonst Nochmal.
- * Ohne Fragen: Selbstbewertung, Vorschlag Gut.
- */
-export function suggestReadGrade(correct: number, total: number): Grade {
-  if (total === 0 || correct === total) return 2;
-  if (total >= 3 && total - correct === 1) return 1;
-  return 0;
+/** Vorschlag „Richtig“, wenn alle Verständnisfragen stimmen; ohne Fragen: Selbstbewertung, Vorschlag „Richtig“. */
+export function suggestReadCorrect(correct: number, total: number): boolean {
+  return total === 0 || correct === total;
 }

@@ -60,3 +60,19 @@ describe('Hilfe-Standard und Settings-Migration', () => {
     expect(r.settings.helpTranslation).toBe('on');
   });
 });
+
+describe('Settings-Migration auf Lektionsmodell (Rev 3)', () => {
+  it('Standard: Stufen gesperrt, unlockAll aus', () => {
+    expect(DEFAULT_SETTINGS.unlockAll).toBe(false);
+    expect(CURRENT_SETTINGS_REV).toBe(3);
+  });
+  it('Rev 2 → 3: bewusst gewähltes „An“ bleibt (Hilfe-Migration läuft nur einmal, bei Rev < 2)', () => {
+    const r = migrateSettings({ helpTranslit: 'on', helpTranslation: 'on', settingsRev: 2, newPerDay: 6, newCharsPerDay: 2 });
+    expect(r.changed).toBe(true);
+    expect(r.settings.helpTranslit).toBe('on');
+    expect(r.settings.helpTranslation).toBe('on');
+    expect(r.settings.unlockAll).toBe(false);
+    expect(r.settings.settingsRev).toBe(3);
+    expect('newPerDay' in r.settings).toBe(false);
+  });
+});

@@ -317,12 +317,9 @@ export function compareStrokes(user: Stroke[], ref: Stroke[], mode: 'shape' | 'f
   return { ...best, score: Math.round(best.score * pos) };
 }
 
-/** Notenvorschlag aus Punktzahl und Schwelle (Kap. 3.2 / 5a). */
-export function gradeFromScore(score: number, threshold: number): 0 | 1 | 2 | 3 {
-  if (score < threshold) return 0;
-  if (score < threshold + 8) return 1;
-  if (score >= Math.max(threshold + 18, 92)) return 3;
-  return 2;
+/** Vorschlag „Richtig“, wenn die Punktzahl die eingestellte Schwelle erreicht. */
+export function passesThreshold(score: number, threshold: number): boolean {
+  return score >= threshold;
 }
 
 /* ---------- Hilfen für die Glyphen-Überlagerung (reine Funktionen auf Alphamasken) ---------- */

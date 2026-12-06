@@ -143,6 +143,12 @@ for c in chars:
     if not c.get('draft') and not c.get('source', {}).get('reviewed', {}).get('date'):
         W('%s: Strichdaten ohne Review und ohne draft' % c['id'])
 if len({c['glyph'] for c in chars}) != len(chars): E('doppelte Glyphen')
+# pronunciationDe (optional, Spec 6.4): wenn vorhanden, nicht leer, kurz; im Paket für alle Zeichen erwartet (Warnung)
+for c in chars:
+    pr = c.get('pronunciationDe')
+    if pr is None: W('%s: pronunciationDe fehlt (optional, im Paket aber für alle Zeichen vorgesehen)' % c['id']); continue
+    if not pr.strip(): E('%s: pronunciationDe leer' % c['id'])
+    if len(pr) > 200: E('%s: pronunciationDe länger als 200 Zeichen' % c['id'])
 
 # ---------------------------------------------------------------- Vokabeln
 POS = {'noun', 'verb', 'adj', 'adv', 'pron', 'postp', 'num', 'other'}
@@ -229,7 +235,8 @@ for d in dlgs:
                 if tok not in known_surface and tok not in {w['hi'] for dd in dlgs for w in dd['words']} and tok not in {w['hi'] for st in stories for p in st['paragraphs'] for w in p['words']} and tok not in {x['hi'] for x in vocab}:
                     W('%s %s: Variante enthält Wort außerhalb der Texte/Vokabeln: %s' % (d['id'], t['id'], tok))
             if v == t['hi']: E('%s %s: Variante identisch zu hi' % (d['id'], t['id']))
-    check_questions(d['id'], d.get('questions', []), 0)
+    check_questions(d['id'], d.get('questions', []), 2)
+    if len(d.get('questions', [])) > 3: E('%s: mehr als 3 Fragen (Auftrag: 2–3 je Dialog)' % d['id'])
     if not d.get('situationDe'): E('%s: situationDe fehlt' % d['id'])
     ttl = d['title']; 
     if len(ttl['translit']['de'].split(' ')) != len(strip_punct(ttl['hi']).split(' ')): E('%s: Titel-translit' % d['id'])
@@ -240,6 +247,17 @@ for st in stories:
                     p['translit']['de'], p['translit']['iast'], used)
     check_questions(st['id'], st['questions'], 2)
     if len(st['paragraphs']) < 3: W('%s: wenige Absätze' % st['id'])
+
+# Stufe (difficulty) der Texte >= höchste Stufe der verwendeten Vokabeln (App: Filter difficulty <= maxDifficulty)
+def text_words(it):
+    if 'paragraphs' in it: return [w for p in it['paragraphs'] for w in p['words']]
+    return it['words']
+for it in list(sents) + list(dlgs) + list(stories):
+    ds = [vids[w['vocabId']]['difficulty'] for w in text_words(it) if w.get('vocabId') in vids]
+    if ds and max(ds) > it['difficulty']:
+        hi = sorted({vids[w['vocabId']]['hi'] for w in text_words(it) if w.get('vocabId') in vids and vids[w['vocabId']]['difficulty'] > it['difficulty']})
+        E('%s: difficulty %d < Vokabel-Stufe %d (%s)' % (it['id'], it['difficulty'], max(ds), ' '.join(hi)))
+infos.append('Texte je Stufe: Sätze %s, Dialoge %s, Geschichten %s' % (dict(sorted(Counter(x['difficulty'] for x in sents).items())), dict(sorted(Counter(x['difficulty'] for x in dlgs).items())), dict(sorted(Counter(x['difficulty'] for x in stories).items()))))
 
 # Vokabelabdeckung
 unused = [v for k, v in vids.items() if k not in used]
@@ -265,8 +283,8 @@ for v in vocab:
     td, ti = sent_translit(ex['hi'])
     if (td, ti) != (ex['translit']['de'], ex['translit']['iast']): E('%s: Beispiel-translit nicht reproduzierbar' % v['id'])
 
-# Mengen (Auftrag: Richtwerte)
-rng = [('vocab', len(vocab), 120, 180), ('sentences', len(sents), 40, 60), ('dialogues', len(dlgs), 8, 12), ('stories', len(stories), 3, 5)]
+# Mengen (Auftrag v1: Richtwerte; erweitert mit der Nachlieferung 2026-12-06: +≥15 Sätze, +≥4 Dialoge, +2 Geschichten je Stufe 1 und 2)
+rng = [('vocab', len(vocab), 120, 180), ('sentences', len(sents), 40, 100), ('dialogues', len(dlgs), 8, 25), ('stories', len(stories), 3, 10)]
 for n, c, lo, hi in rng:
     infos.append('Anzahl %s: %d (Richtwert %d–%d)%s' % (n, c, lo, hi, '' if lo <= c <= hi else '  <-- außerhalb'))
     if not lo <= c <= hi: W('Anzahl %s außerhalb Richtwert' % n)
@@ -339,8 +357,8 @@ for label, items, getter in (
             if q.get('type') == 'tf':
                 tfs.append(q['id'])
 infos.append('tf-Fragen: %d (%s)' % (len(tfs), ', '.join(tfs) or 'keine'))
-if not (6 <= len(tfs) <= 10):
-    W('Anzahl tf-Fragen %d liegt außerhalb des Zielkorridors 6–10' % len(tfs))
+if len(tfs) < 6:  # v1: Korridor 6–10; seit Nachlieferung 2026-12-06 (2–3 Fragen je Dialog) nur noch Untergrenze
+    W('Anzahl tf-Fragen %d unter der Untergrenze 6' % len(tfs))
 
 # Freigabeliste
 fg_path = os.path.join(HERE, 'freigabe.json')

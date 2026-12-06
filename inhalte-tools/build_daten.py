@@ -108,8 +108,7 @@ write('vocab.json', vocab)
 
 # ------------------------------------------------------------------ Sätze
 SENT_CHECK = {  # nach Sichtprüfung: Natürlichkeit zur Gegenprüfung durch Muttersprachler
- 'ऊपर छत है और नीचे आँगन है।': 'PRÜFEN (Muttersprachler): Natürlichkeit/Wortwahl (छत als Dach vs. Dachterrasse).',
- 'मेरा एक छोटा भाई है।': 'PRÜFEN (Muttersprachler): „एक“ vor „छोटा भाई“; alternativ ohne एक.',
+ # 2026-12-06: sent.a1.045 bestätigt (मेरा एक छोटा भाई है। ist natürliches Standard-Hindi), sent.a1.057 umgeschrieben -> keine offenen Punkte
 }
 for s in sentences:
     if s['hi'] in SENT_CHECK:
@@ -152,6 +151,7 @@ for n, st in enumerate(STORY, 1):
 write('stories.json', stories)
 
 # ------------------------------------------------------------------ Zeichen
+from aussprache import PRON
 strokes_all = json.load(open(os.path.join(HERE, 'work', 'strokes.json'), encoding='utf-8'))
 CH_TR = {  # id: (de, iast)
  'a': ('a', 'a'), 'aa': ('aa', 'ā'), 'i': ('i', 'i'), 'ii': ('ii', 'ī'), 'u': ('u', 'u'), 'uu': ('uu', 'ū'),
@@ -181,6 +181,8 @@ SPECIAL = {
  'char.nya': 'ञ ist selten; Schreibreihenfolge unsicher (PRÜFEN).',
  'char.ssa': 'ष: Schreibreihenfolge der Diagonale unsicher (PRÜFEN).',
  'char.ba': 'ब: Diagonale im Inneren der Schleife, Reihenfolge unsicher (PRÜFEN).',
+ 'char.la': 'ल: seit 2026-12-06 Beginn am inneren Haken, dann große Schleife, danach Verbindung zum Stamm; Reihenfolge PRÜFEN.',
+ 'char.matra.uu': 'ू: ein Strich, Beginn am rechten Schwanzende; ob die Schule am Träger/an der Schleife beginnt, ist unsicher (PRÜFEN).',
 }
 chars = []
 def out_strokes(st):
@@ -206,6 +208,7 @@ for k, g in MATRAS:
                   "tags": ["core", "matra"], "strokes": out_strokes(strokes_all[cid]),
                   "confusableWith": (['char.matra.' + MCONF[k]] if k in MCONF else []), "notes": '', "source": source_char(), "draft": True})
 for c in chars:
+    c['pronunciationDe'] = PRON[c['id']]
     n = STROKE_NOTE
     if c['type'] == 'matra':
         n += ' Koordinaten im Einheitsquadrat der Silbe aus Träger क + Matra; die Striche enthalten nur die Matra selbst (nicht den Träger क).'
@@ -215,7 +218,7 @@ for c in chars:
 write('characters.json', chars)
 
 # ------------------------------------------------------------------ Manifest
-write('manifest.json', {"schemaVersion": "1.1.0", "contentVersion": "2026-12-05.2", "targetLocale": "hi-IN", "sourceLocale": "de",
+write('manifest.json', {"schemaVersion": "1.1.0", "contentVersion": "2026-12-06.1", "targetLocale": "hi-IN", "sourceLocale": "de",
       "transliterationSchemes": ["de", "iast"],
       "notes": 'Lizenz der eigenen Inhalte und der selbst konstruierten Strichdaten: CC BY 4.0. Formvorlage der Striche: Noto Sans Devanagari (SIL OFL 1.1); die Schrift ist nicht Teil des Pakets. Die App nutzt die Strichreihenfolge nur als Hinweis. Items mit Tag eigenname gehören nicht in den SRS-Lernwortschatz.',
       "files": [{"type": t, "path": t + ".json"} for t in ("characters", "vocab", "sentences", "dialogues", "stories")]})

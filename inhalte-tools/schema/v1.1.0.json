@@ -237,6 +237,12 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "pronunciationDe": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "optional (seit 1.1.0, additiv 2026-12-06): kurzer deutscher Aussprachehinweis"
         }
       }
     },

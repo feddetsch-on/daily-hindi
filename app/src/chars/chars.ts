@@ -1,11 +1,7 @@
-/** Buchstaben-Modul: Gruppen, Karten, neue Zeichen pro Tag, Zahlen. */
+/** Buchstaben-Modul: Gruppen, Karten, Hilfen (Lektionen siehe lesson/lessons.ts). */
 import type { Character } from '../content/schema';
-import type { ReviewLogEntry } from '../db/types';
 import type { Settings } from '../lib/settings';
 import { translitForced } from '../lib/text';
-import { dueToday } from '../srs/queue';
-import { type Card, isConsolidated, newCard } from '../srs/srs';
-import { introducedToday } from '../vocab/vocab';
 import type { Stroke } from './match';
 
 export const CHAR_MODULE = 'char';
@@ -47,46 +43,4 @@ export function promptTranslit(c: Character, carrier: Character | undefined, s: 
   if (c.type !== 'matra' || !carrier) return own;
   const k = translitForced(carrier.translit, s).replace(/a$/, '');
   return k + own;
-}
-
-export function charCards(cards: Iterable<Card>, ids: Set<string>): Card[] {
-  return [...cards].filter((c) => c.module === CHAR_MODULE && ids.has(c.itemId));
-}
-
-/** Neue Zeichen für heute (Datenreihenfolge innerhalb der Gruppe), Limit „Neue Zeichen pro Tag“ */
-export function planNewChars(
-  chars: Character[],
-  cards: Map<string, Card>,
-  s: Settings,
-  log: ReviewLogEntry[],
-  now: number,
-  group?: CharGroup,
-): Card[] {
-  const budget = Math.max(0, s.newCharsPerDay - introducedToday(log, now, CHAR_MODULE).size);
-  const out: Card[] = [];
-  for (const c of practiceChars(chars, group)) {
-    if (out.length >= budget) break;
-    if (!cards.has(charCardId(c.id))) out.push(newCard(c.id, CHAR_FACET, CHAR_MODULE, now));
-  }
-  return out;
-}
-
-export interface CharStats {
-  due: number;
-  fresh: number;
-  total: number;
-  started: number;
-  consolidatedShare: number;
-}
-
-export function charStats(chars: Character[], cards: Map<string, Card>, s: Settings, log: ReviewLogEntry[], now: number, group?: CharGroup): CharStats {
-  const list = practiceChars(chars, group);
-  const mine = charCards(cards.values(), new Set(list.map((c) => c.id)));
-  return {
-    due: dueToday(mine, now).length,
-    fresh: planNewChars(chars, cards, s, log, now, group).length,
-    total: list.length,
-    started: mine.filter((c) => c.state !== 'new').length,
-    consolidatedShare: list.length ? mine.filter(isConsolidated).length / list.length : 0,
-  };
 }
