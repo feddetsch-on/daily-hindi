@@ -14,8 +14,8 @@ const help = z.enum(['on', 'off', 'after']);
 
 export const settingsSchema = z.object({
   theme: z.enum(['system', 'light', 'dark']).default('system'),
-  helpTranslit: help.default('on'),
-  helpTranslation: help.default('on'),
+  helpTranslit: help.default('after'),
+  helpTranslation: help.default('after'),
   translitMode: z.enum(['de', 'iast', 'off']).default('de'),
   drawAccuracy: z.enum(['low', 'medium', 'high']).default('medium'),
   dailyGoalMin: z.number().int().min(5).max(30).default(15),
@@ -33,10 +33,37 @@ export const settingsSchema = z.object({
   maxLevel: z.enum(['A1', 'A2', 'B1']).default('A1'),
   maxDifficulty: z.number().int().min(1).max(5).default(2),
   ttsRate: z.number().min(0.7).max(1).default(0.9),
+  /** 2 = Hilfe-Standard „Nach Antwort“ (Migration aus Etappe 1/2, dort war der Standard „An“) */
+  settingsRev: z.number().int().optional(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
-export const DEFAULT_SETTINGS: Settings = settingsSchema.parse({});
+export const CURRENT_SETTINGS_REV = 2;
+export const DEFAULT_SETTINGS: Settings = settingsSchema.parse({ settingsRev: CURRENT_SETTINGS_REV });
+
+/**
+ * Lädt und migriert gespeicherte Einstellungen.
+ * Einmalig (settingsRev < 2): alter Standard Umschrift/Übersetzung „An“ wird zu „Nach Antwort“.
+ * Bewusst gewähltes „Aus“ bleibt. Fehlt der Datensatz, gelten die neuen Defaults.
+ */
+export function migrateSettings(raw: unknown): { settings: Settings; changed: boolean } {
+  const had = raw !== null && raw !== undefined && typeof raw === 'object';
+  const src = had ? (raw as Record<string, unknown>) : {};
+  const parsed = settingsSchema.safeParse(had ? src : { settingsRev: CURRENT_SETTINGS_REV });
+  const s = parsed.success ? parsed.data : DEFAULT_SETTINGS;
+  const rev = typeof src.settingsRev === 'number' ? src.settingsRev : had ? 0 : CURRENT_SETTINGS_REV;
+  if (rev >= CURRENT_SETTINGS_REV)
+    return { settings: { ...s, settingsRev: CURRENT_SETTINGS_REV }, changed: false };
+  return {
+    settings: {
+      ...s,
+      helpTranslit: s.helpTranslit === 'on' ? 'after' : s.helpTranslit,
+      helpTranslation: s.helpTranslation === 'on' ? 'after' : s.helpTranslation,
+      settingsRev: CURRENT_SETTINGS_REV,
+    },
+    changed: true,
+  };
+}
 
 export const ACCURACY: Record<Settings['drawAccuracy'], { label: string; threshold: number }> = {
   low: { label: 'Locker', threshold: 55 },

@@ -4,11 +4,14 @@
  * (Überdeckung der Vorlage × Genauigkeit der Zeichnung, F1-artig kombiniert).
  *
  * Koordinaten: Einheitsquadrat, y nach unten (wie characters.json).
- * - Modus "shape" (Vokale, Konsonanten): Zeichnung und Vorlage werden jeweils auf
- *   ihre eigene Bounding-Box normiert (zentriert, Seitenverhältnis erhalten) –
- *   Größe und Lage auf der Fläche spielen keine Rolle.
- * - Modus "frame" (Matras): Die Zeichnung liegt bereits im Silbenrahmen क+Matra;
- *   die Lage relativ zum Träger zählt mit.
+ * - Modus "shape" (Vokale, Konsonanten): Zeichnung und Vorlage werden auf Bounding-Box
+ *   und Schwerpunkt normiert (Seitenverhältnis erhalten). Leichte Drehung (+/-8 Grad)
+ *   wird ausprobiert. Größe und Lage auf der Fläche spielen keine Rolle.
+ * - Modus "frame" (Matras): Die Lage relativ zum Träger zählt grob mit, aber eine
+ *   begrenzte Verschiebung/Skalierung wird toleriert (die Matra muss ungefähr am
+ *   richtigen Platz sitzen, darf aber etwas verrutschen).
+ * Vor dem Vergleich werden die Striche leicht geglaettet, damit typisches Fingerzittern
+ * nicht die Tangenten und die Pfadlänge verfälscht.
  */
 
 export type Pt = [number, number];
@@ -28,16 +31,23 @@ export interface MatchResult {
 export const MATCH_PARAMS = {
   samples: 96,
   /** Richtungsabweichung (Grad), bis zu der volle Punktzahl gilt / ab der keine mehr */
-  angleFull: 25,
-  angleZero: 70,
+  angleFull: 40,
+  angleZero: 90,
   useAngle: true,
-  /** Längenverhältnis Zeichnung/Vorlage (nach Normierung): ab hier volle Punktzahl, bis hier 0 */
-  lengthRatioFull: 0.6,
-  lengthRatioZero: 0.25,
-  /** bis zu diesem Abstand volle Punktzahl (Einheitsquadrat) */
-  fullCredit: 0.04,
+  /** Längenverhältnis Zeichnung/Vorlage (nach Glättung/Normierung) */
+  lengthRatioFull: 0.45,
+  lengthRatioZero: 0.18,
+  /** Abstand mit voller Punktzahl (Einheitsquadrat) – Finger wackelt leicht */
+  fullCredit: 0.065,
   /** ab diesem Abstand keine Punkte mehr */
-  zeroCredit: 0.15,
+  zeroCredit: 0.20,
+  /** leichte Drehung, die im Formvergleich noch ausprobiert wird (Grad) */
+  rotMax: 8,
+  rotStep: 2,
+  /** Matras: maximale Nachführung von Lage und Größe */
+  frameShift: 0.14,
+  frameShiftStep: 0.035,
+  frameScales: [0.8, 0.9, 1, 1.12, 1.28] as const,
 };
 
 const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -170,29 +180,141 @@ function credit(d: number): number {
   return 1 - (d - fullCredit) / (zeroCredit - fullCredit);
 }
 
-export function compareStrokes(user: Stroke[], ref: Stroke[], mode: 'shape' | 'frame'): MatchResult {
-  const userClean = user.filter((s) => s.length > 0);
-  const empty: MatchResult = { score: 0, coverage: 0, precision: 0, userStrokes: userClean.length, refStrokes: ref.length };
-  if (!userClean.length || !ref.length) return empty;
-  let u: Stroke[] | null = userClean;
-  let r: Stroke[] | null = ref;
-  if (mode === 'shape') {
-    u = normalizeToBox(userClean);
-    r = normalizeToBox(ref);
-    if (!u || !r) return empty;
+/** Leichte Glättung (Endpunkte bleiben), dämpft Fingerzittern in Tangenten und Pfadlänge. */
+export function smoothStroke(s: Stroke, passes = 2): Stroke {
+  if (s.length < 3) return s;
+  let cur = s;
+  for (let p = 0; p < passes; p++) {
+    const n: Stroke = [cur[0]];
+    for (let i = 1; i < cur.length - 1; i++)
+      n.push([
+        (cur[i - 1][0] + 2 * cur[i][0] + cur[i + 1][0]) / 4,
+        (cur[i - 1][1] + 2 * cur[i][1] + cur[i + 1][1]) / 4,
+      ]);
+    n.push(cur[cur.length - 1]);
+    cur = n;
   }
+  return cur;
+}
+
+export function smoothStrokes(strokes: Stroke[]): Stroke[] {
+  return strokes.map((st) => smoothStroke(st));
+}
+
+export function centroid(strokes: Stroke[]): Pt | null {
+  // gleichmäßig nach Bogenlänge, sonst ziehen dicht digitalisierte Stellen den Schwerpunkt
+  const pts = sampleStrokes(strokes, 64);
+  if (!pts.length) return null;
+  let x = 0, y = 0;
+  for (const p of pts) { x += p[0]; y += p[1]; }
+  return [x / pts.length, y / pts.length];
+}
+
+/** Verschiebt so, dass der Schwerpunkt auf das Ziel fällt. */
+export function alignCentroid(strokes: Stroke[], target: Pt): Stroke[] {
+  const c = centroid(strokes);
+  if (!c) return strokes;
+  const dx = target[0] - c[0], dy = target[1] - c[1];
+  if (dx === 0 && dy === 0) return strokes;
+  return strokes.map((st) => st.map(([x, y]) => [x + dx, y + dy] as Pt));
+}
+
+export function rotateStrokes(strokes: Stroke[], deg: number, origin: Pt = [0.5, 0.5]): Stroke[] {
+  if (deg === 0) return strokes;
+  const rad = (deg * Math.PI) / 180;
+  const co = Math.cos(rad), si = Math.sin(rad);
+  const [ox, oy] = origin;
+  return strokes.map((st) =>
+    st.map(([x, y]) => {
+      const px = x - ox, py = y - oy;
+      return [ox + px * co - py * si, oy + px * si + py * co] as Pt;
+    }),
+  );
+}
+
+export function scaleAbout(strokes: Stroke[], scale: number, origin: Pt): Stroke[] {
+  if (scale === 1) return strokes;
+  const [ox, oy] = origin;
+  return strokes.map((st) => st.map(([x, y]) => [ox + (x - ox) * scale, oy + (y - oy) * scale] as Pt));
+}
+
+export function translateStrokes(strokes: Stroke[], dx: number, dy: number): Stroke[] {
+  if (dx === 0 && dy === 0) return strokes;
+  return strokes.map((st) => st.map(([x, y]) => [x + dx, y + dy] as Pt));
+}
+
+/** Mittelwert, bei dem schlecht abgedeckte Teile stärker zählen (unterscheidet ähnliche Grundformen). */
+function emphasizedMean(vals: number[]): number {
+  if (!vals.length) return 0;
+  const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const low = vals.filter((v) => v < 0.5);
+  if (!low.length) return mean;
+  const lowMean = low.reduce((a, b) => a + b, 0) / low.length;
+  return 0.55 * mean + 0.45 * lowMean;
+}
+
+function pairScore(u: Stroke[], r: Stroke[], userStrokes: number, refStrokes: number): MatchResult {
   const U = sampleWithTangents(u);
   const R = sampleWithTangents(r);
-  const coverage = R.reduce((s, p) => s + bestCredit(p, U), 0) / R.length;
-  const precision = U.reduce((s, p) => s + bestCredit(p, R), 0) / U.length;
+  if (!U.length || !R.length) return { score: 0, coverage: 0, precision: 0, userStrokes, refStrokes };
+  const covPts = R.map((p) => bestCredit(p, U));
+  const precPts = U.map((p) => bestCredit(p, R));
+  const coverage = emphasizedMean(covPts);
+  const precision = emphasizedMean(precPts);
   const f = coverage + precision === 0 ? 0 : (2 * coverage * precision) / (coverage + precision);
-  // Gekritzel bzw. viel zu wenig Tinte: Längenverhältnis als Dämpfung
   const lu = u.reduce((a, st) => a + strokeLength(st), 0);
   const lr = r.reduce((a, st) => a + strokeLength(st), 0);
   const ratio = Math.min(lu, lr) / Math.max(lu, lr, 1e-9);
   const { lengthRatioFull: rf, lengthRatioZero: rz } = MATCH_PARAMS;
   const lf = ratio >= rf ? 1 : ratio <= rz ? 0 : (ratio - rz) / (rf - rz);
-  return { score: Math.round(f * lf * 100), coverage, precision, userStrokes: userClean.length, refStrokes: ref.length };
+  return { score: Math.round(f * lf * 100), coverage, precision, userStrokes, refStrokes };
+}
+
+function better(a: MatchResult, b: MatchResult): MatchResult {
+  return b.score > a.score ? b : a;
+}
+
+export function compareStrokes(user: Stroke[], ref: Stroke[], mode: 'shape' | 'frame'): MatchResult {
+  const userClean = user.filter((st) => st.length > 0);
+  const empty: MatchResult = { score: 0, coverage: 0, precision: 0, userStrokes: userClean.length, refStrokes: ref.length };
+  if (!userClean.length || !ref.length) return empty;
+  const u0 = smoothStrokes(userClean);
+  const r0 = smoothStrokes(ref);
+  if (mode === 'shape') {
+    const uN = normalizeToBox(u0);
+    const rN = normalizeToBox(r0);
+    if (!uN || !rN) return empty;
+    const rc = centroid(rN) ?? [0.5, 0.5];
+    const u = alignCentroid(uN, rc);
+    let best = pairScore(u, rN, userClean.length, ref.length);
+    if (best.score === 100) return best;
+    const { rotMax, rotStep } = MATCH_PARAMS;
+    for (let deg = rotStep; deg <= rotMax; deg += rotStep) {
+      best = better(best, pairScore(rotateStrokes(u, deg, rc), rN, userClean.length, ref.length));
+      best = better(best, pairScore(rotateStrokes(u, -deg, rc), rN, userClean.length, ref.length));
+      if (best.score === 100) return best;
+    }
+    return best;
+  }
+  // frame: begrenzte Nachführung; Lage-Abzug nach Abstand der Schwerpunkte (vor Nachführung)
+  const { frameShift, frameShiftStep, frameScales } = MATCH_PARAMS;
+  const origin = centroid(u0) ?? [0.5, 0.5];
+  const rc = centroid(r0) ?? [0.5, 0.5];
+  let best = pairScore(u0, r0, userClean.length, ref.length);
+  if (best.score < 96) {
+    for (let dx = -frameShift; dx <= frameShift + 1e-9; dx += frameShiftStep)
+      for (let dy = -frameShift; dy <= frameShift + 1e-9; dy += frameShiftStep)
+        for (const sc of frameScales) {
+          if (dx === 0 && dy === 0 && sc === 1) continue;
+          const t = translateStrokes(scaleAbout(u0, sc, origin), dx, dy);
+          best = better(best, pairScore(t, r0, userClean.length, ref.length));
+          if (best.score === 100) break;
+        }
+  }
+  const d = Math.hypot(origin[0] - rc[0], origin[1] - rc[1]);
+  const posFull = 0.12, posZero = 0.32;
+  const pos = d <= posFull ? 1 : d >= posZero ? 0 : 1 - (d - posFull) / (posZero - posFull);
+  return { ...best, score: Math.round(best.score * pos) };
 }
 
 /** Notenvorschlag aus Punktzahl und Schwelle (Kap. 3.2 / 5a). */

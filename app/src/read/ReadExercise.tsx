@@ -31,6 +31,7 @@ export function ReadExercise({ item, card, onRated }: { item: ReadItem; card: Ca
   const app = useApp();
   const { settings } = app;
   const [shownAt] = useState(Date.now());
+  // Umschalten gilt nur für diesen Text; der nächste startet wieder mit der Einstellung (auch via key).
   const [showTl, setShowTl] = useState(settings.helpTranslit === 'on' && settings.translitMode !== 'off');
   const [showTr, setShowTr] = useState(settings.helpTranslation === 'on');
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -40,6 +41,12 @@ export function ReadExercise({ item, card, onRated }: { item: ReadItem; card: Ca
   const qs = item.data.questions;
   const allAnswered = qs.every((q) => answers[q.id] !== undefined);
   const correct = qs.filter((q) => answers[q.id] === q.answer).length;
+
+  useEffect(() => {
+    setShowTl(settings.helpTranslit === 'on' && settings.translitMode !== 'off');
+    setShowTr(settings.helpTranslation === 'on');
+    setAnswers({});
+  }, [item.id]);
 
   useEffect(() => {
     if (!allAnswered) return;

@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import { DEFAULT_SETTINGS, settingsSchema, type Settings } from '../lib/settings';
+import { migrateSettings, type Settings } from '../lib/settings';
 import type { Card } from '../srs/srs';
 import type { LearningState } from './backup';
 import type { ReviewLogEntry, UserVocab } from './types';
@@ -38,8 +38,9 @@ export async function _resetConnection(): Promise<void> {
 
 export async function loadSettings(): Promise<Settings> {
   const raw = await (await db()).get('kv', 'settings');
-  const r = settingsSchema.safeParse(raw ?? {});
-  return r.success ? r.data : DEFAULT_SETTINGS;
+  const { settings, changed } = migrateSettings(raw);
+  if (changed) await saveSettings(settings);
+  return settings;
 }
 
 export async function saveSettings(s: Settings): Promise<void> {

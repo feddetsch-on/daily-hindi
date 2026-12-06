@@ -128,6 +128,14 @@ for (const q of await page.locator('.qcard').all()) await q.locator('.opt-btn').
 await page.locator('.rate').waitFor();
 await page.locator('.rd-de').first().waitFor({ timeout: 2000 }).catch(() => undefined);
 ok(hiddenBefore && (await page.locator('.rd-de').count()) > 0, `[vorher ${hiddenBefore}, nachher ${await page.locator('.rd-de').count()}] ` + 'Hilfe „Übersetzung nach Antwort“: erst nach den Fragen sichtbar');
+await page.goto(`${URL}#/lesen/text?id=sent.a1.003`);
+await page.locator('.tok').first().waitFor();
+ok((await page.locator('.rd-tl, .rd-de').count()) === 0, 'neuer Text startet ohne Umschrift und Übersetzung');
+await page.getByRole('button', { name: /Umschrift/ }).click();
+ok((await page.locator('.rd-tl').count()) > 0, 'Umschrift lässt sich in der Übung einblenden');
+await page.goto(`${URL}#/lesen/text?id=sent.a1.004`);
+await page.locator('.tok').first().waitFor();
+ok((await page.locator('.rd-tl, .rd-de').count()) === 0, 'nächster Text startet wieder mit der Einstellung (ohne Umschrift/Übersetzung)');
 await page.goto(`${URL}#/einstellungen`);
 await page.getByRole('radiogroup', { name: 'Übersetzung anzeigen' }).getByRole('radio', { name: 'An', exact: true }).click();
 await page.waitForTimeout(300);
@@ -197,6 +205,38 @@ await page.getByRole('button', { name: 'Lernstand zurücksetzen …' }).click();
 await page.getByRole('button', { name: 'Löschen' }).click();
 await page.waitForTimeout(300);
 ok((await countCards()) === 0, 'Zurücksetzen löscht alle Karten');
+await page.goto(`${URL}#/einstellungen`);
+await page.getByText('Hilfe-Anzeige').waitFor();
+ok((await page.getByRole('radiogroup', { name: 'Umschrift anzeigen' }).getByRole('radio', { name: 'Nach Antwort' }).getAttribute('aria-checked')) === 'true', 'Nach Reset: Umschrift-Standard ist „Nach Antwort“');
+ok((await page.getByRole('radiogroup', { name: 'Übersetzung anzeigen' }).getByRole('radio', { name: 'Nach Antwort' }).getAttribute('aria-checked')) === 'true', 'Nach Reset: Übersetzungs-Standard ist „Nach Antwort“');
+// Migration: alte gespeicherte Werte „An“ ohne settingsRev
+await page.evaluate(() => new Promise((res, rej) => {
+  const r = indexedDB.open('daily-hindi');
+  r.onerror = () => rej(r.error);
+  r.onsuccess = () => {
+    const tx = r.result.transaction('kv', 'readwrite');
+    tx.objectStore('kv').put({
+      theme: 'dark',
+      helpTranslit: 'on',
+      helpTranslation: 'on',
+      translitMode: 'de',
+      drawAccuracy: 'medium',
+      dailyGoalMin: 15,
+      newPerDay: 6,
+      newCharsPerDay: 2,
+      vocabFacets: { hi_deva2de: true, hi_latn2de: true, de2hi_deva: true, de2hi_latn: true },
+      maxLevel: 'A1',
+      maxDifficulty: 2,
+      ttsRate: 0.9,
+    }, 'settings');
+    tx.oncomplete = () => res();
+    tx.onerror = () => rej(tx.error);
+  };
+}));
+await page.reload();
+await page.getByText('Hilfe-Anzeige').waitFor();
+ok((await page.getByRole('radiogroup', { name: 'Umschrift anzeigen' }).getByRole('radio', { name: 'Nach Antwort' }).getAttribute('aria-checked')) === 'true', 'Migration: gespeichertes „An“ wird zu „Nach Antwort“');
+ok((await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Migration behält die übrigen Einstellungen (Darstellung)');
 // ungültige Datei
 await page.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"daily-hindi","schemaVersion":7}') });
 ok(await page.getByText(/Import abgelehnt: Die Sicherung ist zu neu/).isVisible(), 'zu neue Sicherung wird abgelehnt');

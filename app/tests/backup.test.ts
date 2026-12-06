@@ -33,6 +33,21 @@ describe('Export/Import (reine Funktionen)', () => {
       expect(summarize(r.backup)).toMatchObject({ cards: 2, reviewed: 1, known: 1, reviews: 1 });
     }
   });
+  it('importiert alte Sicherungen und setzt Hilfe „An“ einmalig auf „Nach Antwort“', () => {
+    const b = createBackup(sampleState(), new Date(T0));
+    const raw = JSON.parse(JSON.stringify(b));
+    delete raw.settings.settingsRev;
+    raw.settings.helpTranslit = 'on';
+    raw.settings.helpTranslation = 'on';
+    const r = parseBackup(JSON.stringify(raw));
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.backup.settings.helpTranslit).toBe('after');
+      expect(r.backup.settings.helpTranslation).toBe('after');
+      expect(r.backup.settings.settingsRev).toBe(2);
+      expect(r.backup.settings.theme).toBe('dark');
+    }
+  });
   it('lehnt ungültige Dateien ab', () => {
     expect(parseBackup('kein json').ok).toBe(false);
     expect(parseBackup('{"foo":1}').ok).toBe(false);

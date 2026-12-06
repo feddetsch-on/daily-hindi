@@ -108,7 +108,7 @@ export function Settings() {
           <Seg cls="three" label="Umschrift anzeigen" value={s.helpTranslit} onChange={(v) => set({ helpTranslit: v })} options={HELP} />
           <span class="set-label">Übersetzung</span>
           <Seg cls="three" label="Übersetzung anzeigen" value={s.helpTranslation} onChange={(v) => set({ helpTranslation: v })} options={HELP} />
-          <small class="muted">Voreinstellung für Vokabeln, Lesen, Hören und Sprechen; in der Übung änderbar.</small>
+          <small class="muted">Standard ist „Nach Antwort“: Umschrift und Übersetzung bleiben verborgen, bis du geantwortet oder sie eingeblendet hast. In der Übung gilt das Umschalten nur für den aktuellen Text; der nächste startet wieder mit dieser Einstellung. Bei Vokabeln betrifft das vor allem die Umschrift (Hindi → Deutsch · Devanagari). Die Übersetzungseinstellung blendet dort nicht die Aufgabe selbst aus.</small>
         </section>
 
         <section class="grp">

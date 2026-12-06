@@ -60,6 +60,31 @@ describe('Resampling & Normierung', () => {
   });
 });
 
+
+function mulberry(seed: number) {
+  return () => ((seed = (seed + 0x6d2b79f5) | 0), (seed = Math.imul(seed ^ (seed >>> 15), seed | 1)), (((seed ^ (seed + Math.imul(seed ^ (seed >>> 7), seed | 61))) ^ (seed >>> 14)) >>> 0) / 4294967296);
+}
+
+/** Dichte, wackelige Fingerzeichnung: optional verschoben, skaliert, rotiert, verrauscht. */
+function finger(st: Stroke[], seed: number, o: { dx?: number; dy?: number; scale?: number; rot?: number; noise?: number; aspect?: number } = {}): Stroke[] {
+  const rnd = mulberry(seed);
+  const dx = o.dx ?? 0, dy = o.dy ?? 0, scale = o.scale ?? 1, rot = ((o.rot ?? 0) * Math.PI) / 180;
+  const noise = o.noise ?? 0.035, aspect = o.aspect ?? 1;
+  const cx = 0.5, cy = 0.5;
+  const co = Math.cos(rot), si = Math.sin(rot);
+  return st.map((stroke) =>
+    resampleStroke(stroke, 0.018).map(([x, y]) => {
+      const px = (x - cx) * scale * aspect, py = (y - cy) * scale;
+      return [cx + px * co - py * si + dx + (rnd() - 0.5) * 2 * noise, cy + px * si + py * co + dy + (rnd() - 0.5) * 2 * noise] as [number, number];
+    }),
+  );
+}
+
+function median(vals: number[]): number {
+  const a = [...vals].sort((x, y) => x - y);
+  return a[Math.floor(a.length / 2)];
+}
+
 describe('compareStrokes', () => {
   const shapes = chars.filter((c) => c.type !== 'matra');
 
@@ -124,6 +149,51 @@ describe('compareStrokes', () => {
   });
   it('Matra ि und ी unterscheiden sich deutlich', () => {
     expect(compareStrokes(S('char.matra.i'), S('char.matra.ii'), 'frame').score).toBeLessThan(55);
+  });
+});
+
+describe('realistische Fingerzeichnungen (Form zählt, Lage/Größe egal)', () => {
+  const shapes = chars.filter((c) => c.type !== 'matra');
+  const own = (o: Parameters<typeof finger>[2], seed0 = 300) =>
+    shapes.map((c, i) => compareStrokes(finger(S(c.id), seed0 + i, o), S(c.id), 'shape').score);
+
+  it('verschoben, skaliert (0,6–1,4) und leicht rotiert (±8°) liegen typischerweise bei 80–95 % und klar über „Mittel“', () => {
+    const cases: [string, Parameters<typeof finger>[2]][] = [
+      ['verschoben', { dx: 0.25, dy: -0.2, noise: 0.02 }],
+      ['scale 0.6', { scale: 0.6, noise: 0.025 }],
+      ['scale 1.4', { scale: 1.4, dx: 0.08, noise: 0.025 }],
+      ['rot +8°', { rot: 8, noise: 0.025 }],
+      ['rot -8°', { rot: -8, noise: 0.025 }],
+      ['typisch kombiniert', { dx: 0.18, dy: -0.12, scale: 0.75, rot: 6, noise: 0.04, aspect: 1.08 }],
+    ];
+    for (const [, o] of cases) {
+      const sc = own(o);
+      expect(median(sc)).toBeGreaterThanOrEqual(80);
+      expect(sc.filter((v) => v >= ACCURACY.medium.threshold).length / sc.length).toBeGreaterThanOrEqual(0.9);
+    }
+  });
+
+  it('richtige Zeichen liegen klar über „Mittel“, klar falsche typischerweise darunter', () => {
+    const self: number[] = [];
+    const other: number[] = [];
+    shapes.forEach((c, i) => {
+      const u = finger(S(c.id), 400 + i, { dx: 0.18, dy: -0.12, scale: 0.75, rot: 6, noise: 0.04, aspect: 1.08 });
+      self.push(compareStrokes(u, S(c.id), 'shape').score);
+      other.push(compareStrokes(u, S(shapes[(i + 7) % shapes.length].id), 'shape').score);
+    });
+    expect(median(self)).toBeGreaterThanOrEqual(80);
+    expect(median(other)).toBeLessThan(ACCURACY.medium.threshold);
+    expect(self.reduce((a, b) => a + b, 0) / self.length).toBeGreaterThan(other.reduce((a, b) => a + b, 0) / other.length + 20);
+  });
+
+  it('Matras: leichte Lageabweichung wird toleriert, falsche Seite nicht', () => {
+    for (const c of chars.filter((x) => x.type === 'matra')) {
+      const ref = S(c.id);
+      const near = ref.map((st) => st.map(([x, y]) => [x + 0.08, y + 0.05] as [number, number]));
+      expect(compareStrokes(near, ref, 'frame').score).toBeGreaterThanOrEqual(85);
+      const far = ref.map((st) => st.map(([x, y]) => [x + 0.35, y] as [number, number]));
+      expect(compareStrokes(far, ref, 'frame').score).toBeLessThan(40);
+    }
   });
 });
 

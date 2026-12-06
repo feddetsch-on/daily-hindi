@@ -3,7 +3,7 @@
  * IndexedDB passiert in db.ts.
  */
 import { z } from 'zod';
-import { settingsSchema, type Settings } from '../lib/settings';
+import { migrateSettings, settingsSchema, type Settings } from '../lib/settings';
 import type { Card } from '../srs/srs';
 import { cardZ, reviewLogZ, userVocabZ, type ReviewLogEntry, type UserVocab } from './types';
 
@@ -69,7 +69,8 @@ export function parseBackup(text: string): ParseResult {
     const first = r.error.issues[0];
     return { ok: false, error: `Die Sicherung ist beschädigt (${first.path.join('.')}: ${first.message}).` };
   }
-  return { ok: true, backup: r.data };
+  const { settings } = migrateSettings((raw as { settings?: unknown }).settings);
+  return { ok: true, backup: { ...r.data, settings } };
 }
 
 export interface BackupSummary {

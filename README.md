@@ -17,12 +17,15 @@ Fertig:
   Modul-Kacheln (Hören, Sprechen: „kommt bald“), Schwierigkeitsfilter (Stufe + Schwierigkeit).
 - **Buchstaben (neu):** Lautschrift wird vorgegeben, du zeichnest per Finger/Stift (Pointer Events, HiDPI-Canvas,
   Rückgängig/Löschen). Gruppen Vokale (11), Konsonanten (33), Matras (10, am Träger क – der Träger ist vorgezeichnet).
-  Abgleich ohne KI: Striche neu abgetastet, Form normiert (Matras: Lage im Silbenrahmen zählt), Überdeckung in beide
-  Richtungen mit Richtungsvergleich; Schwelle nach Zeichengenauigkeit (Locker 55 / Mittel 70 / Streng 85 %).
+  Abgleich ohne KI: Striche werden geglättet und auf Lage und Größe normiert (Bounding-Box und Schwerpunkt,
+  Seitenverhältnis bleibt, leichte Drehung bis ±8° wird ausgeglichen) – verschobene oder etwas zu große/kleine
+  Zeichnungen zählen, solange die Form stimmt. Matras: die Lage zum Träger क wird grob geprüft, leichte Abweichung
+  ist erlaubt. Schwelle nach Zeichengenauigkeit (Locker 55 / Mittel 70 / Streng 85 %).
   Danach immer die Lösung: Glyphe, deine Zeichnung darübergelegt und die Strichfolge animiert (Hinweis, nicht
   geprüft). Bewertungsvorschlag, Karte `write` ins SRS, „Neue Zeichen pro Tag“ (Standard 2).
 - **Lesen (neu):** Sätze, Dialoge und Geschichten, filterbar nach Art und Schwierigkeit. Umschrift und Übersetzung
-  je nach Hilfe-Einstellung (An/Aus/Nach Antwort), in der Übung umschaltbar. Wort antippen → Bedeutung,
+  standardmäßig „Nach Antwort“ (verborgen, bis die Fragen beantwortet sind); in der Übung für den aktuellen Text
+  umschaltbar, der nächste Text startet wieder mit der Einstellung. Wort antippen → Bedeutung,
   Grundform, Umschrift, Anhören, „Zu Vokabeln hinzufügen“ oder „Kenne ich schon“ (Eigennamen ausgenommen).
   Verständnisfragen (Auswahl, Richtig/Falsch); falsch gelöste Texte kommen über das SRS wieder (Karte `read_item`).
   Anhören satz-, zug- bzw. absatzweise über `hi-IN`.
@@ -31,7 +34,9 @@ Fertig:
   tolerant bei Diakritika und Doppelvokalen). Bewertung *Nochmal / Schwer / Gut / Leicht* mit Anzeige des nächsten
   Termins, gemeinsame SRS-Warteschlange (SM-2-light, Tagesbeginn 04:00), Geschwisterkarten mit Abstand,
   Liste „kann ich schon“ (Anfangsintervall 14 Tage). Im Lesen übernommene Wörter kommen zusätzlich zum Tageslimit.
-- **Einstellungen:** Darstellung System/Hell/Dunkel, Umschrift und Übersetzung je An/Aus/Nach Antwort,
+- **Einstellungen:** Darstellung System/Hell/Dunkel, Umschrift und Übersetzung je An/Aus/Nach Antwort
+  (Standard seit einer Migration: Nach Antwort; in Etappe 1 war der gemeinsame Default „An“ – das betraf
+  bei Vokabeln vor allem die optionale Umschrift, nicht die Aufgabe selbst),
   Umschrift-Modus Deutschfreundlich/IAST/Aus, Zeichengenauigkeit, Tagesziel, neue Inhalte pro Tag (gemeinsam für
   Lesetexte – bis zu ⅔ – und Vokabel-Wörter), neue Zeichen pro Tag, Vokabel-Richtungen, Sprachausgabe-Test,
   Export/Import (Ersetzen oder Zusammenführen), Zurücksetzen.
