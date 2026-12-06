@@ -56,5 +56,41 @@ export function speak(text: string, voice: SpeechSynthesisVoice | null, rate = 0
   speechSynthesis.speak(u);
 }
 
+/** Mehrere Abschnitte nacheinander sprechen (Dialogzüge, Absätze). onEnd nach dem letzten. */
+export function speakSeq(texts: string[], voice: SpeechSynthesisVoice | null, rate = 0.9, onEnd?: () => void): void {
+  if (!('speechSynthesis' in window) || !voice) return;
+  speechSynthesis.cancel();
+  texts.forEach((t, i) => {
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'hi-IN';
+    u.voice = voice;
+    u.rate = rate;
+    if (i === texts.length - 1 && onEnd) {
+      u.onend = () => onEnd();
+      u.onerror = () => onEnd();
+    }
+    speechSynthesis.speak(u);
+  });
+}
+
+export function stopSpeaking(): void {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+/** Langsamer Modus (Hören): deutlich unter der eingestellten Geschwindigkeit */
+export const slowRate = (rate: number) => Math.max(0.5, Math.min(rate, 0.9) - 0.25);
+
+/**
+ * Anleitung ohne Hindi-Stimme. Quelle: Google-Hilfe „Text-to-speech output“
+ * (support.google.com/accessibility/android/answer/6006983); Menünamen weichen je nach Gerät/Android-Version ab.
+ */
+export const NO_VOICE_STEPS = [
+  'Android-Einstellungen öffnen → Bedienungshilfen → Sprachausgabe („Text-in-Sprache“ bzw. „Text-to-speech output“).',
+  'Als bevorzugtes Modul die Sprachausgabe von Google wählen („Speech Recognition & Synthesis from Google“).',
+  'Zahnrad neben dem bevorzugten Modul → „Sprachdaten installieren“ → Hindi (हिन्दी) herunterladen.',
+  'Danach Chrome bzw. die App neu starten.',
+];
+export const NO_VOICE_NOTE = 'Die Menünamen können je nach Gerät abweichen (bei Samsung z. B. unter „Allgemeine Verwaltung“ → Text-to-Speech).';
+
 export const NO_VOICE_HINT =
-  'Keine Hindi-Stimme gefunden. Installiere sie in Android unter Einstellungen → System → Sprachen → Sprachausgabe (Google) → Sprachdaten installieren → Hindi.';
+  'Keine Hindi-Stimme gefunden. Android: Einstellungen → Bedienungshilfen → Sprachausgabe → Zahnrad neben dem bevorzugten Modul (Google) → Sprachdaten installieren → Hindi. Menünamen können je nach Gerät abweichen.';

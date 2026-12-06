@@ -46,6 +46,14 @@ function Routes() {
     case '/lesen/ueben':
     case '/lesen/text':
       return <Session key={location.hash} module="read" />;
+    case '/hoeren':
+      return <ModuleHome module="listen" />;
+    case '/hoeren/ueben':
+      return <Session key={location.hash} module="listen" />;
+    case '/sprechen':
+      return <ModuleHome module="speak" />;
+    case '/sprechen/ueben':
+      return <Session key={location.hash} module="speak" />;
     case '/lektion':
       return <LessonScreen key={location.hash} />;
     case '/kann-ich-schon':

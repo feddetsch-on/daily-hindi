@@ -7,7 +7,11 @@ import { CHAR_FACET, CHAR_MODULE, practiceChars } from '../chars/chars';
 import { isLearnable } from '../content/load';
 import { VOCAB_FACETS, type Settings, type VocabFacet } from '../lib/settings';
 import { FACET_ORDER, VOCAB_MODULE } from '../vocab/vocab';
-import { READ_FACET, READ_MODULE, readItems, type ReadKind } from '../read/read';
+import { READ_FACET, READ_MODULE, readItems } from '../read/read';
+import { SPEAK_FACET, SPEAK_MODULE, speakItems } from '../speak/speak';
+
+export const LISTEN_MODULE = 'listen';
+export const LISTEN_FACET = 'listen_item';
 import { endOfLearningDay } from './time';
 import { isSitting, PASS_RATIO, recheckDue, refreshDue } from './engine';
 import type { LessonRecord, ModuleId, Progress } from './types';
@@ -21,6 +25,8 @@ export const MY_LESSON_ID = 'vocab:mine';
 /** Abschlusstest „Meine Wörter“ ab so vielen Wörtern */
 export const MY_TEST_MIN = 10;
 export const MAX_READ_PER_LESSON = 20;
+/** Sprechen: höchstens 15 Aufgaben je Lektion */
+export const MAX_SPEAK_PER_LESSON = 15;
 /** Wörter, die innerhalb einer Lektion gemeinsam in allen Richtungen eingeführt werden */
 export const VOCAB_BLOCK = 4;
 
@@ -44,13 +50,29 @@ export interface Lesson {
   /** Position in der Kette des Moduls (0-basiert) */
   index: number;
   /** nur Lesen: Art je Item (für die Testauswahl) */
-  kinds?: Record<string, ReadKind>;
+  kinds?: Record<string, string>;
   /** persönliche Lektion („Meine Wörter“): immer frei, nicht Teil der Kette */
   personal?: boolean;
 }
 
-/** Aufteilung in möglichst gleich große Teile mit höchstens `max` Einträgen */
+/** Aufteilung in möglichst gleich große Teile mit höchstens `max` Einträgen (Größen unterscheiden sich um höchstens 1) */
 export function splitEven<T>(list: T[], max: number): T[][] {
+  if (!list.length) return [];
+  const n = Math.ceil(list.length / max);
+  const base = Math.floor(list.length / n);
+  const extra = list.length % n;
+  const out: T[][] = [];
+  let at = 0;
+  for (let i = 0; i < n; i++) {
+    const size = base + (i < extra ? 1 : 0);
+    out.push(list.slice(at, at + size));
+    at += size;
+  }
+  return out;
+}
+
+/** Aufteilung bis Etappe 3 (feste Teilgröße, letzter Teil kleiner) – nur für die Überführung alter Lektions-IDs */
+export function splitCeil<T>(list: T[], max: number): T[][] {
   if (!list.length) return [];
   const n = Math.ceil(list.length / max);
   const size = Math.ceil(list.length / n);
@@ -87,7 +109,7 @@ export function vocabLessons(pkg: ContentPackage, s: Settings, max = MAX_VOCAB_P
   for (const key of keys) {
     const [level, d] = key.split('|');
     const words = learnable.filter((v) => v.level === level && v.difficulty === Number(d)).sort((a, b) => a.id.localeCompare(b.id));
-    const chunks = splitEven(words, max);
+    const chunks = tag === 'p' ? splitCeil(words, max) : splitEven(words, max);
     let from = 1;
     chunks.forEach((chunk, i) => {
       const items = chunk.map((v) => v.id);
@@ -155,8 +177,10 @@ export function remapVocabRecords(pkg: ContentPackage, s: Settings, records: Map
   return out;
 }
 
-/** Lese-Lektionen: Stufe = Schwierigkeit; Sätze vor Dialogen vor Geschichten. */
-export function readLessons(pkg: ContentPackage): Omit<Lesson, 'index'>[] {
+/** Lese- bzw. Hör-Lektionen: Stufe = Schwierigkeit; Sätze vor Dialogen vor Geschichten (gleicher Zuschnitt). */
+export function readLessons(pkg: ContentPackage, module: 'read' | 'listen' = 'read'): Omit<Lesson, 'index'>[] {
+  const facet = module === 'read' ? READ_FACET : LISTEN_FACET;
+  const mod = module === 'read' ? READ_MODULE : LISTEN_MODULE;
   const items = readItems(pkg);
   const out: Omit<Lesson, 'index'>[] = [];
   const keys = [...new Set(items.map((i) => `${i.data.level}|${i.data.difficulty}`))].sort();
@@ -165,17 +189,17 @@ export function readLessons(pkg: ContentPackage): Omit<Lesson, 'index'>[] {
     const list = items.filter((i) => i.data.level === level && i.data.difficulty === Number(d));
     const chunks = splitEven(list, MAX_READ_PER_LESSON);
     chunks.forEach((chunk, i) => {
-      const kinds: Record<string, ReadKind> = {};
+      const kinds: Record<string, string> = {};
       for (const it of chunk) kinds[it.id] = it.kind;
-      const n = (k: ReadKind) => chunk.filter((c) => c.kind === k).length;
+      const n = (k: string) => chunk.filter((c) => c.kind === k).length;
       const sub = [
         n('sentence') ? `${n('sentence')} Sätze` : '',
         n('dialogue') ? `${n('dialogue')} Dialog${n('dialogue') > 1 ? 'e' : ''}` : '',
         n('story') ? `${n('story')} Geschichte${n('story') > 1 ? 'n' : ''}` : '',
       ].filter(Boolean).join(' · ');
       out.push({
-        id: `read:${level}:s${d}:p${i + 1}`,
-        module: 'read',
+        id: `${mod}:${level}:s${d}:p${i + 1}`,
+        module,
         level,
         stufe: Number(d),
         part: i + 1,
@@ -183,8 +207,41 @@ export function readLessons(pkg: ContentPackage): Omit<Lesson, 'index'>[] {
         title: partTitle(level, Number(d), i + 1, chunks.length),
         sub,
         items: chunk.map((c) => c.id),
-        facets: [READ_FACET],
-        cardIds: chunk.map((c) => makeCardId(READ_MODULE, c.id, READ_FACET)),
+        facets: [facet],
+        cardIds: chunk.map((c) => makeCardId(mod, c.id, facet)),
+        kinds,
+      });
+    });
+  }
+  return out;
+}
+
+/** Sprech-Lektionen: Stufe = Schwierigkeit; Sätze vor Dialogzeilen; Teile ≤ MAX_SPEAK_PER_LESSON. */
+export function speakLessons(pkg: ContentPackage): Omit<Lesson, 'index'>[] {
+  const items = speakItems(pkg);
+  const out: Omit<Lesson, 'index'>[] = [];
+  const keys = [...new Set(items.map((i) => `${i.level}|${i.difficulty}`))].sort();
+  for (const key of keys) {
+    const [level, d] = key.split('|');
+    const list = items.filter((i) => i.level === level && i.difficulty === Number(d));
+    const chunks = splitEven(list, MAX_SPEAK_PER_LESSON);
+    chunks.forEach((chunk, i) => {
+      const kinds: Record<string, string> = {};
+      for (const it of chunk) kinds[it.id] = it.kind;
+      const ns = chunk.filter((c) => c.kind === 'sentence').length;
+      const nt = chunk.length - ns;
+      out.push({
+        id: `speak:${level}:s${d}:p${i + 1}`,
+        module: 'speak',
+        level,
+        stufe: Number(d),
+        part: i + 1,
+        parts: chunks.length,
+        title: partTitle(level, Number(d), i + 1, chunks.length),
+        sub: [ns ? `${ns} Sätze` : '', nt ? `${nt} Dialogzeile${nt > 1 ? 'n' : ''}` : ''].filter(Boolean).join(' · '),
+        items: chunk.map((c) => c.id),
+        facets: [SPEAK_FACET],
+        cardIds: chunk.map((c) => makeCardId(SPEAK_MODULE, c.id, SPEAK_FACET)),
         kinds,
       });
     });
@@ -251,11 +308,17 @@ export function charLessons(pkg: ContentPackage): Omit<Lesson, 'index'>[] {
 /** Alle Lektionen je Modul, in Kettenreihenfolge */
 export function buildLessons(pkg: ContentPackage, s: Settings): Record<ModuleId, Lesson[]> {
   const idx = (l: Omit<Lesson, 'index'>[]): Lesson[] => l.map((x, index) => ({ ...x, index }));
-  return { vocab: idx(vocabLessons(pkg, s)), read: idx(readLessons(pkg)), char: idx(charLessons(pkg)) };
+  return {
+    vocab: idx(vocabLessons(pkg, s)),
+    read: idx(readLessons(pkg)),
+    char: idx(charLessons(pkg)),
+    listen: idx(readLessons(pkg, 'listen')),
+    speak: idx(speakLessons(pkg)),
+  };
 }
 
-export const MODULE_LABEL: Record<ModuleId, string> = { vocab: 'Vokabeln', read: 'Lesen', char: 'Buchstaben' };
-export const MODULES: ModuleId[] = ['char', 'vocab', 'read'];
+export const MODULE_LABEL: Record<ModuleId, string> = { vocab: 'Vokabeln', read: 'Lesen', char: 'Buchstaben', listen: 'Hören', speak: 'Sprechen' };
+export const MODULES: ModuleId[] = ['char', 'vocab', 'read', 'listen', 'speak'];
 
 // ---------------------------------------------------------------------------
 // Stand einer Lektion

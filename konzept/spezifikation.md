@@ -845,7 +845,7 @@ Gefiltert nach Art/Schwierigkeit (Vokabeln, Lesen) bzw. Gruppe (Buchstaben). **N
 | Vokabeln | Stufe = Schwierigkeit (je Niveau). Große Stufen werden gleichmäßig geteilt (**höchstens 8 Wörter** je Lektion, bei 4 Richtungen ≤ 32 Aufgaben), Wörter nach ID; Eigennamen sind ausgenommen. Reihenfolge der Aufgaben: Blöcke von 4 Wörtern × alle aktiven Richtungen. Lektions-IDs `vocab:<Niveau>:s<Stufe>:t<Teil>`. |
 | Lesen | Stufe = Schwierigkeit. Große Stufen gleichmäßig geteilt (höchstens 20 Texte); Sätze, Dialoge und Geschichten gemischt. |
 
-Mit Stand `contentVersion 2026-12-06.1`: Buchstaben 7 Lektionen; Vokabeln Stufe 1 = 14 Lektionen (108 Wörter, 7–8 je Lektion), Stufe 2 = 9 (65 Wörter, 7–8 je Lektion); Lesen Stufe 1 = 3, Stufe 2 = 3, Stufe 3 = 1.
+Mit Stand `contentVersion 2026-12-06.1`: Buchstaben 7 Lektionen; Vokabeln Stufe 1 = 14 Lektionen (108 Wörter: 10 × 8, 4 × 7), Stufe 2 = 9 (65 Wörter: 2 × 8, 7 × 7); Lesen Stufe 1 = 3, Stufe 2 = 3, Stufe 3 = 1; Hören wie Lesen; Sprechen Stufe 1 = 4 (49 Aufgaben), Stufe 2 = 5 (67), Stufe 3 = 2 (18). Teile sind gleichmäßig (Größen unterscheiden sich höchstens um 1).
 
 **Neuzuschnitt Vokabeln (vorher 15 Wörter, IDs `…:p<Teil>`):** Der Lernstand hängt an Wort × Richtung und bleibt unverändert. Bestandene alte Lektionen werden übertragen: Eine neue Lektion gilt als bestanden, wenn alle ihre Wörter in bestandenen alten Lektionen lagen (idempotent, läuft auch nach Import einer älteren Sicherung; alte Einträge bleiben liegen). Neue Lektionen, die nur teilweise in bestandenen alten liegen, brauchen den Test neu – ihre schon gefestigten Aufgaben bleiben gefestigt.
 
@@ -876,3 +876,23 @@ Startseite: je Modul die **aktuelle Lektion** mit Fortschritt und Knopf *Lektion
 - Wörter aus dem Lesen kommen über „Meine Wörter“ in die Vokabeln (11.5a), ohne Tageslimit.
 - Aussprache-Hinweise (`pronunciationDe`) der Buchstaben werden in der Lösung angezeigt und als „noch nicht fachlich geprüft“ gekennzeichnet (wie die Strichfolge).
 - Grenzen: Die Schwellen und Intervalle sind Konzeptannahmen, nicht an echten Lernern erprobt. Der Test wählt zufällig; bei Vokabel-Lektionen mit 8 Wörtern hat er 10 Aufgaben (alle Wörter, zwei davon in einer zweiten Richtung); bei sehr kleinen Lektionen (< 10 Aufgaben) alle.
+
+### 11.9 Hören und Sprechen (Etappe 3) 📌
+
+Beide Module folgen dem Lektionsmodell (11.1–11.4): Lektionen nach Stufe, Üben mit Hilfe (Richtig/Falsch mit Vorschlag), Abschlusstest ohne Hilfe, Auffrischen, freies Üben, Freischaltkette je Modul. Startseite: je Modul eine Karte mit aktueller Lektion.
+
+**Hören** (Karte `listen:<Text-ID>:listen_item`; Zuschnitt wie Lesen, eigene Lektionen und eigener Lernstand)
+- Audio nur über `speechSynthesis`, `hi-IN`, Stimme wie in Kap. 5d. Abschnitte werden nacheinander gesprochen (Satz; Dialogzüge; Absätze). *Anhören* / *Nochmal anhören*, **langsamer Modus** (Rate = Einstellung − 0,25, mindestens 0,5).
+- Vor der Antwort ist der Text verborgen (Devanagari, Umschrift, Übersetzung). „Text zeigen“ ist eine Hilfe; danach schlägt die App „Falsch“ vor (überschreibbar). Nach der Antwort Auflösung mit Text; Umschrift/Übersetzung je Hilfe-Einstellung (An/Nach Antwort/Aus, umschaltbar). Wörter antippbar mit „In Meine Wörter übernehmen“.
+- Verständnisfragen: die vorhandenen mc/tf-Fragen des Textes; Vorschlag „Richtig“, wenn alle stimmen. Test: eine Frage je Text, kein langsamer Modus, kein Text (auch nicht nach der Antwort), automatisch bewertet.
+- **Ohne Hindi-Stimme:** klarer Hinweis mit Anleitung (Quelle: Google-Hilfe „Text-to-speech output“, support.google.com/accessibility/android/answer/6006983: Einstellungen → Bedienungshilfen → Sprachausgabe → Zahnrad neben dem bevorzugten Modul → Sprachdaten installieren; Menünamen je nach Gerät abweichend). Das Modul bleibt nutzbar („Ohne Ton weiter: Text lesen“, Vorschlag dann „Falsch“). Technik-Check oben im Modul.
+
+**Sprechen** (Karte `speak:<ID>:speak_prompt`; Lektionen ≤ 15 Aufgaben)
+- Aufgaben aus vorhandenen Daten: jeder Satz (deutscher Satz als Vorgabe) und jeder Zug der Lernrolle in Dialogen (ID `<Dialog-ID>~<Zug-ID>`): deutsche Vorgabe des Zugs, Situation (`situationDe` des Zugs, sonst der des Dialogs), vorheriger Zug des Partners als Kontext (Hindi, Anhören; Umschrift/Übersetzung je Hilfe-Einstellung, im Test ohne Hilfe). Der Hindi-Zielsatz ist vor dem Versuch verborgen.
+- Erkennung über `SpeechRecognition`/`webkitSpeechRecognition`, `lang = hi-IN`, bis zu 3 Alternativen, Zwischenstand sichtbar. Datenschutzhinweis vor der ersten Erkennung (Chrome sendet das Audio in der Regel an Google; die App speichert nichts).
+- **Toleranter Vergleich** (`speak/compare.ts`, ohne KI): NFC; Satzzeichen inkl. Danda weg; Nukta weg (vorkomponiert U+0958–095F und kombinierend U+093C); Chandrabindu = Anusvara; ZWJ/ZWNJ weg; Latein klein und ohne Diakritika (lateinische Ergebnisse werden mit der Umschrift verglichen). Wörter werden reihenfolgeunabhängig 1:1 zugeordnet (Editierdistanz, ab 0,75 „getroffen“); zusätzliche Wörter mindern, vertauschte Reihenfolge mindert höchstens 10 %. Bestes Ergebnis über alle Alternativen und `expectedVariants`. **Vorschlag „Richtig“ ab 80 %**, überschreibbar. Anzeige: „Erkannt: …“, Prozent, Ziel-Satz mit Umschrift und Anhören, Wort-Tipp, „Nochmal sprechen“.
+- **„Nicht sprechen können“** → Lösung zeigen und selbst bewerten (ohne Vorschlag). Im Test zählt das als falsch – außer die Erkennung ist gar nicht nutzbar (kein Browser-Support, offline, Mikrofon gesperrt): dann Selbstbewertung auch im Test.
+- **Offline:** Erkennung deaktiviert (Knopf aus, Hinweis), Selbstbewertung bleibt. **Mikrofon:** Berechtigung wird über die Permissions-API gelesen; bei Ablehnung klarer Hinweis, wie man sie in Chrome erlaubt.
+- Nicht umgesetzt: eigene Aufnahme (`MediaRecorder`) als Fallback (Kap. 5e, Punkt 5) – der Fallback ist die Selbstbewertung mit Anhören der Lösung.
+
+**Grenzen:** TTS und Erkennung sind im automatischen Test gemockt; echte Geräte (Android/Chrome, installierte PWA, Mikrofon) sind noch nicht getestet. Die Erkennungsgüte für Hindi und die Schwelle 80 % sind nicht an echten Aufnahmen kalibriert. Die Verständnisfragen stammen aus dem Lesemodul und sind teils auf das Lesen formuliert („Was wird gezeigt?“).

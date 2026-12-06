@@ -8,7 +8,7 @@ Ohne Konto, ohne Backend, ohne Tracking: Dein Lernstand bleibt auf deinem Gerät
 Zielplattform ist **Android mit Chrome**. Dort kannst du die App über das Menü „Zum Startbildschirm hinzufügen“ bzw.
 „App installieren“ installieren; danach funktioniert sie auch offline.
 
-## Stand: Etappe 3 – Lektionen
+## Stand: Etappe 3 – Lektionen, Hören, Sprechen
 
 Fertig:
 
@@ -32,11 +32,16 @@ Fertig:
   Aussprache-Hinweis (`pronunciationDe`, noch nicht fachlich geprüft).
 - **Lesen:** Sätze, Dialoge, Geschichten; Umschrift/Übersetzung standardmäßig „Nach Antwort“; Wort antippen →
   Bedeutung, „In Meine Wörter übernehmen“, Link zur Vokabellektion, „Kenne ich schon“. Im Test: eine Frage je Text, keine Hilfe.
+- **Hören (neu):** Text erst nur hören (hi-IN-Sprachausgabe), Nochmal anhören, langsamer Modus, Verständnisfragen,
+  danach Auflösung mit Text und Wort-Tipp. Ohne Hindi-Stimme: Hinweis mit Anleitung, Text lesen als Ausweg.
+- **Sprechen (neu, eng geführt):** deutscher Satz bzw. Dialogsituation vorgegeben, Hindi sprechen, Erkennung über
+  Chrome (hi-IN), toleranter Vergleich (Satzzeichen, Nukta, Chandrabindu/Anusvara, Wortfolge, Wortähnlichkeit) mit
+  Vorschlag Richtig/Falsch; „Nicht sprechen können“ → selbst bewerten. Offline/ohne Mikrofon sauber deaktiviert.
 - **Einstellungen:** Darstellung, Umschrift/Übersetzung, Umschrift-Modus, Zeichengenauigkeit, Tagesziel,
   Vokabel-Richtungen, „Alle Stufen freischalten“, Sprachausgabe-Test, Export/Import, Zurücksetzen.
 - **PWA:** Manifest, Icons, Service Worker (Offline-Cache), Update-Hinweis.
 
-Als Nächstes: Hören, Sprechen (siehe `konzept/spezifikation.md`, Kap. 10.1).
+Als Nächstes: Test auf echten Geräten (Android/Chrome, Mikrofon, Hindi-Stimme), danach siehe `konzept/spezifikation.md`, Kap. 10.1.
 
 Bekannte Grenzen: Der Zeichenvergleich unterscheidet sehr ähnliche Zeichen (z. B. क/फ, त/न, ो/ौ, ु/ू) nicht
 immer sicher – deshalb wird die Lösung immer gezeigt und die Bewertung bleibt korrigierbar. Die Schwellen sind an
@@ -60,15 +65,15 @@ ihrem Text bewertet (eine Karte je Text, keine eigenen `read_q`-Karten).
 cd app
 npm ci
 npm run dev        # Dev-Server: http://localhost:5173/daily-hindi/
-npm test           # Unit-Tests (Lektionslogik, Daten, Export/Import, Vokabeln, Zeichenvergleich, Lesen/Buchstaben-Logik)
+npm test           # Unit-Tests (Lektionslogik, Sprach-Vergleich, Daten, Export/Import, Vokabeln, Zeichenvergleich, Lesen/Buchstaben-Logik)
 npm run typecheck
 npm run build      # validiert ../daten mit Zod und baut nach app/dist
 npm run preview    # gebaute App unter http://localhost:4173/daily-hindi/
 ```
 
 Optional (lokal, braucht ein installiertes Chrome): `node scripts/smoke.mjs` (Funktionstest inkl. Zeichnen per
-Pointer und Lesen), `node scripts/screenshots.mjs` bzw. `node scripts/screenshots-etappe2.mjs` (Screenshots
-hell/dunkel, Offline-Test) gegen `npm run preview`.
+Pointer und Lesen), `node scripts/screenshots.mjs`, `screenshots-etappe2.mjs`, `screenshots-lektionen.mjs` bzw. `screenshots-etappe3.mjs` (Screenshots
+hell/dunkel, Offline-Test; Hören/Sprechen mit gemockter Sprachausgabe und -erkennung) gegen `npm run preview`.
 
 Bei jedem Push auf `main` baut GitHub Actions die App, führt die Tests aus und veröffentlicht sie auf GitHub Pages.
 

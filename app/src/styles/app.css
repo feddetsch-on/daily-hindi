@@ -265,3 +265,29 @@ label.btn{position:relative}
 .word-row:has(.rm){grid-template-columns:80px 1fr auto auto}
 .word-row .rm{font-size:12px;padding:4px 8px}
 .card.mine{border-left:4px solid var(--accent)}
+/* Hören */
+.player{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.player .play{min-height:60px;font-size:19px}
+.player .chip{align-self:flex-start}
+.player.novoice{background:var(--badbg);color:var(--badtext)}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
+/* Technik-Check */
+.card.check{display:flex;flex-direction:column;gap:6px;border-left:4px solid var(--oktext)}
+.card.check.bad{border-left-color:var(--badtext)}
+/* Sprechen */
+.speak .ctx{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:start;text-align:left;padding:8px 0;border-bottom:1px dashed var(--line)}
+.speak .ctx .spk{margin-top:4px}
+.speak .ctx-hi{font-size:22px;display:block}
+.speak .ctx .ph{display:block;font-size:15px}
+.btn.mic{min-height:64px;font-size:19px;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn.mic .ic{width:26px;height:26px}
+.listening{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.listening .mic-on{width:44px;height:44px;color:var(--badtext);animation:pulse 1.2s ease-in-out infinite}
+.listening .interim{font-size:22px;min-height:30px}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){.listening .mic-on{animation:none}}
+.feedback.warn{background:var(--accent-soft);color:var(--accent-ink)}
+.feedback.notice-asr{background:var(--accent-soft);color:var(--accent-ink);font-weight:500;font-size:14px}
+.speak-sol{display:flex;flex-direction:column;gap:8px}
+.speak-sol .rd-hi.big{font-size:26px;margin:0}
+.modcard .g .ic{width:30px;height:30px;color:var(--accent-ink)}

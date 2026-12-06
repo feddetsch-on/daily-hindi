@@ -12,6 +12,7 @@ export function JudgeBar({
   onJudge,
   reason,
   last,
+  selfRate = false,
 }: {
   mode: Mode;
   suggested: boolean;
@@ -19,6 +20,8 @@ export function JudgeBar({
   onJudge: (correct: boolean) => void;
   reason?: string;
   last?: boolean;
+  /** Selbstbewertung ohne Vorschlag (z. B. Sprechen ohne Erkennung) */
+  selfRate?: boolean;
 }) {
   if (mode === 'test')
     return (
@@ -30,17 +33,17 @@ export function JudgeBar({
     <>
       <p class="q-help">Wie war es?</p>
       <div class="judge" role="group" aria-label="Bewertung">
-        <button type="button" class={`j bad${!suggested ? ' sug' : ''}`} disabled={busy} onClick={() => onJudge(false)}>
+        <button type="button" class={`j bad${!suggested && !selfRate ? ' sug' : ''}`} disabled={busy} onClick={() => onJudge(false)}>
           <b>Falsch</b>
           <small>{mode === 'free' ? 'zählt hier nicht negativ' : 'kommt gleich wieder'}</small>
         </button>
-        <button type="button" class={`j ok${suggested ? ' sug' : ''}`} disabled={busy} onClick={() => onJudge(true)}>
+        <button type="button" class={`j ok${suggested && !selfRate ? ' sug' : ''}`} disabled={busy} onClick={() => onJudge(true)}>
           <b>Richtig</b>
           <small>{mode === 'refresh' ? 'bleibt gefestigt' : 'sitzt'}</small>
         </button>
       </div>
       <small class="muted center">
-        Vorschlag: „{suggested ? 'Richtig' : 'Falsch'}“{reason ? ` (${reason})` : ''}. Du kannst ihn ändern.
+        {selfRate ? 'Bewerte selbst: Hast du es ungefähr so gesagt?' : <>Vorschlag: „{suggested ? 'Richtig' : 'Falsch'}“{reason ? ` (${reason})` : ''}. Du kannst ihn ändern.</>}
       </small>
     </>
   );

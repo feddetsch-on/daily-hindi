@@ -11,6 +11,7 @@ import {
   MAX_READ_PER_LESSON,
   MAX_VOCAB_PER_LESSON,
   moduleStatuses,
+  splitCeil,
   splitEven,
 } from '../src/lesson/lessons';
 import { buildTest, freeQueue, lessonQueue, mulberry32, quotas, refreshQueue } from '../src/lesson/plan';
@@ -30,7 +31,11 @@ const sit = (ids: string[]): Map<string, Progress> =>
 
 describe('Lektionsableitung aus den Daten', () => {
   it('splitEven: gleich große Teile, nie über dem Maximum', () => {
-    expect(splitEven([...Array(102).keys()], 15).map((x) => x.length)).toEqual([15, 15, 15, 15, 15, 15, 12]);
+    expect(splitEven([...Array(102).keys()], 15).map((x) => x.length)).toEqual([15, 15, 15, 15, 14, 14, 14]);
+    expect(splitEven([...Array(65).keys()], 8).map((x) => x.length)).toEqual([8, 8, 7, 7, 7, 7, 7, 7, 7]);
+    expect(splitEven([...Array(108).keys()], 8).map((x) => x.length)).toEqual([8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 7, 7, 7, 7]);
+    // alter Zuschnitt (nur für die Überführung): feste Teilgröße
+    expect(splitCeil([...Array(108).keys()], 15).map((x) => x.length)).toEqual([14, 14, 14, 14, 14, 14, 14, 10]);
     expect(splitEven([...Array(21).keys()], 20).map((x) => x.length)).toEqual([11, 10]);
     expect(splitEven([], 5)).toEqual([]);
   });

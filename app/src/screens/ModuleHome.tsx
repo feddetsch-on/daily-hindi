@@ -13,11 +13,15 @@ import { LessonCta, LessonRow, PhaseBadge, SitBar } from '../ui/LessonParts';
 import type { ModuleId } from '../lesson/types';
 import { FACET_LABELS, VOCAB_FACETS, type VocabFacet } from '../lib/settings';
 import { enabledFacets } from '../vocab/vocab';
+import { SPEAK_KIND_PLURAL, type SpeakKind } from '../speak/speak';
+import { ModuleCheck } from '../ui/ModuleCheck';
 
 const SUBTITLE: Record<ModuleId, string> = {
   vocab: 'Wörter · Familie & Alltag',
   read: 'Sätze, Dialoge, Geschichten · Familie & Alltag',
   char: 'Vokale, Konsonanten, Matras',
+  listen: 'Sätze, Dialoge, Geschichten hören',
+  speak: 'Deutsch vorgegeben – Hindi sprechen',
 };
 
 /** Übersicht eines Moduls: aktuelle Lektion, Liste aller Lektionen (gesperrte sichtbar), Auffrischen, freies Üben. */
@@ -27,6 +31,7 @@ export function ModuleHome({ module }: { module: ModuleId }) {
   const [kind, setKind] = useState<'all' | ReadKind>('all');
   const [group, setGroup] = useState<'all' | 'vowel' | 'consonant' | 'matra'>('all');
   const [dir, setDir] = useState<'mix' | VocabFacet>('mix');
+  const [skind, setSkind] = useState<'all' | SpeakKind>('all');
   const title = MODULE_LABEL[module];
   if (!content) return <div class="screen"><AppBar title={title} /><p class="pad">Lade Inhalte …</p></div>;
   const now = Date.now();
@@ -38,7 +43,8 @@ export function ModuleHome({ module }: { module: ModuleId }) {
   const active = enabledFacets(settings);
 
   let extra = '';
-  if (module === 'read' && kind !== 'all') extra = `&art=${kind}`;
+  if ((module === 'read' || module === 'listen') && kind !== 'all') extra = `&art=${kind}`;
+  if (module === 'speak' && skind !== 'all') extra = `&art=${skind}`;
   if (module === 'char' && group !== 'all') extra = `&gruppe=${group}`;
   if (module === 'vocab' && dir !== 'mix') extra = `&r=${dir}`;
 
@@ -46,6 +52,7 @@ export function ModuleHome({ module }: { module: ModuleId }) {
     <div class="screen">
       <AppBar title={title} sub={`${SUBTITLE[module]} · ${passedCount} von ${sts.length} Lektionen bestanden`} />
       <div class="scr-body">
+        {(module === 'listen' || module === 'speak') && <ModuleCheck module={module} />}
         {cur && (
           <section class="card due">
             <small class="lbl">Aktuelle Lektion</small>
@@ -98,7 +105,16 @@ export function ModuleHome({ module }: { module: ModuleId }) {
 
         <section class="grp">
           <h3>Freies Üben</h3>
-          {module === 'read' && (
+          {module === 'speak' && (
+            <div class="chips" role="radiogroup" aria-label="Aufgabenart">
+              {(['all', 'sentence', 'turn'] as const).map((v) => (
+                <button type="button" role="radio" aria-checked={skind === v} class={`chip${skind === v ? ' sel' : ''}`} onClick={() => setSkind(v)}>
+                  {v === 'all' ? 'Alle' : SPEAK_KIND_PLURAL[v]}
+                </button>
+              ))}
+            </div>
+          )}
+          {(module === 'read' || module === 'listen') && (
             <div class="chips" role="radiogroup" aria-label="Textart">
               {(['all', 'sentence', 'dialogue', 'story'] as const).map((v) => (
                 <button type="button" role="radio" aria-checked={kind === v} class={`chip${kind === v ? ' sel' : ''}`} onClick={() => setKind(v)}>

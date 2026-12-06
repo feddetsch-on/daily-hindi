@@ -1,3 +1,4 @@
+import { useEffect } from 'preact/hooks';
 import { isLearnable } from '../content/load';
 import { markKnown } from '../lesson/engine';
 import { enabledVocabFacets, lessonStatus } from '../lesson/lessons';
@@ -20,6 +21,12 @@ export function WordSheet({ word, onClose }: { word: Word; onClose: () => void }
   const st = lesson ? lessonStatus(lesson, progress, records, true, Date.now()) : undefined;
   const mine = vocab ? facets.map((f) => progress.get(cardId(vocab.id, f))) : [];
   const sitting = mine.length > 0 && mine.every((c) => c && (c.status === 'sits' || c.status === 'mastered'));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   const inMine = !!vocab && app.myWords.some((w) => w.id === vocab.id);
 

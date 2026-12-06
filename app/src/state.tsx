@@ -186,14 +186,14 @@ export function AppProvider({ children }: { children: ComponentChildren }) {
   const vocabById = useMemo(() => new Map((content?.vocab ?? []).map((v) => [v.id, v])), [content]);
 
   const lessons = useMemo<Record<ModuleId, Lesson[]>>(
-    () => (content ? buildLessons(content, settings) : { vocab: [], read: [], char: [] }),
+    () => (content ? buildLessons(content, settings) : { vocab: [], read: [], char: [], listen: [], speak: [] }),
     [content, settings.vocabFacets],
   );
 
   const statuses = useMemo<Record<ModuleId, LessonStatus[]>>(() => {
     const now = Date.now();
     const f = (m: ModuleId) => moduleStatuses(lessons[m], progress, records, settings.unlockAll, now);
-    return { vocab: f('vocab'), read: f('read'), char: f('char') };
+    return { vocab: f('vocab'), read: f('read'), char: f('char'), listen: f('listen'), speak: f('speak') };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessons, progress, records, settings.unlockAll, tick]);
 

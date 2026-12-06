@@ -11,7 +11,7 @@ import { LessonCta, PhaseBadge, SitBar } from '../ui/LessonParts';
 import { minutesToday } from '../vocab/vocab';
 import { exportNow } from './Settings';
 
-const GLYPH: Record<ModuleId, string> = { char: 'क', vocab: 'पानी', read: 'माँ' };
+const GLYPH: Record<ModuleId, string> = { char: 'क', vocab: 'पानी', read: 'माँ', listen: '', speak: '' };
 
 function ModuleCard({ module, sts, mine }: { module: ModuleId; sts: LessonStatus[]; mine?: LessonStatus | null }) {
   const cur = currentLesson(sts);
@@ -22,7 +22,7 @@ function ModuleCard({ module, sts, mine }: { module: ModuleId; sts: LessonStatus
   return (
     <section class="card modcard" aria-label={MODULE_LABEL[module]}>
       <div class="row">
-        <span class="g"><Hi>{GLYPH[module]}</Hi></span>
+        <span class="g">{module === 'listen' ? <span class="ic"><IconEar /></span> : module === 'speak' ? <span class="ic"><IconMic /></span> : <Hi>{GLYPH[module]}</Hi>}</span>
         <div class="mc-head">
           <b>{MODULE_LABEL[module]}</b>
           <small class="muted">{passed} von {sts.length} Lektionen bestanden</small>
@@ -122,18 +122,6 @@ export function Home() {
           </section>
         )}
 
-        <section class="tiles">
-          <div class="tile soon" aria-disabled="true">
-            <span class="g"><span class="ic"><IconEar /></span></span>
-            <b>Hören</b>
-            <small>kommt bald</small>
-          </div>
-          <div class="tile soon" aria-disabled="true">
-            <span class="g"><span class="ic"><IconMic /></span></span>
-            <b>Sprechen</b>
-            <small>kommt bald</small>
-          </div>
-        </section>
       </div>
       <BottomNav active="home" />
     </div>

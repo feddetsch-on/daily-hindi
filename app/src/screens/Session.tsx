@@ -6,6 +6,8 @@ import type { Mode, ModuleId } from '../lesson/types';
 import { plural } from '../lib/text';
 import { readItems, type ReadItem } from '../read/read';
 import { ReadTask } from '../read/ReadTask';
+import { speakItems, type SpeakItem } from '../speak/speak';
+import { SpeakTask } from '../speak/SpeakTask';
 import { FREE_ROUND, useSession, type TestOutcome } from '../session/useSession';
 import { useApp } from '../state';
 import { AppBar } from '../ui/common';
@@ -60,13 +62,15 @@ export function Session({ module }: { module: ModuleId }) {
   const facet = q.get('r');
   const items = useMemo(() => (content ? readItems(content) : []), [content]);
   const readById = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
+  const speakById = useMemo(() => new Map((content ? speakItems(content) : []).map((i) => [i.id, i])), [content]);
   const charType = useMemo(() => new Map((content?.characters ?? []).map((c) => [c.id, c.type])), [content]);
 
   const itemOk = useMemo(() => {
-    if (module === 'read' && art) return (id: string) => readById.get(id)?.kind === art;
+    if ((module === 'read' || module === 'listen') && art) return (id: string) => readById.get(id)?.kind === art;
+    if (module === 'speak' && art) return (id: string) => speakById.get(id)?.kind === art;
     if (module === 'char' && typ) return (id: string) => charType.get(id) === typ;
     return undefined;
-  }, [module, art, typ, readById, charType]);
+  }, [module, art, typ, readById, speakById, charType]);
 
   const needsLesson = mode === 'lesson' || mode === 'test';
   // Zugang nur beim Start prüfen: während/nach dem Test ändert sich der Stand (falsche Aufgaben werden offen)
@@ -161,7 +165,8 @@ export function Session({ module }: { module: ModuleId }) {
   if (!sess.cur) return <div class="screen"><AppBar title={title} back={back} /></div>;
   const cur = sess.cur;
   const last = mode === 'test' && cur.n >= sess.testTotal;
-  const item: ReadItem | undefined = module === 'read' ? readById.get(cur.p.itemId) : undefined;
+  const item: ReadItem | undefined = module === 'read' || module === 'listen' ? readById.get(cur.p.itemId) : undefined;
+  const sItem: SpeakItem | undefined = module === 'speak' ? speakById.get(cur.p.itemId) : undefined;
   const sub2 = `${sub}${cur.isNew ? ' · neu' : ''}${cur.retry ? ' · nochmal' : ''}`;
 
   return (
@@ -174,11 +179,12 @@ export function Session({ module }: { module: ModuleId }) {
       )}
       {module === 'vocab' && <VocabTask key={cur.n} p={cur.p} mode={sess.mode} last={last} onDone={sess.answer} />}
       {module === 'char' && <CharTask key={cur.n} p={cur.p} mode={sess.mode} last={last} onDone={sess.answer} />}
-      {module === 'read' && item && (
+      {(module === 'read' || module === 'listen') && item && (
         <div class="scr-body session">
-          <ReadTask key={cur.n} item={item} mode={sess.mode} qIndex={cur.qIndex} last={last} onDone={sess.answer} />
+          <ReadTask key={cur.n} item={item} mode={sess.mode} qIndex={cur.qIndex} last={last} onDone={sess.answer} listen={module === 'listen'} />
         </div>
       )}
+      {module === 'speak' && sItem && <SpeakTask key={cur.n} item={sItem} mode={sess.mode} last={last} onDone={sess.answer} />}
     </div>
   );
 }

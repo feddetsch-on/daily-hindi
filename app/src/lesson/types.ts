@@ -9,7 +9,7 @@ import { z } from 'zod';
  */
 export type Status = 'new' | 'open' | 'sits' | 'mastered';
 export type Mode = 'lesson' | 'test' | 'refresh' | 'free';
-export type ModuleId = 'vocab' | 'read' | 'char';
+export type ModuleId = 'vocab' | 'read' | 'char' | 'listen' | 'speak';
 
 export interface Progress {
   /** `${module}:${itemId}:${facet}` */

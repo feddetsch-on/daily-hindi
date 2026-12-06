@@ -4,6 +4,7 @@ import type { Settings } from '../lib/settings';
 import type { Mode } from '../lesson/types';
 import { useApp } from '../state';
 import { Hi, ListenButton } from '../ui/common';
+import { NO_VOICE_NOTE, NO_VOICE_STEPS, slowRate, speakSeq, stopSpeaking, useTts } from '../lib/tts';
 import { IconCheck, IconX } from '../ui/icons';
 import { JudgeBar } from '../ui/JudgeBar';
 import { KIND_LABEL, type ReadItem, type Segment, segmentItem, suggestReadCorrect, type Word } from './read';
@@ -25,14 +26,71 @@ function HiLine({ segs, words, onWord, cls = '' }: { segs: Segment[]; words: Wor
   );
 }
 
+/** Hindi-Abschnitte zum Vorlesen (Satz, Dialogzüge, Absätze) */
+export function spokenParts(item: ReadItem): string[] {
+  if (item.kind === 'sentence') return [item.data.hi];
+  if (item.kind === 'dialogue') return item.data.turns.map((t) => t.hi);
+  return item.data.paragraphs.map((p) => p.hi);
+}
+
+/** Hören: Abspielen, Wiederholen, langsam; Hinweis ohne Hindi-Stimme */
+function Player({ item, test, onPlayed, onNoVoiceReveal }: { item: ReadItem; test: boolean; onPlayed: () => void; onNoVoiceReveal: () => void }) {
+  const { settings } = useApp();
+  const tts = useTts();
+  const [slow, setSlow] = useState(false);
+  const [plays, setPlays] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => () => stopSpeaking(), []);
+  function play() {
+    setPlaying(true);
+    setPlays((n) => n + 1);
+    onPlayed();
+    speakSeq(spokenParts(item), tts.voice, slow && !test ? slowRate(settings.ttsRate) : settings.ttsRate, () => setPlaying(false));
+    // Sicherheitsnetz, falls „end“ nie kommt
+    setTimeout(() => setPlaying(false), 30_000);
+  }
+  if (tts.ready && !tts.voice)
+    return (
+      <section class="card player novoice" role="alert">
+        <b>Keine Hindi-Stimme auf diesem Gerät</b>
+        <small>{tts.supported ? 'Zum Hören braucht es eine Hindi-Sprachausgabe (hi-IN). So installierst du sie unter Android:' : 'Dieser Browser hat keine Sprachausgabe. Nutze Chrome unter Android.'}</small>
+        {tts.supported && (
+          <ol class="steps">
+            {NO_VOICE_STEPS.map((s) => <li>{s}</li>)}
+          </ol>
+        )}
+        {tts.supported && <small class="muted">{NO_VOICE_NOTE}</small>}
+        {!test && <button type="button" class="btn ghost" onClick={onNoVoiceReveal}>Ohne Ton weiter: Text lesen</button>}
+        {test && <small class="muted">Ohne Stimme kannst du den Hör-Test nicht sinnvoll machen – die Fragen lassen sich trotzdem beantworten.</small>}
+      </section>
+    );
+  return (
+    <section class="card player">
+      <small class="lbl">{KIND_LABEL[item.kind]} anhören{test ? ' · ohne Text' : ''}</small>
+      <button type="button" class="btn primary play" disabled={!tts.voice || playing} onClick={play}>
+        {playing ? 'Spielt …' : plays === 0 ? 'Anhören' : 'Nochmal anhören'}
+      </button>
+      {!test && (
+        <button type="button" class={`chip${slow ? ' sel' : ''}`} aria-pressed={slow} onClick={() => setSlow(!slow)}>
+          Langsam {slow ? 'an' : 'aus'}
+        </button>
+      )}
+      <small class="muted">{plays === 0 ? 'Erst hören, dann die Frage beantworten. Der Text erscheint nach der Antwort.' : `${plays}× gehört`}{tts.voice && !tts.voice.localService ? ' · Stimme braucht Internet' : ''}</small>
+    </section>
+  );
+}
+
 /**
  * Ein Lesetext mit Hilfen, Wort-Tipp und Verständnisfragen (Karte read_item).
  * Im Test: nur die eine ausgewählte Frage, ohne Umschrift/Übersetzung/Wort-Tipp/Sprachausgabe.
+ * Hören (listen): Text erst nur hören; Devanagari/Umschrift/Übersetzung erst nach der Antwort (Hilfe-Einstellung),
+ * im Test gar nicht. „Text zeigen“ vor der Antwort ist eine Hilfe (Vorschlag dann „Falsch“).
  */
-export function ReadTask({ item, mode, qIndex, last, onDone }: { item: ReadItem; mode: Mode; qIndex?: number; last?: boolean; onDone: (correct: boolean) => void }) {
+export function ReadTask({ item, mode, qIndex, last, onDone, listen = false }: { item: ReadItem; mode: Mode; qIndex?: number; last?: boolean; onDone: (correct: boolean) => void; listen?: boolean }) {
   const app = useApp();
   const { settings } = app;
   const test = mode === 'test';
+  const [peeked, setPeeked] = useState(false);
   // Umschalten gilt nur für diesen Text; der nächste startet wieder mit der Einstellung (key je Aufgabe).
   const [showTl, setShowTl] = useState(!test && settings.helpTranslit === 'on' && settings.translitMode !== 'off');
   const [showTr, setShowTr] = useState(!test && settings.helpTranslation === 'on');
@@ -44,6 +102,7 @@ export function ReadTask({ item, mode, qIndex, last, onDone }: { item: ReadItem;
   const qs = test && qIndex !== undefined && all[qIndex] ? [all[qIndex]] : all;
   const allAnswered = qs.every((q) => answers[q.id] !== undefined);
   const correct = qs.filter((q) => answers[q.id] === q.answer).length;
+  const showText = !listen || (!test && (allAnswered || peeked));
 
   useEffect(() => {
     if (!allAnswered || test) return;
@@ -63,21 +122,25 @@ export function ReadTask({ item, mode, qIndex, last, onDone }: { item: ReadItem;
 
   return (
     <>
+      {listen && <Player item={item} test={test} onPlayed={() => undefined} onNoVoiceReveal={() => setPeeked(true)} />}
       <div class="chips">
         <span class="chip">{KIND_LABEL[item.kind]} · Stufe {item.data.difficulty}</span>
-        {!test && settings.translitMode !== 'off' && (
+        {listen && !test && !showText && (
+          <button type="button" class="chip" onClick={() => setPeeked(true)}>Text zeigen (Hilfe)</button>
+        )}
+        {showText && !test && settings.translitMode !== 'off' && (
           <button type="button" class={`chip${showTl ? ' sel' : ''}`} aria-pressed={showTl} onClick={() => setShowTl(!showTl)}>
             Umschrift {showTl ? 'an' : 'aus'}
           </button>
         )}
-        {!test && (
+        {showText && !test && (
           <button type="button" class={`chip${showTr ? ' sel' : ''}`} aria-pressed={showTr} onClick={() => setShowTr(!showTr)}>
             Übersetzung {showTr ? 'an' : 'aus'}
           </button>
         )}
       </div>
 
-      <section class="card reader">
+      {showText && <section class="card reader">
         {item.kind === 'sentence' && (
           <>
             <HiLine segs={seg.segments[0]} words={seg.words[0]} onWord={test ? undefined : setWord} cls="big" />
@@ -124,8 +187,8 @@ export function ReadTask({ item, mode, qIndex, last, onDone }: { item: ReadItem;
               {trLine(para.de)}
             </div>
           ))}
-        {!test && <small class="muted center">Tippe auf ein Wort, um es nachzuschlagen.</small>}
-      </section>
+        {!test && <small class="muted center">Tippe auf ein Wort, um es nachzuschlagen oder in „Meine Wörter“ zu übernehmen.</small>}
+      </section>}
 
       {qs.length > 0 && (
         <section class="questions">
@@ -168,7 +231,14 @@ export function ReadTask({ item, mode, qIndex, last, onDone }: { item: ReadItem;
             </div>
           )}
           {qs.length === 0 && !test && <small class="muted center">Zu diesem Text gibt es keine Fragen. Bewerte selbst, wie gut du ihn verstanden hast.</small>}
-          <JudgeBar mode={mode} suggested={suggestReadCorrect(correct, qs.length)} busy={busy} onJudge={judge} last={last} reason={qs.length ? `${correct}/${qs.length} richtig` : 'Selbstbewertung'} />
+          <JudgeBar
+            mode={mode}
+            suggested={suggestReadCorrect(correct, qs.length) && !(listen && peeked)}
+            busy={busy}
+            onJudge={judge}
+            last={last}
+            reason={listen && peeked ? `${correct}/${qs.length} richtig, aber Text vor der Antwort angesehen` : qs.length ? `${correct}/${qs.length} richtig` : 'Selbstbewertung'}
+          />
         </>
       )}
       {word && <WordSheet word={word} onClose={() => setWord(null)} />}

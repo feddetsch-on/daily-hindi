@@ -59,7 +59,7 @@ const sentences = await fetchJson(page, 'sentences');
 const strokesOf = (id) => chars.find((c) => c.id === id).strokes.sort((a, b) => a.order - b.order).map((x) => x.points);
 
 // --- Startseite -----------------------------------------------------------
-ok((await page.locator('.modcard').count()) === 3, 'Startseite: je Modul eine Karte (Buchstaben, Vokabeln, Lesen)');
+ok((await page.locator('.modcard').count()) === 5, 'Startseite: je Modul eine Karte (Buchstaben, Vokabeln, Lesen, Hören, Sprechen)');
 ok(await page.getByRole('region', { name: 'Vokabeln' }).getByText('A1 · Stufe 1 · Teil 1').isVisible(), 'Startseite: aktuelle Lektion „A1 · Stufe 1 · Teil 1“');
 ok(await page.getByRole('region', { name: 'Vokabeln' }).getByText('Danach: A1 · Stufe 1 · Teil 2 (gesperrt bis zum Test)').isVisible(), 'Startseite: nächste Lektion als gesperrt sichtbar');
 ok((await page.getByRole('region', { name: 'Buchstaben' }).getByText('0 von 6 sitzen').count()) === 1, 'Startseite: Fortschritt „0 von 6 sitzen“ (Vokale 1)');
@@ -465,6 +465,7 @@ const mig = (await db2.all('progress')).sort((a, b) => a.id.localeCompare(b.id))
 ok(mig.length === 2 && mig[0].status === 'sits' && mig[1].status === 'open', 'Überführung: alter Stand (6 Tage → sitzt, 1 Tag → offen, nie geübt entfällt)');
 ok((await db2.all('reviewLog'))[0]?.correct === false, 'Überführung: altes „Nochmal“ im Verlauf = falsch');
 ok((await page2.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'Überführung behält die Einstellungen (Darstellung dunkel)');
+await page2.getByRole('region', { name: 'Vokabeln' }).getByText(/von 32 sitzen/).waitFor({ timeout: 4000 }).catch(async () => console.log('DEBUG', (await page2.getByRole('region', { name: 'Vokabeln' }).innerText())));
 ok((await page2.getByRole('region', { name: 'Vokabeln' }).getByText(/1 von 32 sitzen/).count()) === 1, 'Überführung: Startseite zeigt „1 von 32 sitzen“');
 ok(((await db2.all('cards')).length) === 3, 'Überführung: alte Karten bleiben als Rückfallkopie');
 await page2.reload();
@@ -476,6 +477,189 @@ await page2.getByRole('region', { name: 'Vokabeln' }).waitFor();
 await page2.waitForTimeout(500);
 const t1 = await db2.get('lessons', 'vocab:A1:s1:t1');
 ok(t1?.passedAt === T0 - DAY && !(await db2.get('lessons', 'vocab:A1:s1:t2')) && !!(await db2.get('lessons', 'vocab:A1:s1:p1')), 'Neuer Zuschnitt: bestandene alte Lektion überträgt sich auf die neue mit denselben Wörtern (alter Eintrag bleibt)');
+
+
+// --- Hören und Sprechen (TTS und Spracherkennung gemockt) --------------------
+const MOCKS = ({ voices, asr }) => {
+  window.__spoken = [];
+  window.__asrNext = '';
+  window.__asrError = '';
+  const listeners = {};
+  const mock = {
+    speaking: false,
+    getVoices: () => (voices ? [{ name: 'Mock Hindi', lang: 'hi-IN', localService: true, voiceURI: 'mock-hi', default: false }] : []),
+    speak(u) { window.__spoken.push({ text: u.text, rate: u.rate }); setTimeout(() => u.onend && u.onend(), 30); },
+    cancel() {},
+    pause() {}, resume() {},
+    addEventListener(t, f) { (listeners[t] ||= []).push(f); },
+    removeEventListener() {},
+  };
+  Object.defineProperty(window, 'speechSynthesis', { value: mock, configurable: true });
+  window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; this.rate = 1; this.lang = ''; this.voice = null; } };
+  if (asr) {
+    class Rec {
+      start() {
+        setTimeout(() => {
+          if (window.__asrError) { this.onerror?.({ error: window.__asrError }); this.onend?.(); return; }
+          const alt = [{ transcript: window.__asrNext }];
+          alt.isFinal = true;
+          this.onresult?.({ resultIndex: 0, results: [alt] });
+          this.onend?.();
+        }, 60);
+      }
+      stop() {}
+      abort() {}
+    }
+    Object.defineProperty(window, 'SpeechRecognition', { value: Rec, configurable: true, writable: true });
+    Object.defineProperty(window, 'webkitSpeechRecognition', { value: Rec, configurable: true, writable: true });
+  } else {
+    Object.defineProperty(window, 'SpeechRecognition', { value: undefined, configurable: true, writable: true });
+    Object.defineProperty(window, 'webkitSpeechRecognition', { value: undefined, configurable: true, writable: true });
+  }
+};
+async function mockedPage(opts) {
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, permissions: opts.asr ? ['microphone'] : [] });
+  await ctx.addInitScript(MOCKS, opts);
+  const pg = await ctx.newPage();
+  pg.on('pageerror', (e) => errors.push(e.message));
+  return { ctx, pg };
+}
+const { ctx: ctx3, pg: p3 } = await mockedPage({ voices: true, asr: true });
+const db3 = idb(p3);
+await p3.goto(URL);
+await p3.getByRole('region', { name: 'Hören' }).waitFor();
+ok((await p3.getByRole('region', { name: 'Sprechen' }).count()) === 1 && !(await p3.getByText('kommt bald').count()), 'Startseite: Hören und Sprechen sind aktive Module (kein „kommt bald“)');
+const dialogues = await fetchJson(p3, 'dialogues');
+const LL = 'listen:A1:s1:p1';
+await p3.goto(`${URL}#/hoeren`);
+await p3.getByText('Hindi-Stimme: Mock Hindi').waitFor();
+ok(true, 'Hören: Technik-Check zeigt die Hindi-Stimme');
+await p3.goto(START('hoeren', LL));
+await p3.locator('.player').waitFor();
+ok((await p3.locator('.reader').count()) === 0, 'Hören: Text ist vor dem Hören/Antworten verborgen');
+await p3.getByRole('button', { name: 'Anhören' }).click();
+await p3.waitForTimeout(200);
+const sp1 = await p3.evaluate(() => window.__spoken);
+ok(sp1.length >= 1 && sentences.some((x) => x.hi === sp1[0].text), 'Hören: Satz wird über hi-IN-Sprachausgabe gesprochen');
+await p3.getByRole('button', { name: /Langsam aus/ }).click();
+await p3.getByRole('button', { name: 'Nochmal anhören' }).click();
+await p3.waitForTimeout(200);
+const sp2 = await p3.evaluate(() => window.__spoken);
+ok(sp2.length === 2 && sp2[1].rate < sp2[0].rate && sp2[1].text === sp2[0].text, `Hören: Wiederholen und langsamer Modus (Rate ${sp2[0].rate} → ${sp2[1]?.rate})`);
+// richtige Antwort wählen
+const hq = sentences.find((x) => x.hi === sp1[0].text);
+await p3.locator('.qcard .opt-btn').nth(hq.questions[0].answer).click();
+await p3.locator('.judge').waitFor();
+ok((await p3.locator('.reader').count()) === 1, 'Hören: nach der Antwort Auflösung mit Text');
+ok((await p3.locator('.judge .j.ok.sug').count()) === 1, 'Hören: richtige Antwort → Vorschlag „Richtig“');
+await p3.locator('.tok').first().click();
+await p3.getByRole('dialog').waitFor();
+ok((await p3.getByRole('dialog').getByText(/Vokabel-Lektion|Lücke in den Daten|Eigenname/).count()) > 0, 'Hören: Wörter antippbar (Wort-Tipp wie beim Lesen)');
+await p3.getByRole('dialog').getByRole('button', { name: 'Schließen' }).click();
+await p3.locator('.judge .j.ok').click();
+await p3.locator('.player').waitFor();
+await p3.getByRole('button', { name: 'Text zeigen (Hilfe)' }).click();
+ok((await p3.locator('.reader').count()) === 1, 'Hören: „Text zeigen“ als Hilfe');
+const txt2 = (await p3.locator('.reader .rd-hi').first().textContent()).trim();
+const it2 = sentences.find((x) => x.hi === txt2);
+if (it2) {
+  await p3.locator('.qcard .opt-btn').nth(it2.questions[0].answer).click();
+  await p3.locator('.judge').waitFor();
+  ok((await p3.locator('.judge .j.bad.sug').count()) === 1, 'Hören: Text vorher angesehen → Vorschlag „Falsch“ (überschreibbar)');
+}
+// Hör-Test: alles sitzt → Test ohne Hilfe
+const lLesson = (await fetchJson(p3, 'sentences')).filter((x) => x.difficulty === 1).map((x) => x.id);
+for (const id of [...lLesson, ...dialogues.filter((d) => d.difficulty === 1).map((d) => d.id)]) await db3.put('progress', prog(`listen:${id}:listen_item`));
+await p3.goto(START('hoeren', LL, 'test'));
+await p3.reload();
+await p3.locator('.player').waitFor();
+ok(/Test 1 von/.test(await p3.locator('.appbar small').textContent()), 'Hör-Test startet');
+ok(!(await p3.getByRole('button', { name: /Langsam|Text zeigen/ }).count()), 'Hör-Test: kein langsamer Modus, kein Text');
+await p3.locator('.qcard .opt-btn').first().click();
+await p3.locator('.btn.next').waitFor();
+ok((await p3.locator('.reader').count()) === 0, 'Hör-Test: auch nach der Antwort kein Text');
+
+// Sprechen
+const findTarget = (de) => {
+  const s0 = sentences.find((x) => x.de === de);
+  if (s0) return s0.hi;
+  for (const d of dialogues) for (const t of d.turns) if (t.de === de && t.speaker === d.learnerRole) return t.hi;
+  return null;
+};
+const SL = 'speak:A1:s1:p1';
+await p3.goto(`${URL}#/sprechen`);
+await p3.getByText('Spracherkennung (Hindi) verfügbar.').waitFor();
+ok(true, 'Sprechen: Technik-Check meldet Spracherkennung');
+await p3.goto(START('sprechen', SL));
+await p3.getByText('Sag auf Hindi').waitFor();
+ok(await p3.getByText(/Datenschutz: Für die Erkennung sendet Chrome/).isVisible(), 'Sprechen: Datenschutzhinweis vor der ersten Erkennung');
+let de1 = (await p3.locator('.flash .q').textContent()).trim();
+let tgt = findTarget(de1);
+ok(!!tgt && !(await p3.getByText(tgt).count()), 'Sprechen: deutscher Satz vorgegeben, Ziel-Satz noch verborgen');
+await p3.evaluate((t) => (window.__asrNext = t.replace(/[।?!,]/g, '')), tgt);
+await p3.getByRole('button', { name: /Verstanden – jetzt sprechen|^Sprechen/ }).click();
+await p3.getByText(/Erkannt:/).waitFor({ timeout: 5000 }).catch(async () => { console.log('DEBUG', (await p3.locator('body').innerText()).slice(0, 900)); throw new Error('kein Erkennungsergebnis'); });
+ok((await p3.locator('.judge .j.ok.sug').count()) === 1 && /100 %/.test(await p3.locator('.feedback').first().textContent()), 'Sprechen: korrekt erkannt → 100 %, Vorschlag „Richtig“');
+ok((await p3.locator('.speak-sol').getByRole('button', { name: /Anhören/ }).count()) === 1, 'Sprechen: Ziel-Satz mit Anhören');
+await p3.locator('.judge .j.ok').click();
+await p3.getByText('Sag auf Hindi').waitFor();
+ok(!(await p3.getByText(/Datenschutz: Für die Erkennung/).count()), 'Datenschutzhinweis nur beim ersten Mal');
+await p3.evaluate(() => (window.__asrNext = 'यह बिल्कुल कुछ और है'));
+await p3.getByRole('button', { name: /^Sprechen/ }).click();
+await p3.getByText(/Erkannt:/).waitFor();
+ok((await p3.locator('.judge .j.bad.sug').count()) === 1, 'Sprechen: falscher Satz → Vorschlag „Falsch“ (überschreibbar)');
+await p3.locator('.judge .j.bad').click();
+await p3.getByText('Sag auf Hindi').waitFor();
+await p3.getByRole('button', { name: 'Nicht sprechen können' }).click();
+ok((await p3.locator('.judge .j.sug').count()) === 0 && (await p3.getByText('Bewerte selbst').count()) === 1, '„Nicht sprechen können“ → Lösung und Selbstbewertung ohne Vorschlag');
+await p3.locator('.judge .j.ok').click();
+await p3.getByText('Sag auf Hindi').waitFor();
+await p3.evaluate(() => (window.__asrError = 'not-allowed'));
+await p3.getByRole('button', { name: /^Sprechen/ }).click();
+await p3.getByText(/Kein Zugriff aufs Mikrofon/).waitFor();
+ok((await p3.getByRole('button', { name: 'Lösung zeigen und selbst bewerten' }).count()) === 1, 'Mikrofon verweigert: klarer Hinweis, Selbstbewertung möglich');
+await p3.evaluate(() => (window.__asrError = ''));
+await ctx3.setOffline(true);
+await p3.waitForTimeout(200);
+ok(await p3.getByRole('button', { name: /Sprechen/ }).first().isDisabled() && (await p3.getByText(/offline/i).count()) > 0, 'Offline: Spracherkennung sauber deaktiviert');
+await ctx3.setOffline(false);
+// Sprech-Test: alles sitzt, alles richtig gesprochen → bestanden, automatisch bewertet
+const sItems = (await p3.evaluate(() => null)) ?? null;
+const sLessonIds = [];
+for (const x of sentences.filter((x) => x.difficulty === 1)) sLessonIds.push(x.id);
+for (const d of dialogues.filter((d) => d.difficulty === 1)) for (const t of d.turns) if (t.speaker === d.learnerRole) sLessonIds.push(`${d.id}~${t.id}`);
+for (const id of sLessonIds) await db3.put('progress', prog(`speak:${id}:speak_prompt`));
+await p3.goto(START('sprechen', SL, 'test'));
+await p3.reload();
+await p3.getByText('Sag auf Hindi').waitFor();
+const stT = (await p3.locator('.appbar small').textContent()).match(/von (\d+)/)[1];
+for (let i = 0; i < Number(stT); i++) {
+  await p3.getByText('Sag auf Hindi').waitFor();
+  const de = (await p3.locator('.flash .q').textContent()).trim();
+  await p3.evaluate((t) => (window.__asrNext = t ?? ''), findTarget(de));
+  await p3.getByRole('button', { name: /^Sprechen/ }).click();
+  await p3.getByText(/Erkannt:/).waitFor();
+  if (i === 0) ok(!(await p3.locator('.judge').count()) && !(await p3.locator('.ph').count()), 'Sprech-Test: automatisch bewertet, keine Umschrift');
+  await p3.locator('.btn.next').click();
+  await p3.waitForTimeout(80);
+}
+await p3.getByText('Bestanden!').waitFor();
+ok(!!(await db3.get('lessons', SL))?.passedAt, `Sprech-Test: ${stT} Aufgaben, bestanden gespeichert`);
+await ctx3.close();
+
+// ohne Hindi-Stimme und ohne Spracherkennung: Hinweise, Module bleiben nutzbar
+const { ctx: ctx4, pg: p4 } = await mockedPage({ voices: false, asr: false });
+await p4.goto(`${URL}#/hoeren/ueben?modus=lektion&lektion=${encodeURIComponent(LL)}`);
+await p4.getByText('Keine Hindi-Stimme auf diesem Gerät').waitFor();
+ok((await p4.locator('.player .steps li').count()) >= 3 && /Sprachdaten installieren/.test(await p4.locator('.player').textContent()), 'Ohne Hindi-Stimme: Hinweis mit Anleitung');
+await p4.getByRole('button', { name: 'Ohne Ton weiter: Text lesen' }).click();
+ok((await p4.locator('.reader').count()) === 1 && (await p4.locator('.qcard').count()) > 0, 'Ohne Hindi-Stimme: Modul bleibt nutzbar (Text lesen)');
+await p4.goto(`${URL}#/sprechen/ueben?modus=lektion&lektion=${encodeURIComponent(SL)}`);
+await p4.getByText('Sag auf Hindi').waitFor();
+ok(await p4.getByRole('button', { name: /Sprechen/ }).first().isDisabled() && (await p4.getByText(/unterstützt keine Spracherkennung/).count()) === 1, 'Ohne Spracherkennung: Hinweis, Mikrofon-Knopf aus');
+await p4.getByRole('button', { name: 'Lösung zeigen und selbst bewerten' }).click();
+ok((await p4.locator('.judge .j').count()) === 2, 'Ohne Spracherkennung: Selbstbewertung');
+await ctx4.close();
 
 ok(errors.length === 0, `keine JS-Fehler${errors.length ? ': ' + errors.join('; ') : ''}`);
 await browser.close();

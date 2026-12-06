@@ -4,6 +4,7 @@ import { freeHref, lessonTest, MODULE_HOME, refreshHref } from '../lesson/links'
 import { MODULE_LABEL, MY_TEST_MIN, type LessonStatus } from '../lesson/lessons';
 import { plural, shortDate } from '../lib/text';
 import { itemTitleDe, itemTitleHi, KIND_LABEL, readItems } from '../read/read';
+import { SPEAK_KIND_LABEL, speakItems } from '../speak/speak';
 import { useApp } from '../state';
 import { AppBar, Hi } from '../ui/common';
 import { LessonCta, PhaseBadge, SitBar } from '../ui/LessonParts';
@@ -38,6 +39,48 @@ function Contents({ st }: { st: LessonStatus }) {
               {l.personal && (
                 <button type="button" class="mini rm" aria-label={`${v.hi} aus „Meine Wörter“ entfernen`} onClick={() => app.removeMyWord(id)}>Entfernen</button>
               )}
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
+  if (l.module === 'listen') {
+    const items = new Map(readItems(content).map((i) => [i.id, i]));
+    return (
+      <ul class="read-list">
+        {l.items.map((id, n) => {
+          const it = items.get(id)!;
+          return (
+            <li>
+              <a class="read-row" href={freeHref('listen', `&id=${id}`)}>
+                <div class="rr-main">
+                  <small class="muted">{KIND_LABEL[it.kind]} {n + 1}</small>
+                  <span>{it.kind === 'sentence' ? 'Satz hören' : itemTitleDe(it)}</span>
+                </div>
+                <CardState ids={[`listen:${id}:listen_item`]} />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
+  if (l.module === 'speak') {
+    const items = new Map(speakItems(content).map((i) => [i.id, i]));
+    return (
+      <ul class="read-list">
+        {l.items.map((id) => {
+          const it = items.get(id)!;
+          return (
+            <li>
+              <a class="read-row" href={freeHref('speak', `&id=${encodeURIComponent(id)}`)}>
+                <div class="rr-main">
+                  <small class="muted">{SPEAK_KIND_LABEL[it.kind]}{it.dialogueTitleDe ? ` · ${it.dialogueTitleDe}` : ''}</small>
+                  <span>{it.promptDe}</span>
+                </div>
+                <CardState ids={[`speak:${id}:speak_prompt`]} />
+              </a>
             </li>
           );
         })}
@@ -145,7 +188,7 @@ export function LessonScreen() {
               jede Richtung wird nur einmal abgefragt. „Entfernen“ nimmt das Wort aus der Liste, der Lernstand bleibt.
             </small>
           )}
-          {l.module === 'read' && <small class="muted">Tippe bei Lesetexten auf eine Zeile, um sie einzeln zu üben (freies Üben).</small>}
+          {(l.module === 'read' || l.module === 'listen' || l.module === 'speak') && <small class="muted">Tippe auf eine Zeile, um sie einzeln zu üben (freies Üben).</small>}
         </section>
       </div>
     </div>
